@@ -1,0 +1,257 @@
+
+.userscard{
+    width: 100%;
+    position: absolute;
+    background-color:#eeeeee;
+    margin-top: 3px;
+}
+.select_bord_card{
+    background-color:#1a1c1e;
+    width: 100%;
+    height: 100%;
+    margin-top: 10px;
+    position: fixed;
+}
+/* these code is from chatgpt*/
+.selectedcards {
+    width: 100%;
+    margin-top: 20px; /* Give some space above */
+    display: flex;
+    flex-wrap: wrap; /* Align items in rows */
+    justify-content: center; /* Center the content */
+    padding: 10px; /* Add some padding */
+    background-color: #f0f2f5; /* Light background for the container */
+    border-radius: 10px; /* Rounded corners for the container */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Soft shadow for the container */
+  }
+  
+  .selectedcards button {
+    background-color: #00ffdd; /* Primary button color (Bootstrap Blue) */
+    color: white;
+    width: 70px;
+    height: 70px;
+    margin: 5px;
+    border: none;
+    border-radius: 8px; /* Softer corners */
+    cursor: pointer;
+    font-size: 16px; /* Increase the font size */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Add a light shadow */
+    transition: all 0.3s ease; /* Smooth transition */
+  }
+  
+  /* Hover effect for buttons */
+  .selectedcards button:hover {
+    background-color: #0056b3; /* Darker shade on hover */
+    transform: translateY(-2px); /* Slight lift on hover */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); /* Deeper shadow on hover */
+  }
+  
+  /* Selected buttons will use a different color */
+  .selectedcards button.selected {
+    background-color: #28a745; /* Success Green */
+  }
+  
+  /* Responsive design for smaller screens */
+  @media (max-width: 768px) {
+    .selectedcards {
+      justify-content: flex-start;
+    }
+  
+    .selectedcards button {
+      width: 60px;
+      height: 60px;
+      font-size: 14px;
+    }
+  }
+
+  /*end of chat gpt code*/
+
+.select_bord_card h2{
+    font-size: 20px;
+    color:#fff;
+    
+}
+
+.select_bord_card ul{
+    list-style: none;
+}
+
+.select_bord_card ul li{
+   float: left;
+   padding: 20px; 
+ 
+}
+.select_bord_card ul li p{
+    color:#fff;
+    margin-left: 20px;
+   
+}
+.increaments{
+    position: absolute;
+    background-color: #d9e9f2;
+    padding: 20px;
+    margin-top: -30px;
+    margin-left: 100px;
+    height: 150px;
+   
+}
+
+.increaments h2{
+   margin-top: -30px;
+   color:black;
+   padding: 10px;
+}
+
+.increaments p{
+    margin-top: 5px;
+    margin-left: -10px;
+    color:black;
+}
+.board_card_area{
+    position: absolute;
+    background-color:#e1faff;
+    margin-top: 70px;
+    width: 100%;
+    
+}
+
+.main_bord_card{
+    background-color: #c7d6e5;
+    width: 100%;
+  
+}
+.playersBoardArea{
+    
+     background-color:#fff;
+     width: 100%;
+     margin-top: 150px
+    
+}
+/* Styling for the navbar */
+.addis {
+    position: fixed; /* Fixes the navbar at the top */
+    top: 10px;
+    width: 100%; /* Full width of the screen */
+    background-color:#101010; /* Primary color for navbar (Bootstrap blue) */
+    padding: 10px 0; /* Padding for some spacing */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+    z-index: 1000; /* Keep it on top of all other content */
+    display: flex; /* Flexbox for horizontal layout */
+    justify-content: center; /* Center the buttons horizontally */
+    align-items: center; /* Align items vertically */
+    padding-left: 350px;
+  }
+  
+  /* Styling for the buttons */
+  .addis button {
+    background-color: white; /* White background for buttons */
+    color: #fff; /* Primary blue color for text */
+    border: 2px solid #007bff; /* Blue border */
+    padding: 10px 20px; /* Padding inside the button */
+    margin: 20px 10px; /* Space between buttons */
+    font-size: 16px; /* Font size for the buttons */
+    border-radius: 5px; /* Rounded corners */
+    cursor: pointer; /* Pointer cursor on hover */
+    transition: all 0.3s ease; /* Smooth hover transition */
+  }
+  
+  /* Hover effect for buttons */
+  .addis button:hover {
+    background-color: #0056b3; /* Darker blue on hover */
+    color: white; /* White text on hover */
+    transform: translateY(-2px); /* Slight lift effect */
+  }
+  
+  /* Responsive design */
+  @media (max-width: 768px) {
+    .addis {
+      flex-direction: column; /* Stack buttons vertically on smaller screens */
+      padding: 20px 0;
+    }
+  
+    .addis button {
+      margin: 10px 0; /* Add vertical margin between buttons */
+      width: 80%; /* Make buttons wider on mobile */
+    }
+  }
+
+.playersBoardArea button{
+    background-color: rgb(179, 27, 166);   
+}
+.betmony{
+    position: absolute;
+    background-color:#fff ;
+    margin-left: 1050px;
+    margin-top: -260px;
+    width: 150px;
+    height: 150px;
+    text-align: center;
+    padding: 5px;
+    border-radius: 50%;
+    font-size: 30px;
+    border: 20px solid rgb(255, 0, 106);
+    box-shadow: 15px 15px 15px #204060;
+}
+.row ul{
+    width: 700px;
+}
+.row ul li{
+    list-style: none;
+    float: left;
+}
+
+
+
+
+/* Hamburger Button */
+.hamburger {
+    position: fixed;
+    font-size: 30px;
+    cursor: pointer;
+    border: none;
+    background: rgb(206, 25, 133);
+
+    z-index: 1001; /* Ensure it stays on top */
+  }
+  
+  /* Menu Content: full screen coverage */
+  .menu-content {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: white; /* Full white background to cover everything */
+    box-shadow: -2px 0 5px rgba(0, 0, 0, 0.5);
+    overflow-y: auto;
+    z-index: 1000; /* High z-index to cover all other elements */
+    transition: transform 0.3s ease-out;
+    transform: translateX(100%); /* Initially hidden (off-screen) */
+  }
+  
+  /* Menu open: Slide in from the right */
+  .menu-content.open {
+    transform: translateX(0%); /* Slide into the screen */
+  }
+  
+  /* Background dimming effect */
+  .overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent black */
+    z-index: 999; /* Lower than menu but covers content */
+    display: none;
+  }
+  
+  /* Show overlay when the menu is open */
+  .overlay.show {
+    display: block;
+  }
+  
+  /* Hides other content when the menu is displayed */
+  .hidden {
+    display: none;
+  }
