@@ -68,6 +68,8 @@ export default function CustomizedDialogs({ cards, calledNumbers }) {
     }
   };
 
+
+ /************* 
   useEffect(() => {
     if (selectedCard) {
       const diagonal1Matched =
@@ -119,6 +121,63 @@ export default function CustomizedDialogs({ cards, calledNumbers }) {
       }
     }
   }, [selectedCard, calledNumbers]);
+*********/
+
+useEffect(() => {
+    if (selectedCard) {
+      const diagonal1Matched =
+        calledNumbers.b.includes(selectedCard.b[0]) &&
+        calledNumbers.i.includes(selectedCard.i[1]) &&
+        calledNumbers.g.includes(selectedCard.g[3]) &&
+        calledNumbers.o.includes(selectedCard.o[4]);
+  
+      const diagonal2Matched =
+        calledNumbers.b.includes(selectedCard.b[4]) &&
+        calledNumbers.i.includes(selectedCard.i[3]) &&
+        calledNumbers.g.includes(selectedCard.g[1]) &&
+        calledNumbers.o.includes(selectedCard.o[0]);
+  
+      setMatchedDiagonals({ diagonal1: diagonal1Matched, diagonal2: diagonal2Matched });
+  
+      const matchedRows = [];
+      for (let i = 0; i < selectedCard.b.length; i++) {
+        let rowMatched = true;
+        for (const column of Object.keys(selectedCard)) {
+          const calledColumn = calledNumbers[column];
+          if (calledColumn && Array.isArray(calledColumn) && selectedCard[column][i] !== 'free' && !calledColumn.includes(selectedCard[column][i])) {
+            rowMatched = false;
+            break;
+          }
+        }
+        if (rowMatched) {
+          matchedRows.push(i);
+        }
+      }
+      setMatchedRows(matchedRows);
+  
+      const matchedColumns = [];
+      for (const column of Object.keys(selectedCard)) {
+        const colValues = selectedCard[column];
+        const calledColumn = calledNumbers[column];
+        if (colValues && Array.isArray(colValues) && calledColumn) {
+          const isMatched = colValues.every((num) => num === 'free' || calledColumn.includes(num));
+          if (isMatched) {
+            matchedColumns.push(column);
+          }
+        }
+      }
+      setMatchedColumns(matchedColumns);
+  
+      if (diagonal1Matched || diagonal2Matched || matchedRows.length > 0 || matchedColumns.length > 0) {
+        setShowConfetti(true);
+      } else {
+        setShowConfetti(false);
+      }
+    }
+  }, [selectedCard, calledNumbers]);
+  
+
+
 
   return (
     <>
@@ -159,8 +218,13 @@ export default function CustomizedDialogs({ cards, calledNumbers }) {
         open={secondDialogOpen}
       >
         
-        <DialogContent dividers sx={{ backgroundColor: '#222222' }}>
-        {showConfetti && <Confetti width={window.innerWidth} height={window.innerHeight} />}
+        <DialogContent dividers sx={{ backgroundColor: '#222222'}}>
+        {showConfetti && <Confetti style={{
+          position:'absolute',
+           width:'100%',
+           height:'100%',
+           marginLeft:'-50px'
+        }}/>}
           <Grid container justifyContent="center" alignItems="center">
             {['b', 'i', 'n', 'g', 'o'].map((key, index) => (
               <Grid key={key} item>

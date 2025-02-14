@@ -244,6 +244,7 @@
     background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent black */
     z-index: 999; /* Lower than menu but covers content */
     display: none;
+    color:#e8f9f6;
   }
   
   /* Show overlay when the menu is open */

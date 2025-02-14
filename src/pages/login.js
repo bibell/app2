@@ -1,11 +1,12 @@
 import './style/login.css'
 import { styled, keyframes } from '@mui/system';
-import {Box,ListItem,Modal,Avatar,Badge,Stack, Typography,TextField, CircularProgress} from '@mui/material'
+import {Box,ListItem,Modal,Avatar,Badge,Stack, Typography,TextField, CircularProgress, Button} from '@mui/material'
 import React, { useEffect, useState,useContext } from "react";
 import { useNavigate } from 'react-router-dom';
 import authAxois from '../requestHandler';
 import { toast, ToastContainer } from 'react-toastify';
 import { UserContext } from '../context/userContext';
+import io from 'socket.io-client'
 
 // key frame from materail ui for animating bingo
 const bounce = keyframes`
@@ -24,6 +25,11 @@ const AnimatedListItem = styled(ListItem)`
   animation: ${bounce} 2s infinite;
   animation-delay: ${props => props.delay || '0s'};
 `;
+
+//// code for socket connection
+const socket=io('https://game.enechawetshop.com',{
+   transports:['websocket']
+})
 
 
 
@@ -87,7 +93,9 @@ const handleCasherLogin=()=>{
     console.log(info)
 
     toast("your login is in progress.....") 
-                
+   
+   
+    
     authAxois.post('/auth/casher/login',info).then((response)=>{
      //const usrinfo=JSON.parse(response.data.message) 
      //console.log(response.data.statusss)
@@ -145,10 +153,15 @@ console.log(info)
 
 
     return(<div>
-         <div className='mainBoard'>
-<ToastContainer/>    
 
-         <div class="firefly">
+<ToastContainer/>    
+<Box sx={{
+   display:{md:'block',xs:'none'}
+}}>
+         <div className='mainBoard'>
+
+
+<div class="firefly">
   <div class="head"></div>
   <div class="wing left"></div>
   <div class="wing right"></div>
@@ -156,9 +169,13 @@ console.log(info)
   <div class="shadow"></div>
 </div>
 
-<div className="animate">
+
+          <div className="animate">
   
-<Box sx={{height:{xs:'200px',md:'200px',xl:'300px'}}}>
+<Box sx={{
+          height:{xs:'200px',md:'200px',xl:'300px',
+         
+          }}}>
       <Stack direction="row" sx={{
         fontSize: '40px',
         fontWeight: 'bold',
@@ -175,8 +192,12 @@ console.log(info)
       
       </Stack>
     </Box>
-</div>
-             <div className='animatex'>
+          </div>
+
+          <div className='animatex' style={{
+             margin:'auto',
+             marginTop:'-50px'
+          }}>
                 <h1>Bingo Bet</h1>
                  <Typography variant='h6' sx={{
                          color:'#fff',
@@ -187,13 +208,112 @@ console.log(info)
                 <div className='btnc'>         
                    <button onClick={handleCasherLogin}><CircularProgress sx={{
                     display:progress,
-                    color:'gold',
-                    width:'50%'
+                  
+                    width:'50%',
+                    marginLeft:'100px',
+                    color:'#fff'
                    }}/>Casher Login</button>
                   
                 </div>   
-             </div>
+          </div>
+
+          
          </div>
+</Box>
+
+<Box sx={{
+   display:{xs:'block',md:'none'},
+   width:'90%',
+   height:'20%',
+   margin:'auto',
+   marginTop:'150px'
+}}>
+
+<Box sx={{
+   width:'300px'
+}}>
+<div class="firefly" style={{marginTop:'-70px'}}>
+  <div class="head"></div>
+  <div class="wing left"></div>
+  <div class="wing right"></div>
+  <div class="glow"></div>
+  <div class="shadow"></div>
+</div>
+
+
+          <div className="animatec" style={{
+             marginTop:'70px',
+             marginLeft:'-20px',
+             width:'100px'
+          }}>
+  
+<Box sx={{
+          height:{xs:'200px',md:'200px',xl:'300px',
+         
+          }}}>
+      <Stack direction="row" sx={{
+        fontSize: '40px',
+        fontWeight: 'bold',
+        color: 'gold',
+        marginTop: '20px',
+        marginLeft:'25px'
+      
+      }}>
+  <AnimatedListItem delay="0s">B</AnimatedListItem>
+        <AnimatedListItem delay="0.2s">I</AnimatedListItem>
+        <AnimatedListItem delay="0.4s">N</AnimatedListItem>
+        <AnimatedListItem delay="0.6s">G</AnimatedListItem>
+        <AnimatedListItem delay="0.8s">O</AnimatedListItem>
+      
+      </Stack>
+    </Box>
+          </div>
+
+          <div className='anima' style={{
+              backgroundColor:'#f1fafa',
+              width:'95%',
+              height:'80%',
+              marginLeft:'10px',
+              marginTop:'-150px',
+              padding:'10px'
+          }}>
+                <h1 style={{
+                   marginLeft:'50px'
+                }}>Bingo Bet</h1>
+                 <Typography variant='h6' sx={{
+                         color:'black',
+                         textAlign:'center',
+                         width:'100px',
+                         marginLeft:'50px'}}>Login with</Typography>
+                         <input value={name} onChange={(e)=>{setName(e.target.value)}} placeholder='User Name' style={{
+                            padding:'10px',
+                            margin:'10px',
+                            width:'90%'
+                         }}/>
+                         <input type='password' onChange={(e)=>{setPassword(e.target.value)}} placeholder='password' style={{
+                            padding:'10px',
+                            margin:'10px',
+                            width:'90%'
+                         }}/>
+                         <br/><br/>
+                <div className='btnc'>         
+                   <button onClick={handleCasherLogin} style={{
+                     marginLeft:'-50px',
+                     width:'200px'
+                   }}><CircularProgress sx={{
+                    display:progress,
+                    color:'gold',
+                    width:'50%',
+                    marginLeft:'-300px'
+                   }}/>Casher Login</button>
+                  
+                </div>   
+          </div>
+</Box>
+
+
+</Box>
+
     </div>)
 }
 
