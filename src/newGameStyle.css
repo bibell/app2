@@ -10,6 +10,7 @@
     display: flex;
     justify-content: space-between;
     margin-bottom: 20px;
+    font-style:inherit;
   }
   
   .round-info {
@@ -91,10 +92,11 @@
     cursor: pointer;
     transition: background 0.3s;
     color:rgb(34, 39, 41);
-    color:#127df8;
+    color:#e5f3fc;
   }
   
   button:hover {
     background: #d4af0d;
+    color:rgb(235, 235, 12);
   }
   

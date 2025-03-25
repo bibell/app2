@@ -27,9 +27,7 @@ const AnimatedListItem = styled(ListItem)`
 `;
 
 //// code for socket connection
-const socket=io('https://game.enechawetshop.com',{
-   transports:['websocket']
-})
+const socket=null
 
 
 
@@ -198,21 +196,24 @@ console.log(info)
              margin:'auto',
              marginTop:'-50px'
           }}>
-                <h1>Bingo Bet</h1>
-                 <Typography variant='h6' sx={{
-                         color:'#fff',
-                         textAlign:'center'}}>Login with</Typography>
-                         <input value={name} onChange={(e)=>{setName(e.target.value)}} placeholder='User Name'/>
-                         <input type='password' onChange={(e)=>{setPassword(e.target.value)}} placeholder='password'/>
+             
+                         <Typography sx={{color:'#fff',fontSize:'15px',marginLeft:"40px"}}>Username</Typography> 
+                         <input value={name} onChange={(e)=>{setName(e.target.value)}} placeholder='User Name' style={{backgroundColor:"#fff",width:"300px",borderRadius:"5px",color:"black"}}/>
+                          <br/>
+                         <Typography sx={{color:'#fff',fontSize:'15px',marginLeft:"40px",marginTop:'20px'}}>Password</Typography>
+                         <input type='password' onChange={(e)=>{setPassword(e.target.value)}} placeholder='password' style={{backgroundColor:"#fff",width:"300px",borderRadius:"5px",color:"black"}}/>
                          <br/><br/>
-                <div className='btnc'>         
-                   <button onClick={handleCasherLogin}><CircularProgress sx={{
+                <div className='btnccx'>         
+                   <button onClick={handleCasherLogin} style={{
+                     width:"65%",
+                     marginLeft:"40px"
+                   }}><CircularProgress style={{
                     display:progress,
-                  
-                    width:'50%',
-                    marginLeft:'100px',
+                    backgroundColor:'blue',
+                    width:'100%',
+                    marginLeft:'100%',
                     color:'#fff'
-                   }}/>Casher Login</button>
+                   }}/>Login</button>
                   
                 </div>   
           </div>

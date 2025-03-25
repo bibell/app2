@@ -3,7 +3,7 @@ import _ from "underscore";
 
 class BingoBoard extends React.Component {
   render() {
-    const { balls, currentCalledBall } = this.props;
+    const { balls, currentCalledBall, bgcolors } = this.props;
 
     // Flatten balls into a single array
     const flattenedBalls = _.flatten(
@@ -17,141 +17,152 @@ class BingoBoard extends React.Component {
     }
 
     // Get ball style dynamically
-    const getBallStyle = (ball) => {
-      let style = {
+    const getBallStyle = (balls) => {
+       // Apply animation for the currently called ball
+      let isCurrentBall=false;
+       const currentCalledBall = _.where(this.props.balls, { active: true })[0];
+      // console.log(currentCalledBall)
+       if (balls.number === currentCalledBall?.number) {
+              isCurrentBall = true;
+          }
+
+      // Set dynamic background color
+      const backgroundColor = balls.called
+        ? bgcolors==="White"? "black" : "yellow"
+        : bgcolors === "black"
+        ? "#a31a1a"
+        : bgcolors === "red"
+        ? "#a31a1a"
+        : bgcolors
+        
+
+      // Set dynamic text color based on background
+      const textColor = balls.called
+        ? bgcolors==="White"?"White":"black"
+        : bgcolors === "black"
+        ? "white"
+        : bgcolors === "yellow"
+        ? "black"
+        : bgcolors === "red"
+        ? "#fff"
+        : bgcolors === "white"
+        ? "#fff"
+        : "black";
+
+      return {
         width: "50px",
-        height: "50px",
-        borderRadius: "50%",
+        height: "40px",
+        borderRadius: "4px",
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
-        fontSize: "18px",
+        fontSize: "20px",
         fontWeight: "bold",
         textAlign: "center",
-        boxSizing: "border-box",
+        backgroundColor: backgroundColor,
+        color: textColor,
+        border: bgcolors==="White" ? "0.2px solid black" : "1px solid red",
         transition: "transform 0.2s, box-shadow 0.2s",
+        cursor: "pointer",
+        animation: isCurrentBall ? "blink 1s infinite" : "none", // Blinking animation for the current called ball
       };
+    };
 
-      if (ball.called) {
-        // Custom styles based on the letter for called numbers
-        if (ball.letter === "N") {
-          style.backgroundColor = "white";
-          style.color = "black";
-        } else if (ball.letter === "G") {
-          style.backgroundColor = "green";
-          style.color = "white";
-        } else if (ball.letter === "O") {
-          style.backgroundColor = "gold";
-          style.color = "black";
-        } else if (ball.letter === "I") {
-          style.backgroundColor = "red";
-          style.color = "white";
-        } else if (ball.letter === "B") {
-          style.backgroundColor = "blue";
-          style.color = "white";
-        }
-
-        // Add white border for called numbers
-        style.border = "2px solid white";
-
-        // Apply blink or rotation animation for the current called ball
-        if (
-          currentCalledBall &&
-          ball.letter === currentCalledBall.letter &&
-          ball.number === currentCalledBall.number
-        ) {
-          style.animation = "blinkRotate 1s infinite"; // Apply both blink and rotation
-        }
-      } else {
-        // Default style for uncalled balls
-        style.backgroundColor = "black";
-        style.color = "gray";
-      }
-
-      return style;
+    const styles = {
+      container: {
+        textAlign: "center",
+        backgroundColor: bgcolors,
+        padding: "20px",
+        marginTop: "-95px",
+        minHeight: "100vh",
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+      },
+      boardContainer: {
+        display: "flex",
+        alignItems: "center",
+        gap: "20px",
+      },
+      letterColumn: {
+        display: "flex",
+        flexDirection: "column",
+        gap: "10px",
+      },
+      letterStyle: (index) => {
+        const colorArray = ["blue", "red", "gray", "green", "yellow"];
+        return {
+          fontSize: "15px",
+          fontWeight: "bold",
+          color: bgcolors==="White" ? "#fff" : "black",
+          backgroundColor: bgcolors === "White" ? colorArray[index] : "#FF9800",
+          padding: "10px",
+          borderRadius: bgcolors==="White"? "10px" : "5px",
+          border: "1px solid yellow",
+          borderTop: "none",
+          width: "40px",
+          height: "35px",
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+        };
+      },
+      board: {
+        display: "grid",
+        gap: "5px",
+        padding: "15px",
+        marginLeft: "50px",
+      },
+      row: {
+        display: "flex",
+        justifyContent: "center",
+        gap: "5px",
+        backgroundColor: bgcolors,
+      },
     };
 
     return (
-      <div className="board-container" style={styles.boardContainer}>
-        <div style={styles.letterColumn}>
-          {['B', 'I', 'N', 'G', 'O'].map((letter, index) => (
-            <div key={letter} style={styles.letterStyle(index)}>
-              {letter}
-            </div>
-          ))}
-        </div>
-        <div className="board" style={styles.board}>
-          {rows.map((row, rowIndex) => (
-            <div key={`row-${rowIndex}`} style={styles.row}>
-              {row.map((ball) => (
-                <div key={ball.number} style={getBallStyle(ball)}>
-                  {ball.number}
-                </div>
-              ))}
-            </div>
-          ))}
+      <div style={styles.container}>
+        <div style={styles.boardContainer}>
+          <div style={styles.letterColumn}>
+            {["B", "I", "N", "G", "O"].map((letter, index) => (
+              <div key={letter} style={styles.letterStyle(index)}>
+                {letter}
+              </div>
+            ))}
+          </div>
+          <div className="board" style={styles.board}>
+            {rows.map((row, rowIndex) => (
+              <div key={`row-${rowIndex}`} style={styles.row}>
+                {row.map((balls) => (
+                  <div key={balls.number} style={getBallStyle(balls)}>
+                    {balls.number}
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     );
   }
 }
 
-const styles = {
-  boardContainer: {
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
-    gap: "20px",
-    flexDirection: "row",
-   
-  },
-  letterColumn: {
-    display: "flex",
-    flexDirection: "column",
-    justifyContent: "space-between",
-    gap: "20px",
-    alignItems: "center",
-    height: "90%",
-    fontWeight:'bold',
-    fontSize:'40px',
-    backgroundColor:'#fff',
-    marginLeft:'50px'
-  },
-  letterStyle: (index) => {
-    const colors = ["blue", "red", "black", "green", "gold"];
-    return {
-      fontSize: "30px",      // Font size for the letter
-      fontWeight: "bold",
-      color: colors[index],  // Specific letter color
-      backgroundColor: "white", // White background for all letters
-      padding: "10px",        // Padding around the letters
-      borderRadius: "5px",    // Optional: rounded corners for better appearance
-      textAlign: "center",    // Center text inside the div
-      width: "50px",          // Set width for consistent letter size
-      height: "50px",         // Set height for consistency
-    };
-  },
-  board: {
-    display: "grid",
-    gap: "10px",
-    justifyContent: "center",
-    padding: "20px",
-  },
-  row: {
-    display: "flex",
-    justifyContent: "center",
-    gap: "10px",
-  },
-};
-
-// CSS animation for blinking and rotating effect (ensure this is in your CSS file)
+// Add the blinking animation to the global styles
 const styleSheet = document.styleSheets[0];
-styleSheet.insertRule(`
-  @keyframes blinkRotate {
-    0% { opacity: 1; transform: rotate(0deg); }
-    50% { opacity: 0.5; transform: rotate(180deg); }
-    100% { opacity: 1; transform: rotate(360deg); }
-  }
-`, styleSheet.cssRules.length);
+if (styleSheet) {
+  styleSheet.insertRule(
+    `
+    @keyframes blink {
+      0% { opacity: 1; }
+      50% { opacity: 0.5; }
+      100% { opacity: 1; }
+    }
+  `,
+    styleSheet.cssRules.length
+  );
+} else {
+  console.error("Stylesheet not found. Blinking animation may not work.");
+}
 
 export default BingoBoard;

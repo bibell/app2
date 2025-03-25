@@ -4,7 +4,7 @@
  * https://karol.dev
  * http://github.com/karolbrennan
  */
-import React, { Component } from "react";
+import React, { Component,createRef  } from "react";
 import _ from "underscore";
 import Select from "react-select";
 // Styles and Images
@@ -108,11 +108,257 @@ import b72 from './audio1/b72.mp3';
 import b73 from './audio1/b73.mp3';
 import b74 from './audio1/b74.mp3';
 import b75 from './audio1/b75.mp3';
+
+
+/// import sound two for woman call
+import w1 from './audio2/w1.mp3';
+import w2 from './audio2/w2.mp3';
+import w3 from './audio2/w3.mp3';
+import w4 from './audio2/w4.mp3';
+import w5 from './audio2/w5.mp3';
+import w6 from './audio2/w6.mp3';
+import w7 from './audio2/w7.mp3';
+import w8 from './audio2/w8.mp3';
+import w9 from './audio2/w9.mp3';
+import w10 from './audio2/w10.mp3';
+import w11 from './audio2/w11.mp3';
+import w12 from './audio2/w12.mp3';
+import w13 from './audio2/w13.mp3';
+import w14 from './audio2/w14.mp3';
+import w15 from './audio2/w15.mp3';
+import w16 from './audio2/w16.mp3';
+import w17 from './audio2/w17.mp3';
+import w18 from './audio2/w18.mp3';
+import w19 from './audio2/w19.mp3';
+import w20 from './audio2/w20.mp3';
+import w21 from './audio2/w21.mp3';
+import w22 from './audio2/w22.mp3';
+import w23 from './audio2/w23.mp3';
+import w24 from './audio2/w24.mp3';
+import w25 from './audio2/w25.mp3';
+import w26 from './audio2/w26.mp3';
+import w27 from './audio2/w27.mp3';
+import w28 from './audio2/w28.mp3';
+import w29 from './audio2/w29.mp3';
+import w30 from './audio2/w30.mp3';
+import w31 from './audio2/w31.mp3';
+import w32 from './audio2/w32.mp3';
+import w33 from './audio2/w33.mp3';
+import w34 from './audio2/w34.mp3';
+import w35 from './audio2/w35.mp3';
+import w36 from './audio2/w36.mp3';
+import w37 from './audio2/w37.mp3';
+import w38 from './audio2/w38.mp3';
+import w39 from './audio2/w39.mp3';
+import w40 from './audio2/w40.mp3';
+import w41 from './audio2/w41.mp3';
+import w42 from './audio2/w42.mp3';
+import w43 from './audio2/w43.mp3';
+import w44 from './audio2/w44.mp3';
+import w45 from './audio2/w45.mp3';
+import w46 from './audio2/w46.mp3';
+import w47 from './audio2/w47.mp3';
+import w48 from './audio2/w48.mp3';
+import w49 from './audio2/w49.mp3';
+import w50 from './audio2/w50.mp3';
+import w51 from './audio2/w51.mp3';
+import w52 from './audio2/w52.mp3';
+import w53 from './audio2/w53.mp3';
+import w54 from './audio2/w54.mp3';
+import w55 from './audio2/w55.mp3';
+
+import w56 from './audio2/w56.mp3';
+import w57 from './audio2/w57.mp3';
+import w58 from './audio2/w58.mp3';
+import w59 from './audio2/w59.mp3';
+import w60 from './audio2/w60.mp3';
+import w61 from './audio2/w61.mp3';
+import w62 from './audio2/w62.mp3';
+import w63 from './audio2/w63.mp3';
+import w64 from './audio2/w64.mp3';
+import w65 from './audio2/w65.mp3';
+import w66 from './audio2/w66.mp3';
+import w67 from './audio2/w67.mp3';
+import w68 from './audio2/w68.mp3';
+import w69 from './audio2/w69.mp3';
+import w70 from './audio2/w70.mp3';
+import w71 from './audio2/w71.mp3';
+import w72 from './audio2/w72.mp3';
+import w73 from './audio2/w73.mp3';
+import w74 from './audio2/w74.mp3';
+import w75 from './audio2/w75.mp3';
+
+
+//// import amharic arada call
+import mr1 from './audio4/mr1.mp3';
+import mr2 from './audio4/mr2.mp3';
+import mr3 from './audio4/mr3.mp3';
+import mr4 from './audio4/mr4.mp3';
+import mr5 from './audio4/mr5.mp3';
+import mr6 from './audio4/mr6.mp3';
+import mr7 from './audio4/mr7.mp3';
+import mr8 from './audio4/mr8.mp3';
+import mr9 from './audio4/mr9.mp3';
+import mr10 from './audio4/mr10.mp3';
+import mr11 from './audio4/mr11.mp3';
+import mr12 from './audio4/mr12.mp3';
+import mr13 from './audio4/mr13.mp3';
+import mr14 from './audio4/mr14.mp3';
+import mr15 from './audio4/mr15.mp3';
+import mr16 from './audio4/mr16.mp3';
+import mr17 from './audio4/mr17.mp3';
+import mr18 from './audio4/mr18.mp3';
+import mr19 from './audio4/mr19.mp3';
+import mr20 from './audio4/mr20.mp3';
+import mr21 from './audio4/mr21.mp3';
+import mr22 from './audio4/mr22.mp3';
+import mr23 from './audio4/mr23.mp3';
+import mr24 from './audio4/mr24.mp3';
+import mr25 from './audio4/mr25.mp3';
+import mr26 from './audio4/mr26.mp3';
+import mr27 from './audio4/mr27.mp3';
+import mr28 from './audio4/mr28.mp3';
+import mr29 from './audio4/mr29.mp3';
+import mr30 from './audio4/mr30.mp3';
+import mr31 from './audio4/mr31.mp3';
+import mr32 from './audio4/mr32.mp3';
+import mr33 from './audio4/mr33.mp3';
+import mr34 from './audio4/mr34.mp3';
+import mr35 from './audio4/mr35.mp3';
+import mr36 from './audio4/mr36.mp3';
+import mr37 from './audio4/mr37.mp3';
+import mr38 from './audio4/mr38.mp3';
+import mr39 from './audio4/mr39.mp3';
+import mr40 from './audio4/mr40.mp3';
+import mr41 from './audio4/mr41.mp3';
+import mr42 from './audio4/mr42.mp3';
+import mr43 from './audio4/mr43.mp3';
+import mr44 from './audio4/mr44.mp3';
+import mr45 from './audio4/mr45.mp3';
+import mr46 from './audio4/mr46.mp3';
+import mr47 from './audio4/mr47.mp3';
+import mr48 from './audio4/mr48.mp3';
+
+import mr49 from './audio4/mr49.mp3';
+import mr50 from './audio4/mr50.mp3';
+import mr51 from './audio4/mr51.mp3';
+import mr52 from './audio4/mr52.mp3';
+import mr53 from './audio4/mr53.mp3';
+import mr54 from './audio4/mr54.mp3';
+import mr55 from './audio4/mr55.mp3';
+import mr56 from './audio4/mr56.mp3';
+import mr57 from './audio4/mr57.mp3';
+import mr58 from './audio4/mr58.mp3';
+import mr59 from './audio4/mr59.mp3';
+import mr60 from './audio4/mr60.mp3';
+import mr61 from './audio4/mr61.mp3';
+import mr62 from './audio4/mr62.mp3';
+import mr63 from './audio4/mr63.mp3';
+import mr64 from './audio4/mr64.mp3';
+import mr65 from './audio4/mr65.mp3';
+import mr66 from './audio4/mr66.mp3';
+import mr67 from './audio4/mr67.mp3';
+import mr68 from './audio4/mr68.mp3';
+import mr69 from './audio4/mr69.mp3';
+import mr70 from './audio4/mr70.mp3';
+import mr71 from './audio4/mr71.mp3';
+import mr72 from './audio4/mr72.mp3';
+import mr73 from './audio4/mr73.mp3';
+import mr74 from './audio4/mr74.mp3';
+import mr75 from './audio4/mr75.mp3';
+
+
+///// man 2 voice displaying 
+import m1 from './audio3/m1.mp3';
+import m2 from './audio3/m2.mp3';
+import m3 from './audio3/m3.mp3';
+import m4 from './audio3/m4.mp3';
+import m5 from './audio3/m5.mp3';
+import m6 from './audio3/m6.mp3';
+import m7 from './audio3/m7.mp3';
+import m8 from './audio3/m8.mp3';
+import m9 from './audio3/m9.mp3';
+import m10 from './audio3/m10.mp3';
+import m11 from './audio3/m11.mp3';
+import m12 from './audio3/m12.mp3';
+import m13 from './audio3/m13.mp3';
+import m14 from './audio3/m14.mp3';
+//import m14 from './audio3/m15.mp3';
+import m15 from './audio3/m15.mp3';
+import m16 from './audio3/m16.mp3';
+import m17 from './audio3/m17.mp3';
+import m18 from './audio3/m18.mp3';
+import m19 from './audio3/m19.mp3';
+import m20 from './audio3/m20.mp3';
+import m21 from './audio3/m21.mp3';
+import m22 from './audio3/m22.mp3';
+import m23 from './audio3/m23.mp3';
+import m24 from './audio3/m24.mp3';
+import m25 from './audio3/m25.mp3';
+import m26 from './audio3/m26.mp3';
+import m27 from './audio3/m27.mp3';
+import m28 from './audio3/m28.mp3';
+import m29 from './audio3/m29.mp3';
+import m30 from './audio3/m30.mp3';
+import m31 from './audio3/m31.mp3';
+import m32 from './audio3/m32.mp3';
+import m33 from './audio3/m33.mp3';
+import m34 from './audio3/m34.mp3';
+import m35 from './audio3/m35.mp3';
+import m36 from './audio3/m36.mp3';
+import m37 from './audio3/m37.mp3';
+import m38 from './audio3/m38.mp3';
+import m39 from './audio3/m39.mp3';
+import m40 from './audio3/m40.mp3';
+import m41 from './audio3/m41.mp3';
+
+import m42 from './audio3/m42.mp3';
+import m43 from './audio3/m43.mp3';
+import m44 from './audio3/m44.mp3';
+import m45 from './audio3/m45.mp3';
+import m46 from './audio3/m46.mp3';
+import m47 from './audio3/m47.mp3';
+import m48 from './audio3/m48.mp3';
+import m49 from './audio3/m49.mp3';
+import m50 from './audio3/m50.mp3';
+import m51 from './audio3/m51.mp3';
+import m52 from './audio3/m52.mp3';
+import m53 from './audio3/m53.mp3';
+import m54 from './audio3/m54.mp3';
+import m55 from './audio3/m55.mp3';
+import m56 from './audio3/m56.mp3';
+import m57 from './audio3/m57.mp3';
+import m58 from './audio3/m58.mp3';
+import m59 from './audio3/m59.mp3';
+import m60 from './audio3/m60.mp3';
+import m61 from './audio3/m61.mp3';
+import m62 from './audio3/m62.mp3';
+import m63 from './audio3/m63.mp3';
+import m64 from './audio3/m64.mp3';
+import m65 from './audio3/m65.mp3';
+
+import m66 from './audio3/m66.mp3';
+import m67 from './audio3/m67.mp3';
+import m68 from './audio3/m68.mp3';
+import m69 from './audio3/m69.mp3';
+import m70 from './audio3/m70.mp3';
+import m71 from './audio3/m71.mp3';
+import m72 from './audio3/m72.mp3';
+import m73 from './audio3/m73.mp3';
+import m74 from './audio3/m74.mp3';
+import m75 from './audio3/m75.mp3';
+
+
+//// shuffle sound!
+import boch from './audio1/boch.mp3'
+
+
+
 import bingo from './audio1/bingo.mp3'
 import stop from './audio1/stop.mp3'
 import { toast, ToastContainer } from "react-toastify";
 import authAxois from "./requestHandler.js";
-import {Box,Button,ListItem,Modal,Slide,Stack,Typography} from '@mui/material'
+import {Box,Button,ListItem,Modal,Slide,Stack,TextField,Typography} from '@mui/material'
 import { DataGrid } from '@mui/x-data-grid';
 import {MenuItem, FormControl, InputLabel } from '@mui/material';
 //import { Select, MenuItem, InputLabel, FormControl, Box } from '@mui/material';
@@ -123,7 +369,59 @@ import pause from './images/pause.jpg'
 import play from './images/play.jpg'
 import BingoGame from "./newGame.js";
 
+
+import DashboardIcon from "@mui/icons-material/Dashboard";
+import CasinoIcon from "@mui/icons-material/Casino";
+import AddCardIcon from "@mui/icons-material/AddCard";
+import ViewListIcon from "@mui/icons-material/ViewList";
+import SettingsIcon from "@mui/icons-material/Settings";
+import LogoutIcon from "@mui/icons-material/Logout";
+import CloseIcon from "@mui/icons-material/Close";
+import ethio from './images/ethio.jpg'
+import money2 from './images/money2.png'
+
+
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+
+
+import {
+    //Modal,
+    //Slide,
+    //Box,
+    //Typography,
+    //Stack,
+    //ListItem,
+    ListItemIcon,
+    ListItemText,
+    IconButton,
+    Card, CardContent,
+    Zoom,
+    Radio,  FormLabel, RadioGroup, FormControlLabel, Paper, Divider,
+	Table,
+	TableBody,
+	TableCell,
+	TableContainer,
+	TableHead,
+	TableRow,
+  } from "@mui/material";
+
+import { Visibility, VisibilityOff, AttachMoney, TrendingUp, PieChart, Casino } from "@mui/icons-material";
+//import { useNavigate as navigate} from "react-router-dom";
+import { withRouter } from "./routers.js";
+import { Navigate,Link } from "react-router-dom";
+
+
+import VisibilityIcon from "@mui/icons-material/Visibility";
+import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
+import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
+import TrendingUpIcon from "@mui/icons-material/TrendingUp";
+import AccountBalanceWalletIcon from "@mui/icons-material/AccountBalanceWallet";
+
+import { Fullscreen, FullscreenExit, Brightness4, Brightness7 } from "@mui/icons-material";
+//import CloseIcon from "@mui/icons-material/Close";
+
 //let takencards=[];
+
 let  number_of_players=0;
 let sounc=''
 let magicSound=[]
@@ -279,6 +577,8 @@ for(let a=1;a<=75;a++){
 
 
 class LetsPlayBingo extends Component {
+
+
 	static contextType = UserContext;
 	/*
 	 * Constructor
@@ -294,6 +594,7 @@ class LetsPlayBingo extends Component {
 
 		this.state = {
 			rows:[],
+			
 			betamount:10,
 			level:0,
 			percentage:0.2,
@@ -311,6 +612,10 @@ class LetsPlayBingo extends Component {
 			amountValue:10,
 			showAlert: false,
 			showBackdrop: false,
+      fastCard:false,
+      buttonInput:0,
+      selectedSoundOption:1,
+      shuffle:false,
 			balls: {
 				1: { letter: "B", number: 1, called: false, active: false },
 				2: { letter: "B", number: 2, called: false, active: false },
@@ -415,6 +720,23 @@ class LetsPlayBingo extends Component {
 			pressedButtons: {}, // Track which buttons are pressed
 			userCards:[],
 			connection:false,
+            modernSideBar:false,
+            houseName:'',
+            visibleItems: {}, // Store visibility state for each item
+            setting:false,
+            winnAmount:'block',
+            pattern:"1 pattern",
+            theme:'black',
+            colors:"#B71C1C",
+			todayJackPot:0,
+			jackPot:0,
+			jackpotModal:false,
+			isVisible:false,
+			houseJackpot:0,
+			playerJackpot:0,
+            isFullscreen:false,
+            cardIdToRemove: '', // For removing cards
+            gameNumber:0,
 			audioMap:{1: b1,
 			2: b2,
 			3: b3,
@@ -430,48 +752,48 @@ class LetsPlayBingo extends Component {
 			75: b75,
 		    socket:null},
 
-			audioMap2:{1: b1,
-				2: b2,
-				3: b3,
-				4: b4,
-				5: b5,
-				6: b6,
-				7: b7,
-				8: b8,
-				9: b9,
-				10: b10,11:b11,12:b12,13:b13,14:b14,15:b15,16:b16,17:b17,18:b18,19:b19,20:b20,21:b21,22:b22,23:b23,24:b24,25:b25,26:b26,27:b27,28:b28,29:b29,30:b30,31:b31,32:b32,33:b33,34:b34,35:b35,36:b36,37:b37,38:b38,39:b39,40:b40,
-				41:b41,42:b42,43:b43,44:b44,45:b45,46:b46,47:b47,48:b48,49:b49,50:b50,51:b51,52:b52,53:b53,54:b54,55:b55,56:b56,57:b57,58:b58,59:b59,60:b60,61:b61,62:b62,63:b63,64:b64,65:b65,66:b66,67:b67,68:b68,69:b69,70:b70,71:b71,72:b72,73:b73,74:b74,
+			audioMap2:{1: w1,
+				2: w2,
+				3: w3,
+				4: w4,
+				5: w5,
+				6: w6,
+				7: w7,
+				8: w8,
+				9: w9,
+				10: w10,11:w11,12:w12,13:w13,14:w14,15:w15,16:w16,17:w17,18:w18,19:w19,20:w20,21:w21,22:w22,23:w23,24:w24,25:w25,26:w26,27:w27,28:w28,29:w29,30:w30,31:w31,32:w32,33:w33,34:w34,35:w35,36:w36,37:w37,38:w38,39:w39,40:w40,
+				41:w41,42:w42,43:w43,44:w44,45:w45,46:w46,47:w47,48:w48,49:w49,50:w50,51:w51,52:w52,53:w53,54:w54,55:w55,56:w56,57:w57,58:w58,59:w59,60:w60,61:w61,62:w62,63:w63,64:w64,65:w65,66:w66,67:w67,68:w68,69:w69,70:w70,71:w71,72:w72,73:w73,74:w74,
 				//... continue mapping up to 75
-				75: b75},
+				75: w75,socket:null},
 
 
-		    audioMap3:{1: b1,
-					2: b2,
-					3: b3,
-					4: b4,
-					5: b5,
-					6: b6,
-					7: b7,
-					8: b8,
-					9: b9,
-					10: b10,11:b11,12:b12,13:b13,14:b14,15:b15,16:b16,17:b17,18:b18,19:b19,20:b20,21:b21,22:b22,23:b23,24:b24,25:b25,26:b26,27:b27,28:b28,29:b29,30:b30,31:b31,32:b32,33:b33,34:b34,35:b35,36:b36,37:b37,38:b38,39:b39,40:b40,
-					41:b41,42:b42,43:b43,44:b44,45:b45,46:b46,47:b47,48:b48,49:b49,50:b50,51:b51,52:b52,53:b53,54:b54,55:b55,56:b56,57:b57,58:b58,59:b59,60:b60,61:b61,62:b62,63:b63,64:b64,65:b65,66:b66,67:b67,68:b68,69:b69,70:b70,71:b71,72:b72,73:b73,74:b74,
+		    audioMap3:{1: m1,
+					2: m2,
+					3: m3,
+					4: m4,
+					5: m5,
+					6: m6,
+					7: m7,
+					8: m8,
+					9: m9,
+					10: m10,11:m11,12:m12,13:m13,14:m14,15:m15,16:m16,17:m17,18:m18,19:m19,20:m20,21:m21,22:m22,23:m23,24:m24,25:m25,26:m26,27:m27,28:m28,29:m29,30:m30,31:m31,32:m32,33:m33,34:m34,35:m35,36:m36,37:m37,38:m38,39:m39,40:m40,
+					41:m41,42:m42,43:m43,44:m44,45:m45,46:m46,47:m47,48:m48,49:m49,50:m50,51:m51,52:m52,53:m53,54:m54,55:m55,56:m56,57:m57,58:m58,59:m59,60:m60,61:m61,62:m62,63:m63,64:m64,65:m65,66:m66,67:m67,68:m68,69:m69,70:m70,71:m71,72:m72,73:m73,74:m74,
 					//... continue mapping up to 75
 					75: b75},	
 					
-			audioMap4:{1: b1,
-						2: b2,
-						3: b3,
-						4: b4,
-						5: b5,
-						6: b6,
-						7: b7,
-						8: b8,
-						9: b9,
-						10: b10,11:b11,12:b12,13:b13,14:b14,15:b15,16:b16,17:b17,18:b18,19:b19,20:b20,21:b21,22:b22,23:b23,24:b24,25:b25,26:b26,27:b27,28:b28,29:b29,30:b30,31:b31,32:b32,33:b33,34:b34,35:b35,36:b36,37:b37,38:b38,39:b39,40:b40,
-						41:b41,42:b42,43:b43,44:b44,45:b45,46:b46,47:b47,48:b48,49:b49,50:b50,51:b51,52:b52,53:b53,54:b54,55:b55,56:b56,57:b57,58:b58,59:b59,60:b60,61:b61,62:b62,63:b63,64:b64,65:b65,66:b66,67:b67,68:b68,69:b69,70:b70,71:b71,72:b72,73:b73,74:b74,
+			audioMap4:{1: mr1,
+						2: mr2,
+						3: mr3,
+						4: mr4,
+						5: mr5,
+						6: mr6,
+						7: mr7,
+						8: mr8,
+						9: mr9,
+						10: mr10,11:mr11,12:mr12,13:mr13,14:mr14,15:mr15,16:mr16,17:mr17,18:mr18,19:mr19,20:mr20,21:mr21,22:mr22,23:mr23,24:mr24,25:mr25,26:mr26,27:mr27,28:mr28,29:mr29,30:mr30,31:mr31,32:mr32,33:mr33,34:mr34,35:mr35,36:mr36,37:mr37,38:mr38,39:mr39,40:mr40,
+						41:mr41,42:mr42,43:mr43,44:mr44,45:mr45,46:mr46,47:mr47,48:mr48,49:mr49,50:mr50,51:mr51,52:mr52,53:mr53,54:mr54,55:mr55,56:mr56,57:mr57,58:mr58,59:mr59,60:mr60,61:mr61,62:mr62,63:mr63,64:mr64,65:mr65,66:mr66,67:mr67,68:mr68,69:mr69,70:mr70,71:mr71,72:mr72,73:mr73,74:mr74,
 						//... continue mapping up to 75
-						75: b75},
+						75: mr75},
 
 			calledNumbers:{
 				b:[],
@@ -495,61 +817,70 @@ class LetsPlayBingo extends Component {
 			//... continue mapping up to 75
 			75: b75}
 
-        /// oromifa langue
-    	this.audioMap2={1: b1,
-			2: b2,
-			3: b3,
-			4: b4,
-			5: b5,
-			6: b6,
-			7: b7,
-			8: b8,
-			9: b9,
-			10: b10,11:b11,12:b12,13:b13,14:b14,15:b15,16:b16,17:b17,18:b18,19:b19,20:b20,21:b21,22:b22,23:b23,24:b24,25:b25,26:b26,27:b27,28:b28,29:b29,30:b30,31:b31,32:b32,33:b33,34:b34,35:b35,36:b36,37:b37,38:b38,39:b39,40:b40,
-			41:b41,42:b42,43:b43,44:b44,45:b45,46:b46,47:b47,48:b48,49:b49,50:b50,51:b51,52:b52,53:b53,54:b54,55:b55,56:b56,57:b57,58:b58,59:b59,60:b60,61:b61,62:b62,63:b63,64:b64,65:b65,66:b66,67:b67,68:b68,69:b69,70:b70,71:b71,72:b72,73:b73,74:b74,
-			//... continue mapping up to 75
-			75: b75}
-			
-			
-		  /// tgregna langue
-		  this.audioMap3={1: b1,
-			2: b2,
-			3: b3,
-			4: b4,
-			5: b5,
-			6: b6,
-			7: b7,
-			8: b8,
-			9: b9,
-			10: b10,11:b11,12:b12,13:b13,14:b14,15:b15,16:b16,17:b17,18:b18,19:b19,20:b20,21:b21,22:b22,23:b23,24:b24,25:b25,26:b26,27:b27,28:b28,29:b29,30:b30,31:b31,32:b32,33:b33,34:b34,35:b35,36:b36,37:b37,38:b38,39:b39,40:b40,
-			41:b41,42:b42,43:b43,44:b44,45:b45,46:b46,47:b47,48:b48,49:b49,50:b50,51:b51,52:b52,53:b53,54:b54,55:b55,56:b56,57:b57,58:b58,59:b59,60:b60,61:b61,62:b62,63:b63,64:b64,65:b65,66:b66,67:b67,68:b68,69:b69,70:b70,71:b71,72:b72,73:b73,74:b74,
-			//... continue mapping up to 75
-			75: b75}
+        /// woman sound langue
+      this.audioMap2={1: w1,
+				2: w2,
+				3: w3,
+				4: w4,
+				5: w5,
+				6: w6,
+				7: w7,
+				8: w8,
+				9: w9,
+				10: w10,11:w11,12:w12,13:w13,14:w14,15:w15,16:w16,17:w17,18:w18,19:w19,20:w20,21:w21,22:w22,23:w23,24:w24,25:w25,26:w26,27:w27,28:w28,29:w29,30:w30,31:w31,32:w32,33:w33,34:w34,35:w35,36:w36,37:w37,38:w38,39:w39,40:w40,
+				41:w41,42:w42,43:w43,44:w44,45:w45,46:w46,47:w47,48:w48,49:w49,50:w50,51:w51,52:w52,53:w53,54:w54,55:w55,56:w56,57:w57,58:w58,59:w59,60:w60,61:w61,62:w62,63:w63,64:w64,65:w65,66:w66,67:w67,68:w68,69:w69,70:w70,71:w71,72:w72,73:w73,74:w74,
+				//... continue mapping up to 75
+				75: w75}
 			
 		  /// tgregna langue
-		  this.audioMap4={1: b1,
-			2: b2,
-			3: b3,
-			4: b4,
-			5: b5,
-			6: b6,
-			7: b7,
-			8: b8,
-			9: b9,
-			10: b10,11:b11,12:b12,13:b13,14:b14,15:b15,16:b16,17:b17,18:b18,19:b19,20:b20,21:b21,22:b22,23:b23,24:b24,25:b25,26:b26,27:b27,28:b28,29:b29,30:b30,31:b31,32:b32,33:b33,34:b34,35:b35,36:b36,37:b37,38:b38,39:b39,40:b40,
-			41:b41,42:b42,43:b43,44:b44,45:b45,46:b46,47:b47,48:b48,49:b49,50:b50,51:b51,52:b52,53:b53,54:b54,55:b55,56:b56,57:b57,58:b58,59:b59,60:b60,61:b61,62:b62,63:b63,64:b64,65:b65,66:b66,67:b67,68:b68,69:b69,70:b70,71:b71,72:b72,73:b73,74:b74,
-			//... continue mapping up to 75
-			75: b75}	
+      this.audioMap3={1: m1,
+        2: m2,
+        3: m3,
+        4: m4,
+        5: m5,
+        6: m6,
+        7: m7,
+        8: m8,
+        9: m9,
+        10: m10,11:m11,12:m12,13:m13,14:m14,15:m15,16:m16,17:m17,18:m18,19:m19,20:m20,21:m21,22:m22,23:m23,24:m24,25:m25,26:m26,27:m27,28:m28,29:m29,30:m30,31:m31,32:m32,33:m33,34:m34,35:m35,36:m36,37:m37,38:m38,39:m39,40:m40,
+        41:m41,42:m42,43:m43,44:m44,45:m45,46:m46,47:m47,48:m48,49:m49,50:m50,51:m51,52:m52,53:m53,54:m54,55:m55,56:m56,57:m57,58:m58,59:m59,60:m60,61:m61,62:m62,63:m63,64:m64,65:m65,66:m66,67:m67,68:m68,69:m69,70:m70,71:m71,72:m72,73:m73,74:m74,
+        //... continue mapping up to 75
+        75: b75}
+			
+		  /// tgregna langue
+		  this.audioMap4={1: mr1,
+        2: mr2,
+        3: mr3,
+        4: mr4,
+        5: mr5,
+        6: mr6,
+        7: mr7,
+        8: mr8,
+        9: mr9,
+        10: mr10,11:mr11,12:mr12,13:mr13,14:mr14,15:mr15,16:mr16,17:mr17,18:mr18,19:mr19,20:mr20,21:mr21,22:mr22,23:mr23,24:mr24,25:mr25,26:mr26,27:mr27,28:mr28,29:mr29,30:mr30,31:mr31,32:mr32,33:mr33,34:mr34,35:mr35,36:mr36,37:mr37,38:mr38,39:mr39,40:mr40,
+        41:mr41,42:mr42,43:mr43,44:mr44,45:mr45,46:mr46,47:mr47,48:mr48,49:mr49,50:mr50,51:mr51,52:mr52,53:mr53,54:mr54,55:mr55,56:mr56,57:mr57,58:mr58,59:mr59,60:mr60,61:mr61,62:mr62,63:mr63,64:mr64,65:mr65,66:mr66,67:mr67,68:mr68,69:mr69,70:mr70,71:mr71,72:mr72,73:mr73,74:mr74,
+        //... continue mapping up to 75
+        75: mr75}
 		//const [clickedButtons, setClickedButtons] = useState([]);
 //fetch Data
 
 //// adding card numners
 
+this.containerRef = createRef();
 this.toggleMenu=this.toggleMenu.bind(this)
 this.handleButtonClick = this.handleButtonClick.bind(this);
 this.handleChange=this.handleChange.bind(this)
   // Set the contextType to the UserContext
 
+this.toggleVisibility=this.toggleVisibility.bind(this)
+this.toggleHouseVisibility=this.toggleHouseVisibility.bind(this)
+ this.togglePlayerVisibility=this.togglePlayerVisibility.bind(this)
+
+
+ this.handleNavigation=this.handleNavigation.bind(this)
+
+ this.handleAddCard = this.handleAddCard.bind(this);
+ this.handleRemoveCard = this.handleRemoveCard.bind(this);
 ///websocket connection for class based connection
 this.socket=null
 
@@ -558,6 +889,121 @@ const fetcheData=()=>{}
 
 	}
 
+
+    handleRemoveCard = () => {
+        const { cardIdToRemove, pressedButtons, takencards } = this.state;
+      
+        if (cardIdToRemove && pressedButtons[cardIdToRemove]) {
+          const buttonNumber = parseInt(cardIdToRemove);
+      
+          // Update pressedButtons state
+          this.setState((prevState) => ({
+            pressedButtons: {
+              ...prevState.pressedButtons,
+              [buttonNumber]: false, // Reset the pressed state
+            },
+            takencards: prevState.takencards.filter((card) => card !== `card${buttonNumber}`), // Remove from takencards
+            cardIdToRemove: '', // Clear the input field
+          }));
+      
+          // Optionally, call a method to update the selected number
+          this.handleButtonClick(buttonNumber, null);
+        } else {
+          alert("Invalid card ID or card not selected!");
+        }
+      };
+
+    handleAddCard = () => {
+        const { cardIdInput, pressedButtons } = this.state;
+    
+        if (cardIdInput && !pressedButtons[cardIdInput]) {
+          const buttonNumber = parseInt(cardIdInput);
+          if (buttonNumber >= 1 && buttonNumber <= 400) {
+            // Update pressedButtons state
+            /*
+            this.setState((prevState) => ({
+              pressedButtons: {
+                ...prevState.pressedButtons,
+                [buttonNumber]: true,
+              },
+              takencards: [...prevState.takencards, `card${buttonNumber}`], // Add to takencards
+              cardIdInput: '', // Clear the input field
+              //fastCard: false, // Close the modal
+            }));
+              */
+            // Optionally, call a method to update the selected number
+            this.handleButtonClick(buttonNumber, null);
+          } else {
+            alert("Please enter a valid card ID between 1 and 400.");
+          }
+        } else {
+          alert("Invalid card ID or card already selected!");
+        }
+      };
+
+ // Handle voice selection
+ chooseCaller = (e) => {
+    if (e === null) {
+        this.setState({ selectedCaller: this.state.voices[0] });
+    } else {
+        let voice = this.state.voices[e.value];
+        voice.value = e.value;
+        this.setState({ selectedCaller: voice });
+    }
+};
+
+
+
+      // Toggle fullscreen
+  toggleFullscreen = () => {
+    if (!document.fullscreenElement) {
+      this.containerRef.current.requestFullscreen();
+      this.setState({ isFullscreen: true });
+    } else {
+      document.exitFullscreen();
+      this.setState({ isFullscreen: false });
+    }
+  };
+
+  // Toggle theme
+  toggleTheme = () => {
+    this.setState((prevState) => ({
+      theme: prevState.theme === "light" ? "dark" : "light",
+    }));
+  };
+
+
+	handleNavigation=()=>{
+		this.props.navigate('/home/view-cartelas')
+	}
+
+
+toggleVisibility = (id) => {
+        this.setState((prevState) => ({
+          visibleItems: {
+            ...prevState.visibleItems,
+            [id]: !prevState.visibleItems[id],
+          },
+        }));
+      };
+
+
+	  handleClose = () => {
+		this.setState({ jackpotModal: false });
+		//this.props.handleClose();
+	  };
+	
+	  toggleHouseVisibility = () => {
+		this.setState((prevState) => ({
+		  isHouseVisible: !prevState.isHouseVisible,
+		}));
+	  };
+	
+	  togglePlayerVisibility = () => {
+		this.setState((prevState) => ({
+		  isPlayerVisible: !prevState.isPlayerVisible,
+		}));
+	  };
  handleChange = (event) => {
 	this.setState({
 		 percentage:event.target.value
@@ -573,9 +1019,14 @@ cancelSpeech = () => {
 
 
 toggleMenu() {
+    /*
     this.setState(prevState => ({
       menuOpen: !prevState.menuOpen
     }));
+    **/
+   this.setState({
+     modernSideBar:true
+   })
   }
 
 
@@ -614,6 +1065,7 @@ toggleMenu() {
   };
   **/
 
+/*  
   fetchData = async () => {
 	try {
 	  const info = {
@@ -657,7 +1109,67 @@ toggleMenu() {
 	    //this.state.connection=true;
 	}
   };
+*/
 
+fetchData = async () => {
+    try {
+      const info = {
+        name: sessionStorage.getItem('name'),
+      };
+  
+      const response = await authAxois.post('/casher/players/info', info);
+      //console.log('Fetched Data:', response.data.data);
+  
+      // Use a Map to filter out duplicate rows based on 'date' and 'time'
+      const uniqueRowsMap = new Map();
+  
+      response.data.data.forEach((row, index) => {
+        const key = `${row.Date_of_play}-${row.time_of_play}`;
+        if (!uniqueRowsMap.has(key)) {
+          uniqueRowsMap.set(key, {
+            id: index + 1,
+            date: row.Date_of_play, // Format: "Tue Jul 16 2024"
+            time: row.time_of_play,
+            numberOfPlayers: row.number_of_player,
+            betAmount: `${row.betamount} ETB`,
+            revenue: parseFloat(row.revenue), // Parse to float for summing
+          });
+        }
+      });
+  
+      // Convert Map values to an array of unique rows
+      const rows = Array.from(uniqueRowsMap.values());
+  
+      // Calculate the total revenue
+      const totalRevenue = rows.reduce((sum, row) => sum + row.revenue, 0);
+  
+      // Get today's date in the format "YYYY-MM-DD"
+      const today = new Date();
+      const todayDateString = today.toISOString().split('T')[0]; // Format: "2024-07-16"
+  
+      // Filter rows to only include today's playing history
+      const todayRows = rows.filter((row) => {
+        // Parse the fetched date ("Tue Jul 16 2024") into a Date object
+        const fetchedDate = new Date(row.date);
+  
+        // Format the fetched date to "YYYY-MM-DD"
+        const fetchedDateString = fetchedDate.toISOString().split('T')[0];
+  
+        // Compare the formatted dates
+        return fetchedDateString === todayDateString;
+      });
+  
+      // Set the rows, total revenue, and gameNumber in state
+      this.setState({
+        rows,
+        totalRevenue, // Add the total revenue to state
+        gameNumber: todayRows.length, // Set the length of today's playing history
+      });
+    } catch (error) {
+      this.setState({ connection: true });
+      console.error(`Error fetching data: ${error}`);
+    }
+  };
 
   fetchDataWallet(){
 	const info={
@@ -738,7 +1250,7 @@ handleBeforeUnload = (event) => {
   }
 
   handleOffline() {
-    this.setState({ connection: true });
+    //this.setState({ connection: true });
   }
 
   componentDidMount() {
@@ -759,16 +1271,11 @@ window.addEventListener('offline', this.handleOffline);
 
 	 /// emiting data to the listener
 // Create a new Socket.IO connection
- this.state.socket = io('https://mulesocket.render.app',{
-	transports:['websocket']
-});  // Socket.IO server URL (adjust as needed)
-
-// Listen for connection
-this.state.socket.on('connect', () => {
-  console.log('Socket.IO connection established');
-});
+ this.state.socket = null  // Socket.IO server URL (adjust as needed)
 
 
+
+/******* 
 
 // Listen for specific events from the server
 
@@ -792,7 +1299,7 @@ this.state.socket.on('disconnect', (reason) => {
   console.log('Socket.IO disconnected:', reason);
 });
 	 
-
+*************/
   }
   
   componentWillUnmount() {
@@ -910,8 +1417,35 @@ this.state.socket.on('disconnect', (reason) => {
 
 
 say = (number) => {
-	const audio = new Audio(this.audioMap[number]);
-	audio.play();
+   console.log(this.state.selectedSoundOption)
+  if(parseInt(this.state.selectedSoundOption)===1){
+	  let audio = new Audio(this.audioMap[number]);
+	  audio.play();
+   }
+ if(parseInt(this.state.selectedSoundOption)===2){
+  this.setState({
+    delay:4000
+  })
+    let audio = new Audio(this.audioMap2[number]);
+	  audio.play();
+   } 
+   if(parseInt(this.state.selectedSoundOption)===3){
+    this.setState({
+      delay:3000
+    })
+    let audio = new Audio(this.audioMap3[number]);
+	  audio.play();
+   }
+
+   if(parseInt(this.state.selectedSoundOption)===4){
+     this.setState({
+       delay:6500
+     })
+    let audio = new Audio(this.audioMap4[number]);
+	  audio.play();
+   } 
+
+
 };
 
 
@@ -1123,6 +1657,7 @@ say = (number) => {
 		return new Date().getFullYear();
 	}
 
+
 	/*
 	 *  Render Method
 	 *  Displays the bingo page
@@ -1134,10 +1669,108 @@ say = (number) => {
            // Set the contextType to the UserContext
 		   const { user, updateUser } = this.context;
 
+           const { speechEnabled, chooseCaller, selectedCaller } = this.props;
+           const { theme, isFullscreen } = this.state;
+
+           // Button Style
+const buttonStyle = {
+    background: "linear-gradient(180deg,yellow, #FFD700)",
+    color: "#000",
+    width:'130px',
+   
+    border:'1px solid yellow',
+    height:'40px',
+    fontWeight: "bold",
+    fontSize: "10px",
+    padding: "8px 10px",
+    borderRadius: "5px",
+    boxShadow: "0px 4px 6px rgba(0, 0, 0, 0.3)",
+    textTransform: "none",
+  };
+
+
+  const buttonStyle2 = {
+    background: "rgb(201, 7, 7)",
+    color: "#fff",
+    width:'130px',
+    borderRadius:"5px",
+    height:'40px',
+    fontWeight: "bold",
+    fontSize: "10px",
+    padding: "8px 10px",
+    borderRadius: "5px",
+    boxShadow: "0px 4px 6px rgba(0, 0, 0, 0.3)",
+    textTransform: "none",
+  };
+
+
+  const buttonStyle3 = {
+    background: "rgb(54, 41, 241)",
+    color: "#fff",
+    width:'130px',
+    borderRadius:"5px",
+    height:'40px',
+    fontWeight: "bold",
+    fontSize: "10px",
+    padding: "8px 10px",
+    borderRadius: "5px",
+    boxShadow: "0px 4px 6px rgba(0, 0, 0, 0.3)",
+    textTransform: "none",
+  };
+
+
+  const buttonStyle4 = {
+    background:"rgb(22, 20, 20)",
+    color: "#fff",
+    width:'130px',
+    borderRadius:"5px",
+    height:'40px',
+    fontWeight: "bold",
+    fontSize: "10px",
+    padding: "8px 10px",
+    borderRadius: "5px",
+    boxShadow: "0px 4px 6px rgba(0, 0, 0, 0.3)",
+    textTransform: "none",
+  };
+
+  const buttonStyle5 = {
+    background:"rgb(6, 148, 6)",
+    color: "#fff",
+    width:'130px',
+    borderRadius:"5px",
+    height:'40px',
+    fontWeight: "bold",
+    fontSize: "10px",
+    padding: "8px 10px",
+    borderRadius: "5px",
+    boxShadow: "0px 4px 6px rgba(0, 0, 0, 0.3)",
+    textTransform: "none",
+  };
+
+
+
+           const dataItems = [
+            { id: 1, label: "Daily Profit", icon: <AttachMoney sx={{ fontSize: 30, color: "red" }} />,value:this.state.totalRevenueByDay },
+            { id: 2, label: "Current Wallet", icon: <TrendingUp sx={{ fontSize: 30, color: "red" }} />,value:this.state.wallet },
+            { id: 3, label: "Total Revenue", icon: <PieChart sx={{ fontSize: 30, color: "red" }} />,value:this.state.totalRevenue },
+           
+           
+            { id: 6, label: "Today House Jackpot", icon: <Casino sx={{ fontSize: 30, color: "red" }} />,value:this.state.todayJackPot },
+            { id: 7, label: "Today Players Jackpot", icon: <Casino sx={{ fontSize: 30, color: "red" }} />,value:this.state.todayJackPot},
+          ];
+
+          const dataVoice=[
+            { id: 1, val: ethio,latter:`Boy Call` },
+            { id: 2, val: ethio,latter:"Girl Call" },
+            { id: 3, val: ethio,latter:"Man Call" }, 
+            { id: 4, val: ethio,latter:"Amharic Arada Call" },  
+          ]
+
 		return (
+        <div ref={this.containerRef} style={{height:"100%"}}>   
 	      <>		
-		   <Box sx={{display:{md:'block',xl:'block',xs:'none'}}}>	
-			 <div className="">	
+		   <Box sx={{display:{md:'block',xl:'block',xs:'none',backgroundColor:this.state.theme,height:"100%"}}}  >	
+			 <div className="" style={{backgroundColor:this.state.theme}}>	
 				<div id="backdrop" className={this.backdropClasses}></div>
 				<div id="disclaimer" className={this.alertClasses}>
 					<h4 className="no-margin">Bingo! Game</h4>
@@ -1148,16 +1781,157 @@ say = (number) => {
 				</div>
 
 				<header>
-					<div className="row" style={{backgroundColor:this.state.colors,border:'3px solid gold'}}>
+					<div className="row" style={{backgroundColor:this.state.theme,border:'3px solid gold'}} >
 						<div className="col c50">
 							<div className="logo-block">
 								   {/* Hamburger Button */}
-								   <button className="hamburger" onClick={this.toggleMenu} disabled={this.state.gstate} >
+								   <button className="hamburger" onClick={this.toggleMenu} 
+                        disabled={this.state.gstate} 
+                        style={{backgroundColor:"black",color:'#fff',fontSize:"30px"}}>
                                           &#9776; {/* Hamburger Icon */}
                                      </button>
 								
+    <Box sx={{ backgroundColor: theme.bgcolor, 
+               position:"absolute",
+               padding: "10px",
+               
+                display: "flex", 
+                alignItems: "center",
+                marginTop:"130px",
+                marginLeft:"10px", }}>
+                   <Typography sx={{
+                       position:"absolute",
+                       marginLeft:"400px",
+                       marginTop:"-120px",
+                       color:this.state.theme==="White" ? "rgb(6, 148, 6)" :"gold",
+                       fontWeight:"bold",
+                       fontSize:"30px"
+                     }}>{sessionStorage.getItem('name').toUpperCase()} BINGO</Typography>  
+              
+        <Stack direction="row" spacing={2} alignItems="center">
+          {/* GAME 18 Title */}
+         
+          <Typography
+            sx={{
+              fontSize: "larger",
+              fontWeight: "bolder",
+              background: this.state.theme==="White"?"black":"linear-gradient(90deg, #FFD700, #FFF200)",
+              width:'120px', 
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              textTransform: "uppercase",
+            }}
+          >
+            GAME {this.state.gameNumber}
+          </Typography>
+
+          {/* Buttons */}
+          <Typography sx={buttonStyle}>GAME STARTED</Typography>
+          <Typography sx={this.state.theme ==="White"? buttonStyle2 : buttonStyle}>BET MONEY {this.state.betamount} BIRR</Typography>
+          <Typography sx={this.state.theme==="White"? buttonStyle3 : buttonStyle}>WIN MONEY { this.state.takencards.length*this.state.amountValue-parseInt(this.state.takencards.length*this.state.amountValue*this.state.percentage)} BIRR</Typography>
+          <Typography sx={this.state.theme==="White"? buttonStyle4 : buttonStyle}>{this.state.takencards.length} CARTELA SELECTED</Typography>
+          <Typography sx={this.state.theme==="White"? buttonStyle5 : buttonStyle}>{this.state.pattern} CLOSE</Typography>
+        </Stack>
+      </Box>
+
+
 								 
-								<span className="logo-title" style={{color:'gold',marginLeft:'100px'}}>Visit us on  bingobet.net</span>
+								<span className="logo-title" style={{color:'gold',marginLeft:'100px'}}>{this.state.houseName}</span>
+
+                               
+                <div
+  className="caller-sele"
+  style={{
+    position: "absolute",
+    marginTop: "1px",
+    marginLeft: "700px",
+  }}
+>
+  {this.state.speechEnabled ? (
+    <>
+      <Stack
+        direction="row"
+        sx={{
+          color: "#fff",
+          alignItems: "center",
+          gap: "10px",
+          width: "500px",
+        }}
+      >
+        {/* Voice Selection Dropdown */}
+        <div
+          className="caller-selection"
+          style={{ marginTop: "20px", textAlign: "center" }}
+        >
+          {this.state.speechEnabled ? (
+            <>
+              <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                {/* Image Preview for Selected Voice */}
+                {this.state.selectedSoundOption && (
+                  <img
+                    src={
+                     dataVoice[0].val
+                    }
+                    alt="Selected Voice"
+                    style={{
+                      position:"absolute",
+                      width: "20px",
+                      height: "20px",
+                      borderRadius: "30%",
+                      border: "1px solid #ccc",
+                      marginLeft:"5px"
+                    }}
+                  />
+                )}
+
+                {/* Dropdown */}
+                <select
+                  style={{
+                    width: "140px",
+                    height: "30px",
+                    borderRadius: "5px",
+                    //padding: "5px",
+                    paddingLeft:"35px"
+                  }}
+                  onChange={(e) =>
+                    this.setState({ selectedSoundOption: e.target.value })
+                  }
+                >
+                  {dataVoice.map((item) => (
+                    <option key={item.id} value={item.id}>
+                      {item.latter} &#x1F3A7; {/* Headphone Emoji */}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </>
+          ) : (
+            <span className="small-text single-line-height">
+              Sorry, your browser doesn't support our vocal caller! Try Chrome!
+            </span>
+          )}
+        </div>
+
+        {/* Fullscreen Toggle Button */}
+           {/* Fullscreen Toggle Button */}
+           <ListItem sx={{cursor: 'pointer',marginLeft:'-20px',width:"50px",marginTop:"10px" }}>
+                    {isFullscreen ? (
+                        <FullscreenExit onClick={this.toggleFullscreen} style={{ color: 'gold' }} />
+                    ) : (
+                        <Fullscreen onClick={this.toggleFullscreen} style={{ color: 'gold' }} />
+                    )}
+                </ListItem> 
+
+
+      </Stack>
+    </>
+  ) : (
+    <span className="small-text single-line-height">
+      Sorry, your browser doesn't support our vocal caller! Try Chrome!
+    </span>
+  )}
+</div>;
+
 
 
 							</div>
@@ -1180,129 +1954,192 @@ say = (number) => {
                 
               </li>
 
-                  <li>
-                   
-                    <div className="playersBoardArea">
-                      <div className='addis'>
+              <li>
+  <div className="playersBoardArea" style={{ backgroundColor: this.state.theme }}>
+    <div className='addis'>
+      <div className='increamentss' style={{
+        position: 'absolute',
+        marginLeft: '-1050px',
+      }}>
+        <Stack direction='rows' sx={{
+          width: '100px',
+          marginLeft: '-170px'
+        }}>
+          <ListItem>
+            <button onClick={() => {
+              let amount = document.querySelector('.betamount').innerHTML;
+              let finalamount = parseInt(amount);
 
-					  <div className='increamentss' style={{
-					                       position:'absolute',
-										   marginLeft:'-1050px',
-										       
-									    }}>
-			
+              if (finalamount <= 10) {
+                document.querySelector('.betamount').innerHTML = 10;
+              } else if (finalamount >= 10) {
+                finalamount = finalamount - 5;
+                const newUpdates = { ...user, betamount: finalamount };
+                this.state.betamount = finalamount;
+                updateUser(newUpdates);
 
-		 <Stack direction='rows' sx={{
-			 width:'100px',
-			 marginLeft:'-170px'
-		 }}>
-			
-			 <ListItem>
-                  <button onClick={() => {
-                    let amount = document.querySelector('.betamount').innerHTML;
-                    let finalamount = parseInt(amount);
+                this.setState({ amountValue: finalamount });
+                document.querySelector('.betamount').innerHTML = finalamount;
+              }
+            }}>-</button>
+          </ListItem>
+          <ListItem>
+            <p className='betamount' style={{ marginLeft: '-10px', color: '#fff' }}>{this.state.betamount}</p>
+            <p style={{ position: 'relative', marginLeft: '5px', marginTop: '30px', color: '#fff' }}>ETB</p>
+            <p style={{ position: 'absolute', color: '#fff', fontSize: '15px', marginTop: '20px' }}>Bet Amount</p>
+          </ListItem>
+          <ListItem>
+            <button onClick={() => {
+              let amount = document.querySelector('.betamount').innerHTML;
+              let finalamount = parseInt(amount);
+              finalamount = finalamount + 5;
 
-				
+              const newUpdates = { ...user, betamount: finalamount };
+              updateUser(newUpdates);
+              this.state.betamount = finalamount;
 
-                    if (finalamount <= 10) {
-                      document.querySelector('.betamount').innerHTML = 10;
-                    } 
-					
-					else if(finalamount>=10){
-						finalamount = finalamount - 5;
-						const newUpdates={...user,betamount:finalamount}
-						//sessionStorage.setItem('name',user.name)
-						this.state.betamount=finalamount
-						updateUser(newUpdates)
+              this.setState({ amountValue: finalamount });
+              document.querySelector('.betamount').innerHTML = finalamount;
+            }}>+</button>
+          </ListItem>
+        </Stack>
+      </div>
 
-                      this.setState({ amountValue: finalamount });
-                      document.querySelector('.betamount').innerHTML = finalamount;
-                    }
-                  }}>-</button>
-               </ListItem>
-<ListItem>			   
-<p className='betamount' style={{ marginLeft: '-10px',color:'#fff' }}>{this.state.betamount}</p>
-<p style={{ position: 'relative', marginLeft: '5px', marginTop: '30px',color:'#fff' }}>ETB</p>
-<p style={{position:'absolute',color:'#fff', fontSize:'15px',marginTop:'20px'}}>Bet Amount</p>
-</ListItem>
+      <Button onClick={()=>{
+         this.setState({
+             takencards:[],
+             pressedButtons:[],
+         })
+      }}>Release Cartela</Button>
 
-<ListItem>
-                  <button onClick={() => {
-                    let amount = document.querySelector('.betamount').innerHTML;
-                    let finalamount = parseInt(amount);
-                    finalamount = finalamount + 5;
+      {/* Enter Id Button */}
+      <Button onClick={() => this.setState({ fastCard: true, cardIdInput: '' })}>Enter Id (fast)</Button>
 
-					const newUpdates={...user,betamount:finalamount}
-					//sessionStorage.setItem('name',user.name)
-					updateUser(newUpdates)
-                    this.state.betamount=finalamount 
+      {/* Goto Game Button */}
+      <Button onClick={() => {
+        this.setState({
+          menuOpen: false,
+          open: false
+        });
+      }} sx={{ backgroundColor: 'gold' }}>Goto Game!</Button>
 
-                    this.setState({ amountValue: finalamount });
-                    document.querySelector('.betamount').innerHTML = finalamount;
-                  }}>+</button>
+      {/* Percentage Selector */}
+      <select value={this.state.percentage} onChange={(event) => {
+        this.setState({
+          percentage: parseFloat(event.target.value)
+        });
+      }} style={{
+        width: '200px',
+        padding: '10px',
+        margin: '10px'
+      }}>
+        <option value={0.2}>20%</option>
+        <option value={.3}>30%</option>
+        <option value={.4}>40%</option>
+        <option value={.5}>50%</option>
+      </select>
+    </div>
 
-</ListItem>				  
+    {/* Selected Cards */}
+    <div className="selectedcardsx" style={{ width: '150%', color: 'black' }}>
+      {/* Modal for Quick Card Selection */}
+      <Modal open={this.state.fastCard} onClose={() => this.setState({ fastCard: false })}>
+        <Box sx={{
+          position: 'absolute',
+          top: '50%',
+          left: '50%',
+          transform: 'translate(-50%, -50%)',
+          width: 400,
+          bgcolor: 'background.paper',
+          boxShadow: 24,
+          p: 4,
+          borderRadius: '8px',
+          textAlign: 'center',
+        }}>
+          <Typography variant="h6" sx={{ fontWeight: "bold", mb: 2 }}>
+            QUICK CARD SELECTION
+          </Typography>
+          <IconButton
+            sx={{ position: 'absolute', top: 8, right: 8 }}
+            onClick={() => this.setState({ fastCard: false })}
+          >
+            <CloseIcon />
+          </IconButton>
+          <Stack direction="column" spacing={2}>
+            <TextField
+              fullWidth
+              type="number"
+              placeholder="Enter Cartela ID"
+              value={this.state.cardIdInput}
+              onChange={(e) => {
+                const value = e.target.value;
+                if (/^\d*$/.test(value)) { // Only allow numbers
+                  this.setState({ cardIdInput: value });
+                }
+              }}
+              onKeyPress={(e) => {
+                if (e.key === 'Enter') {
+                  this.handleAddCard();
+                }
+              }}
+              sx={{ mb: 2 }}
+            />
+            <Button
+              fullWidth
+              variant="contained"
+              onClick={this.handleAddCard}
+              sx={{ backgroundColor: 'gold', color: 'black' }}
+            >
+              Add Card
+            </Button>
+
+ {/* Remove Card Section */}
+ <TextField
+        fullWidth
+        type="number"
+        placeholder="Enter Cartela ID to Remove"
+        value={this.state.cardIdToRemove}
+        onChange={(e) => {
+          const value = e.target.value;
+          if (/^\d*$/.test(value)) { // Only allow numbers
+            this.setState({ cardIdToRemove: value });
+          }
+        }}
+        onKeyPress={(e) => {
+          if (e.key === 'Enter') {
+            this.handleRemoveCard();
+          }
+        }}
+        sx={{ mb: 2 }}
+      />
+      <Button
+        fullWidth
+        variant="contained"
+        onClick={this.handleRemoveCard}
+        sx={{ backgroundColor: 'red', color: 'white' }}
+      >
+        Remove Card
+      </Button>
 
 
-	    </Stack>		     
-                </div>
+          </Stack>
+        </Box>
+      </Modal>
 
-                        <button onClick={() => {
-                          this.setState({
-                            displayCard: 'block',
-                            displayTable: 'none'
-                          });
-                        }}>CARD NUMBER</button>
-
-                        <button onClick={() => {
-                          this.setState({
-                            open: true
-                          });
-                        }}>Players History</button>
-
-                        <button onClick={() => {
-                          document.querySelector('.btnx').style.backgroundColor = 'black';
-                          this.setState({ 
-							   //takencards: [],
-							   calledNumbers:{b:[],i:[],n:[],g:[],o:[]} });
-						  
-                        }}>New Game</button>
-
-         <select value={this.state.percentage} onChange={(event)=>{
-			 this.setState({
-				 percentage:parseFloat(event.target.value)
-			 })
-		 }} style={{
-			  width:'200px',
-			  padding:'10px',
-			  margin:'10px'
-		 }}>
-              <option value={0.2}>20%</option>
-              <option value={.3}>30%</option>
-			  <option value={.4}>40%</option>
-			  <option value={.5}>50%</option>
-			 
-		 </select>
-
-                      </div>
-
-                      <div className="selectedcardsx" style={{width:'150%',color:'black'}}>
-                          
-     {/* Create 400 buttons */}
-	 <Box
+      {/* Create 400 buttons */}
+      <Box
         sx={{
           backgroundColor: "black",
-		 
           height: "100%",
           overflow: "scroll",
           padding: "10px",
           display: "grid",
           gridTemplateColumns: "repeat(10, 1fr)", // 10 buttons per row
           gap: "3px", // Adjusted spacing
-		  marginTop:'-200px'
+          marginTop: '-200px'
         }}
       >
-        {Array.from({ length: 400 }, (_, index) => index + 1).map(
+        {Array.from({ length: 50 }, (_, index) => index + 1).map(
           (buttonNumber) => {
             const isPressed = this.state.pressedButtons[buttonNumber];
             const outerColors = [
@@ -1327,27 +2164,27 @@ say = (number) => {
                 style={
                   isPressed
                     ? {
-                        backgroundColor: outerColor, // Outer color
-						color:'black',
-                        width: "55px",
-                         height: "55px",
-                        border: "2px solid white", // Middle white border
-                        borderRadius: "50%", // Circular shape
-                        position: "relative",
-                        cursor: "pointer",
-                        boxShadow:
-                          "0px 4px 6px rgba(0, 0, 0, 0.5)", // Pool ball-like shadow
-                      }
+                      backgroundColor: outerColor, // Outer color
+                      color: 'black',
+                      width: "55px",
+                      height: "55px",
+                      border: "2px solid white", // Middle white border
+                      borderRadius: "50%", // Circular shape
+                      position: "relative",
+                      cursor: "pointer",
+                      boxShadow:
+                        "0px 4px 6px rgba(0, 0, 0, 0.5)", // Pool ball-like shadow
+                    }
                     : {
-                        backgroundColor: "rgb(34, 39, 41)", // Initial background color
-                        color: "red",
-                        width: "50px",
-                        height: "50px",
-                        margin: "5px",
-                        border: "none",
-                        borderRadius: "20px",
-                        cursor: "pointer",
-                      }
+                      backgroundColor: "rgb(34, 39, 41)", // Initial background color
+                      color: "#fff",
+                      width: "50px",
+                      height: "50px",
+                      margin: "5px",
+                      border: "none",
+                      borderRadius: "20px",
+                      cursor: "pointer",
+                    }
                 }
               >
                 {isPressed ? (
@@ -1380,16 +2217,19 @@ say = (number) => {
             );
           }
         )}
-</Box>
+      </Box>
+    </div>
+  </div>
+</li>
 
-                      </div>
-                    </div>
-                  </li>
+
                 </ul>
               </div>
             </div>
           </div>
-        </div>
+</div>
+
+
 
 
 
@@ -1400,507 +2240,178 @@ say = (number) => {
 					</div>
 				</header>
 
-				<section id="board">
+				<section id="board"  >
 					<div className="row flex">
-						<div className="col c85" style={{backgroundColor:this.state.colors2}}>
-							<BingoBoard balls={this.state.balls}/>
+						<div className="col c85" style={{
+                                backgroundColor:this.state.theme,
+                                marginLeft:'-220px',
+                                width:'1200px',
+                                marginTop:'-20px'   
+                                }}>
+							<BingoBoard currentCalledBall={this.state.balls} balls={this.state.balls} bgcolors={this.state.theme} shuffle={this.state.shuffle} />
 						</div>
-						<div className="col c15 padding" style={{backgroundColor:this.state.colors2,height:'100%',paddingTop:'40px'}}>
-							 <ul style={{
-								      width:'350px',
-									  marginTop:'-90px',
-									  marginLeft:'-68px'}}>	 
-								<Typography sx={{
-							   color:'#fff',
-							   marginLeft:'10px'
-						 }}>Color Change</Typography>		
-						 <li>
-                           <button style={{
-							backgroundColor:'rgb(30, 4, 42)',
-							color:'rgb(30, 4, 42)',
-							border:'2px solid #fff',
-							width:'5px',
-							height:'5px'
-							
-						   }} onClick={()=>{this.setState({
-							    colors2:'rgb(30, 4, 42)'
-						   })} }>.</button>
-						 </li>
-
-						 <li>
-                           <button style={{
-							backgroundColor:'rgb(3, 10, 62)',
-							color:'rgb(3, 10, 62)',
-							border:'2px solid #fff',
-							width:'5px',
-							height:'5px',
-						   }} onClick={()=>{this.setState({
-							    colors2:'rgb(3, 10, 62)'
-						   })} }>.</button>
-						 </li>
-
-						 <li>
-                           <button style={{
-							backgroundColor:'rgb(24, 0, 28)',
-							color:'rgb(24, 0, 28)',
-							border:'2px solid #fff',
-							width:'5px',
-							height:'5px',
-						   }} onClick={()=>{this.setState({
-							   colors2:'rgb(24, 0, 28)'
-						   })} }>.</button>
-						 </li>
-
-                         
-						 <li>
-                           <button style={{
-							backgroundColor:'black',
-							color:'black',
-							border:'2px solid #fff',
-							width:'5px',
-							height:'5px',
-						   }} onClick={()=>{this.setState({
-							  colors2:'black'
-						   })} }>.</button>
-						 </li>
-
-						 <li>
-                           <button style={{
-							backgroundColor:'rgb(7, 19, 8)',
-							color:'rgb(7, 19, 8)',
-							border:'2px solid #fff',
-							width:'5px',
-							height:'5px',
-						   }} onClick={()=>{this.setState({
-							  colors2:'rgb(7, 19, 8)'
-						   })} }>.</button>
-						 </li>
-
-                         
-
-						 </ul>
-							<BallDisplay balls={this.state.balls} />
-						</div>
-					</div>
-				</section>
-
-				<section id="buttons" style={{backgroundColor:this.state.colors,height:'200px',border:'3px solid gold'}}>
-					<div className="row">
-						<div className="col c40">
-							<ul style={{width:'190%'}}>
-
-						  <li>
-						   {/*			
-							<button style={{backgroundColor:'#204060'}} onClick={() => {
-								    console.log(this.state.calledNumbers)
-								if(this.state.wallet>0 && this.state.takencards.length>2){	
-                                    if (this.state.newGame) {
-
-			//	   if(true){  
-			//		if (true) {	
-///////////////////////////////////// starting of saving players history to the backend
-
-	  	
-const now = new Date();
-const hours = now.getHours();
-const minutes = now.getMinutes();
-const seconds = now.getSeconds();
-
-const isAM = hours < 12;
-const period = isAM ? 'AM' : 'PM';
-
-// Convert to 12-hour format
-const hours12 = hours % 12 || 12;	
-
-
-const playersinfo={
-	casher_name:sessionStorage.getItem('vb'),
-	date_of_play:Date().toString().slice(0,16),
-	time_of_play:`${hours12}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')} ${period}`,
-	number_of_players:this.state.takencards.length,
-	betamount:this.state.betamount,
-	revenue:this.state.betamount*this.state.takencards.length*this.state.percentage,
-	wallet:this.state.wallet,
- } 
-
-     //const newUpdates={level:this.state.takencards.length,wallet:parseInt(user.wallet)-parseInt(this.state.betamount*this.state.takencards.length*0.2)}
-	  //sess]ionStorage.setItem('name',user.name)
-	  this.state.wallet=parseInt(this.state.wallet)-parseInt(this.state.betamount*this.state.takencards.length*this.state.percentage)
-	  //const newUpdates={...user,wallet:user.wallet-parseInt(user.betamount*user.level*0.2)}
-  //sessionStorage.setItem('name',user.name)
-  //updateUser(newUpdates)
-	  //updateUser(newUpdates) 
-
-
-console.log('these is the message to get the proper wallet')  
-//console.log(playersinfo.wallet)
-//console.log() 
-
-
-const info={
-    sname:sessionStorage.getItem('sname'),
-    name:sessionStorage.getItem('vb'),
-    wallet:parseInt(this.state.wallet)-parseInt(this.state.betamount*this.state.takencards.length*this.state.percentage)
-  }
-	
-
-
-  authAxois.post('/casher/edit/wallet/info',info).then((r)=>{
-    console.log(r)
-    
- }).catch((e)=>{
-    console.log(e)
- })
-
-
-
-
- authAxois.post('/casher/save/playershistory',playersinfo).then((response)=>{
-	console.log(response)
- }).catch(e=>e)
-
-
-                                         this.startGame();
-										 const audiox = new Audio(bingo);
-										 audiox.play();
-/////////////////////////////////////////////////////////////////////////////////										
-
-                                    } else {
-                                         this.toggleGame();
-										 const audio=new Audio(stop)
-										 audio.play()
-										 toast.success('Game Paused')
-                                      }
-								}else{
-									toast.error('you dont have enough wallet or No Players Registerd')
-								}
-                                     }} disabled={this.state.bng}>
-								{this.state.newGame ? "Start" : this.state.running ? "Pause" : "Resume"}
-							</button>
-							*/}
-
-<button 
-  style={{ backgroundColor: '#204060' }}
-  onClick={() => {
-    console.log(this.state.calledNumbers);
-
-    if (this.state.wallet > 0 && this.state.takencards.length > 2) {
-      if (this.state.newGame) {
-        // Save player information
-        const now = new Date();
-        const hours = now.getHours();
-        const minutes = now.getMinutes();
-        const seconds = now.getSeconds();
-
-        const isAM = hours < 12;
-        const period = isAM ? 'AM' : 'PM';
-        const hours12 = hours % 12 || 12; // Convert to 12-hour format
-
-        const playersInfo = {
-          casher_name: sessionStorage.getItem('vb'),
-          date_of_play: Date().toString().slice(0, 16),
-          time_of_play: `${hours12}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')} ${period}`,
-          number_of_players: this.state.takencards.length,
-          betamount: this.state.betamount,
-          revenue: this.state.betamount * this.state.takencards.length * this.state.percentage,
-          wallet: this.state.wallet,
-        };
-
-        this.setState(prevState => ({
-          wallet: prevState.wallet - parseInt(
-            this.state.betamount * this.state.takencards.length * this.state.percentage
-          ),
-        }));
-
-        const info = {
-          sname: sessionStorage.getItem('sname'),
-          name: sessionStorage.getItem('vb'),
-          wallet: parseInt(this.state.wallet) - parseInt(
-            this.state.betamount * this.state.takencards.length * this.state.percentage
-          ),
-        };
-
-        authAxois.post('/casher/edit/wallet/info', info)
-          .then(response => console.log(response))
-          .catch(error => console.log(error));
-
-        authAxois.post('/casher/save/playershistory', playersInfo)
-          .then(response => console.log(response))
-          .catch(error => console.log(error));
-
-        // Play the "game started" audio and start the game with a delay
-        const startAudio = new Audio(bingo);
-        startAudio.play();
-
-        setTimeout(() => {
-          this.startGame();
-        }, 2000); // 2-second delay before starting the game
-
-      } else {
-        // Pause the game and play the "game paused" audio
-        this.toggleGame();
-       // const pauseAudio = new Audio(stop);
-        //pauseAudio.play();
-        toast.success('Game Paused');
-      }
-    } else {
-      toast.error('You don’t have enough wallet or no players registered');
-    }
-  }}
-  disabled={this.state.bng}
->
-  {this.state.newGame ? "Start" : this.state.running ? "Pause" : "Resume"}
-</button>
-
-
-   
-
-						  </li>
-						  <li>	
-							<button style={{backgroundColor:'#204060'}} onClick={this.callNumber} disabled={this.state.running ? "disabled" : ""}>
-								Next Number
-							</button>
-						  </li>
-						  <li>	
-							<CustomizedDialogs style={{backgroundColor:'#204060'}}  className="dial" cards={this.state.newArray} calledNumbers={this.state.calledNumbers} isGameStarted={true}/>
-						  </li>
-						  <li>	
-							 <button style={{backgroundColor:'#204060'}}  onClick={this.resetGame} disabled={this.state.rst}>New Game</button>
-						   </li>
-                         
-						   <li>						    
-							 <button style={{backgroundColor:'#204060'}} >Shuffle</button>						    
-					     </li>
-
-			<Box sx={{
-				 position:'absolute',
-				 marginLeft:'650px'
-			}}>			 
-						 <Typography sx={{
-							color:'#fff',
-							marginLeft:'50px'
-						 }}>Color Change</Typography>		
-						 <li>
-                           <button style={{
-							backgroundColor:'rgb(158, 19, 141)',
-							color:'rgb(158, 19, 141)',
-							border:'2px solid #fff',
-							borderRadius:'20px'
-						   }} onClick={()=>{this.setState({
-							    colors:'rgb(158, 19, 141'
-						   })} }>.</button>
-						 </li>
-
-						 <li>
-                           <button style={{
-							backgroundColor:'rgb(11, 8, 15)',
-							color:'rgb(11, 8, 15)',
-							border:'2px solid #fff',
-							borderRadius:'20px'
-						   }} onClick={()=>{this.setState({
-							    colors:'rgb(11, 8, 15)'
-						   })} }>.</button>
-						 </li>
-
-						 <li>
-                           <button style={{
-							backgroundColor:'rgb(14, 116, 8)',
-							color:'rgb(14, 116, 8)',
-							border:'2px solid #fff',
-							borderRadius:'20px'
-						   }} onClick={()=>{this.setState({
-							   colors:'rgb(14, 116, 8)'
-						   })} }>.</button>
-						 </li>
-
-                         
-						 <li>
-                           <button style={{
-							backgroundColor:'rgb(130, 42, 13)',
-							color:'rgb(130, 42, 13)',
-							border:'2px solid #fff',
-							borderRadius:'20px'
-						   }} onClick={()=>{this.setState({
-							  colors:'rgb(130, 42, 13)'
-						   })} }>.</button>
-						 </li>
-
-						 <li>
-                           <button style={{
-							backgroundColor:'rgb(9, 145, 203)',
-							color:'rgb(9, 145, 203)',
-							border:'2px solid #fff',
-							borderRadius:'20px'
-						   }} onClick={()=>{this.setState({
-							  colors:'rgb(9, 145, 203)'
-						   })} }>.</button>
-						 </li>
-
-                </Box>
-
-						 </ul>
-						</div>
-						<br/>
-							
-
-
-						<div className="col c40 text-center">
-							<div id="speed" style={{}}>
-								<span>Slow</span>
-								<input onChange={(e) => this.setDelay(e)} type="range" value={this.state.delay} min="1000" max="7000" step="100" />
-								<span>Fast</span>
-							</div>
-						</div>
-
-						<div className="col c20 text-right">
+                     
+						<div className="col c15 padding" style={{
+                                //backgroundColor:this.state.colors2,
+                                position:'absolute',
+                                backgroundColor:this.state.theme,
+                                marginTop:'-300px',
+                                marginLeft:'1000px',
+                                height:'100%',
+                                paddingTop:'300px',
+                                }}>
 						
-							{this.state.speechEnabled ? (
-								<Select
-									name="voiceselect"
-									placeholder="Choose Caller"
-									searchable
-									onBlurResetsInput={true}
-									value={this.state.selectedCaller ? this.state.selectedCaller.value : ""}
-									onChange={this.chooseCaller}
-									options={_.map(this.state.voices, (voice, index) => ({
-										value: index,
-										label: voice.name + " / " + getLanguageText(voice.lang),
-									}))}
-								/>
-							) : (
-								<span className="small-text single-line-height">
-									Sorry, your browser doesn't support our vocal caller! Try Chrome!
-								</span>
-							)}
+							<BallDisplay balls={this.state.balls} bgcolors={this.state.theme}/>
 						</div>
-					</div>
+                       </div> 
+
+				
 				</section>
 
-
-<section>
-    
-<div className='userscard'>
-
-
-<div className='usersca'>
-   
- <div className='userexploit'>
-   <br/><br/>
-
-
-
- </div>  
-
- {/*******************************  bet amount ***************************/}
-	<div className='allcards'>
-           <h2 className="betmony">
-			  {this.state.takencards.length*this.state.amountValue-parseInt(this.state.takencards.length*this.state.amountValue*this.state.percentage)}<br/> ETB
+                <div className='allcardsxx' style={{
+                         position:'absolute',
+                         marginLeft:'900px',
+                          marginTop:'-150px',
+                         
+                          display:this.state.winnAmount
+                   }}>
+                 
+           <h2 className="betmony" style={{
+              color: this.state.theme === "black" ? "white" : "black"
+           }}>
+           <Typography sx={{fontSize:'15px',fontFamily:'oblique',fontWeight:'inherit'}}>Win Money</Typography>  
+			  {this.state.takencards.length*this.state.amountValue-parseInt(this.state.takencards.length*this.state.amountValue*this.state.percentage)} Birr
 		   </h2>
-	     
+	       <img src={money2} style={{width:'150px',height:'150px',marginTop:'-140px',marginLeft:'120px'}}/>
 	</div>
 
+				
+    <section
+  id="buttons"
+  style={{
+    backgroundColor: this.state.theme,
+    width: "100%",
+    height: "100%",
+    //border: "3px solid gold",
+    marginTop: "-250px",
+    padding: "20px",
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    marginLeft:'-250px'
+  }}
+>
+  <div className="button-container" style={{ display: "flex", flexWrap: "wrap", gap: "0px",marginTop:"90px",
+    justifyContent: "center",backgroundColor:this.state.theme,marginLeft:'-140px', height:'100%' }}>
+    <button
+      style={{ backgroundColor:this.state.theme==="White" ? "rgb(6, 148, 6)" : "#FF9800", color: this.state.theme==="White"?"white":"black",border:'1px solid yellow' }}
+      onClick={() => {
+        console.log(this.state.calledNumbers);
+        if (this.state.wallet > 0 && this.state.takencards.length > 2) {
+          if (this.state.newGame) {
+            const now = new Date();
+            const hours = now.getHours();
+            const minutes = now.getMinutes();
+            const seconds = now.getSeconds();
+            const isAM = hours < 12;
+            const period = isAM ? "AM" : "PM";
+            const hours12 = hours % 12 || 12;
+            const playersInfo = {
+              casher_name: sessionStorage.getItem("vb"),
+              date_of_play: Date().toString().slice(0, 16),
+              time_of_play: `${hours12}:${minutes.toString().padStart(2, "0")}:${seconds
+                .toString()
+                .padStart(2, "0")} ${period}`,
+              number_of_players: this.state.takencards.length,
+              betamount: this.state.betamount,
+              revenue: this.state.betamount * this.state.takencards.length * this.state.percentage,
+              wallet: this.state.wallet,
+            };
+            this.setState((prevState) => ({
+              wallet: prevState.wallet - parseInt(this.state.betamount * this.state.takencards.length * this.state.percentage),
+            }));
+            const info = {
+              sname: sessionStorage.getItem("sname"),
+              name: sessionStorage.getItem("vb"),
+              wallet: parseInt(this.state.wallet) - parseInt(this.state.betamount * this.state.takencards.length * this.state.percentage),
+            };
+            authAxois.post("/casher/edit/wallet/info", info).then((response) => console.log(response)).catch((error) => console.log(error));
+            authAxois.post("/casher/save/playershistory", playersInfo).then((response) => console.log(response)).catch((error) => console.log(error));
+            this.setState({
+                 gstate:true
+            })
+            const startAudio = new Audio(bingo);
+            startAudio.play();
+            setTimeout(() => {
+              this.startGame();
+            }, 2000);
+          } else {
+            this.toggleGame();
+            toast.success("Game Paused");
+            this.setState({
+                 gstate:false
+            })
+          }
+        } else {
+          toast.error("You don’t have enough wallet or no players registered");
+        }
+      }}
+      disabled={this.state.bng}
+    >
+      {this.state.newGame ? "Start" : this.state.running ? "Pause" : "Resume"}
+    </button>
+
+    <button style={{ backgroundColor:this.state.theme==="White" ?"rgb(0, 115, 255)":"#FF9800", color:this.state.theme==="White" ? "white":"black",border:'1px solid yellow' }} onClick={this.callNumber} disabled={this.state.running ? "disabled" : ""}>
+      Next Number
+    </button>
+
+    <CustomizedDialogs ref={this.containerRef} style={{  backgroundColor:this.state.theme==="White" ?"rgb(0, 115, 255)":"#FF9800", color:this.state.theme==="White" ? "white":"black",border:'1px solid yellow' }} className="dial" cards={this.state.newArray} calledNumbers={this.state.calledNumbers} isGameStarted={true} pattern={this.state.pattern}/>
+
+    <button style={{ backgroundColor:this.state.theme==="White" ?"rgb(145, 9, 195)":"#FF9800", color:this.state.theme==="White" ? "white":"black",border:'1px solid yellow' }} onClick={()=>{
+                 this.resetGame();
+                 this.setState({
+                    menuOpen:true
+                })
+                fetcheData();
+                 }} disabled={this.state.gstate}>
+      New Game
+    </button>
+
+   
+  </div>
+
+
+<div style={{display:'flex',marginLeft:'-200px'}}>
+  <div className="speed-control" style={{ marginTop: "20px", textAlign: "center" }}>
+    <span style={{color:'gold'}}>Slow</span>
+    <input onChange={(e) => this.setDelay(e)} type="range" value={this.state.delay} min="1000" max="7000" step="100" 
+    style={{width:'100px',height:'2px',color:'gold'}} />
+    <span style={{color:'gold'}}>Fast</span>
+  </div>
+
+ 
+ 
+<div className="caller-selection" style={{ marginTop: "20px", textAlign: "center"}}>
+  
+
+<button style={{ backgroundColor:this.state.theme==="White" ?"rgb(0, 115, 255)":"#FF9800", color:this.state.theme==="White" ? "white":"black",border:'1px solid yellow'}} onClick={()=>{
+    const audio=new Audio(boch)
+    audio.play();
+    this.setState({
+       shuffle:true
+    })
+}}>Shuffle</button>
 
 
 
 
 
-<Modal open={this.state.open} onClose={()=>{this.setState({open:false})}}>
-	 
-<div className="playerstablehistory">
-    
-	<Box sx={{
-		position:'absolute',
-		marginTop:'20px',
-		marginLeft:'80px',
-		width:'80%',
-		height:'100%',
-		backgroundColor:'#fff'
-	}}>
-	<div style={{ height: '500px', width: '100%' }}>
-	<div style={{ height: '350px', width: '100%' }}>
-	
-   <div>
-	<DatePicker
-          selected={this.state.selectedDate}
-          onChange={this.handleDateChange}
-          dateFormat="EEE MMM dd yyyy"
-          placeholderText="Select Date"
-		  style={{
-			padding:'20px',
-			marginLeft:'50px'
-		  }}
-        />
-      </div>
 
-      <div>
-<MenuItem direction='horizontal'>
 
-     <ListItem sx={{
-	
-	 }}>		
-        <Typography variant="h6" sx={{
-			backgroundColor:'#eeeeee',
-			padding:'10px',
-			margin:'10px',
-			width:'45%',
-			fontFamily:'arial',
-			
-			
-		}}>
-		<p style={{fontSize:'10px'}}>Revenue per Day</p>
-          {this.state.totalRevenueByDay} ETB
-        </Typography>
-     </ListItem>
-
-	 <ListItem>  
-		<Typography variant="h6" sx={{
-			backgroundColor:'#eeeeee',
-			padding:'10px',
-			margin:'10px',
-			width:'45%',
-			fontFamily:'arial',
-			
-		}}>
-         <p style={{fontSize:'10px'}}>Current Wallet</p>{this.state.wallet} ETB
-        </Typography>
-     </ListItem>
-
-     <ListItem>
-		<Typography variant="h6" sx={{
-			backgroundColor:'#eeeeee',
-			padding:'10px',
-			margin:'10px',
-			width:'55%',
-			fontFamily:'arial',
-			
-		}}> <p style={{fontSize:'10px'}}>Total Revenue</p> {this.state.totalRevenue} ETB</Typography>
-      </ListItem>
-
-</MenuItem>		
-      </div>
-		
-			<DataGrid
-			  rows={this.state.rows}
-			  columns={this.state.columen}
-			  pageSize={5}
-			  rowsPerPageOptions={[5]}
-			  checkboxSelection
-			/>
-		
-		  </div>
-		 
-		</div>
-	</Box>
-	
-	
-	
-	</div>
-</Modal>
-
- </div>
 </div>
 
 
+</div>
 
 </section>
 
@@ -1910,7 +2421,7 @@ const info={
 				
 			</div>
 	       </Box>
-		   <Box sx={{
+ <Box sx={{
 			     display:{md:'none',xl:'none',xs:'block',
 				
 				 }}}>
@@ -2201,42 +2712,490 @@ const info={
 	 </Slide>
 </Modal>
 
+</Box>
 
-		   </Box>
+<Modal open={this.state.open} 
 
+BackdropProps={{
+    sx: {
+      backdropFilter: "blur(8px)", // Adds blur effect
+      backgroundColor: "rgba(0, 0, 0, 0.6)", // Light overlay effect
+    },
+  }}>
+  <Box
+    sx={{
+      position: "absolute",
+      top: "50%",
+      left: "50%",
+      transform: "translate(-50%, -50%)",
+      width: "90%",
+      maxWidth: "1200px",
+      bgcolor: "rgba(11, 10, 10, 0.751)",
+      boxShadow: 24,
+      borderRadius: "10px",
+      p: 3,
+      color: "#fff",
+       height:'90%',
+      overflow:'scroll',
+      overflowX:'hidden'
+    }}
+  >
+<Typography variant="h6" sx={{marginLeft:"1000px",cursor:"pointer"}} 
+onClick={() => this.setState({ open: false })}
+>X</Typography>
 
- <Modal open={this.state.connection}
-          aria-labelledby="internet-connection-lost-modal"  // Accessibility
-          aria-describedby="internet-connection-lost-description" // Accessibility
-        >
-          <Box sx={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            width: '100%',
-            height: '100%',
-            backgroundColor: '#102030', // Or a semi-transparent overlay: 'rgba(16, 32, 48, 0.9)'
-            display: 'flex',
-            flexDirection: 'column', // Align items vertically
-            justifyContent: 'center', // Vertically center content
-            alignItems: 'center',     // Horizontally center content
-          }}>
-            <Box sx={{ textAlign: 'center' }}> {/* Center text within the inner box */}
-              <Typography variant="h4" color="white" gutterBottom> {/* Larger heading */}
-                Internet Connection Lost
+    {/* Header */}
+    <Typography variant="h6" sx={{ textAlign: "center", mb: 2, fontWeight: "bold" }}>
+      <DashboardIcon sx={{ padding: '5px' }} /> Dashboard
+    </Typography>
+
+    {/* Date Picker */}
+    <Box sx={{ display: "flex",
+              justifyContent: "center", 
+              mb: 3,
+              }}>
+      <DatePicker
+        selected={this.state.selectedDate}
+        onChange={this.handleDateChange}
+        dateFormat="EEE MMM dd yyyy"
+        placeholderText="Select Date"
+        style={{
+          padding: "10px",
+          borderRadius: "5px",
+          border: "1px solid #ddd",
+          backgroundColor: "#fff",
+          color: "#333",
+         
+        }}
+      />
+    </Box>
+
+    {/* Revenue Cards */}
+    <Box sx={{ display: "flex", flexWrap: "wrap", gap: 2, justifyContent: "center", p: 2, background: "#121E30" }}>
+        {dataItems.map((item) => (
+          <Card key={item.id} sx={{ width: 200,height:230, background: "#1C2839", color: "#fff", p: 2 }}>
+            <CardContent sx={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+              {item.icon}
+              <Typography sx={{ mt: 1,fontSize:'15px' }}>{item.label}</Typography>
+              <Typography sx={{ mt: 1, fontWeight: "bold",fontSize:'15px' }}>
+                {this.state.visibleItems[item.id] ? `${item.value} ETB` : "*** Birr"}
               </Typography>
-              <Typography variant="body1" color="white">
-                Please check your internet connection.  The application may not function correctly offline.
-              </Typography>
-              {/* Optional: Add a retry button or other instructions */}
-              {/* <Button variant="contained" color="primary" sx={{ mt: 2 }}>Retry</Button> */}
-            </Box>
+              <IconButton onClick={() => this.toggleVisibility(item.id)} sx={{ color: "white" }}>
+                {this.state.visibleItems[item.id] ? <VisibilityOff /> : <Visibility />}
+              </IconButton>
+            </CardContent>
+          </Card>
+        ))}
+        <Card sx={{ width: 250, background: "linear-gradient(to right, #FF416C, #FF4B2B)", color: "#fff", p: 2, textAlign: "center",cursor:'pointer' }} onClick={()=>{
+			 this.setState({
+				 jackpotModal:true
+			 })
+		}}>
+          <CardContent>
+            <Typography variant="h6">Show Jackpot Data</Typography>
+          </CardContent>
+        </Card>
+      </Box>
+
+    {/* Camming Players History Graph */}
+    <Box sx={{ mb: 3 }}>
+      <Typography variant="h6" sx={{ textAlign: "center", mb: 2, fontWeight: "bold" }}>
+        Camming Players History
+      </Typography>
+      <ResponsiveContainer width="100%" height={200}>
+        <LineChart data={this.state.rows}>
+          <CartesianGrid strokeDasharray="3 3" />
+          <XAxis dataKey="date" />
+          <YAxis />
+          <Tooltip />
+          <Legend />
+          <Line type="monotone" dataKey="revenue" stroke="#8884d8" activeDot={{ r: 8 }} />
+        </LineChart>
+      </ResponsiveContainer>
+    </Box>
+
+    {/* DataGrid */}
+    <Box
+      sx={{
+        bgcolor: "rgba(11, 10, 10, 0.668)",
+        borderRadius: "8px",
+        overflow: "hidden",
+        p: 2,
+        boxShadow: "0px 4px 10px rgba(0,0,0,0.2)",
+        height: '400px',
+        overflowY: 'scroll',
+      }}
+    >
+      <DataGrid
+        sx={{
+          "& .MuiDataGrid-root": { border: "none" },
+          "& .MuiDataGrid-cell": { color: "#fff" },
+          "& .MuiTablePagination-root": { color: "#fff" },
+          "& .MuiDataGrid-columnHeaders": { backgroundColor: "#34495e", color: "black" },
+          "& .MuiDataGrid-footerContainer": { backgroundColor: "#34495e", color: "black" },
+        }}
+        rows={this.state.rows}
+        columns={this.state.columen}
+        pageSize={25}
+        rowsPerPageOptions={[15]}
+        checkboxSelection
+      />
+    </Box>
+  </Box>
+</Modal>
+
+<Modal open={this.state.modernSideBar} onClose={this.handleClose}>
+        <Slide in={this.state.modernSideBar} direction="right">
+          <Box
+            sx={{
+              backgroundColor: "rgba(11, 10, 10, 0.9)",
+              width: "300px",
+              height: "100vh",
+              padding: "16px",
+              color: "#fff",
+              display: "flex",
+              flexDirection: "column",
+              position: "relative",
+              cursor:'pointer'
+            }}
+          >
+            {/* Close Button */}
+            <IconButton
+              onClick={()=>{
+                 this.setState({
+                     modernSideBar:false
+                 })
+              }}
+              sx={{
+                color: "#fff",
+                position: "absolute",
+                right: 8,
+                top: 8,
+              }}
+            >
+             <Typography sx={{color:'#30f1bb',marginLeft:"-300px",position:"absolute",fontWeight:"bold"}}>{sessionStorage.getItem("name")} BINGO</Typography> <CloseIcon sx={{fontSize:"25px"}}/>
+            </IconButton>
+
+            {/* Sidebar Menu */}
+            <Stack direction="column" spacing={2} sx={{ marginTop: "40px" }}>
+              <ListItem button sx={{
+                 borderBottom:'1px solid gray','&:hover':{backgroundColor:'#30f1bb',borderRadius:'5px',color:'black',transition:'1s'}}}
+              onClick={()=>{this.setState({
+                modernSideBar:false,
+                //menuOpen:true
+                open:true
+              })}}
+              >
+                <ListItemIcon sx={{ color: "#fff" }} >
+                  <DashboardIcon />
+                </ListItemIcon>
+                <ListItemText primary="Dashboard" />
+              </ListItem>
+
+              <ListItem button sx={{borderBottom:'1px solid gray','&:hover':{backgroundColor:'#30f1bb',borderRadius:'5px',color:'black',transition:'1s'}}} onClick={()=>{
+                 this.setState({
+                     menuOpen:false,
+                     open:false,
+                     modernSideBar:false
+                 })
+              }}>
+                <ListItemIcon sx={{ color: "#fff" }}>
+                  <CasinoIcon />
+                </ListItemIcon>
+                <ListItemText primary="Play Bingo!" />
+              </ListItem>
+
+              <Link sx={{color:'#fff'}} to="/home/view-cartelas">
+              <ListItem button sx={{borderBottom:'1px solid gray','&:hover':{backgroundColor:'#30f1bb',borderRadius:'5px',color:'black',transition:'1s'}}} onClick={()=>{
+				//return <Navigate to="/home/view-cartelas"/>
+				//this.handleNavigation();
+			  }}>
+				<></>
+                <ListItemIcon sx={{ color: "#fff" }}>
+                  <ViewListIcon />
+                </ListItemIcon>
+                <ListItemText primary="Card List" sx={{color:'#fff'}}/>
+              </ListItem>
+              </Link>
+              <ListItem button sx={{borderBottom:'1px solid gray','&:hover':{backgroundColor:'#30f1bb',borderRadius:'5px',color:'black',transition:'1s'}}} onClick={()=>{
+                 this.setState({
+                     setting:true,
+                     modernSideBar:false
+                 })
+              }}>
+                <ListItemIcon sx={{ color: "#fff" }}>
+                  <SettingsIcon />
+                </ListItemIcon>
+                <ListItemText primary="Settings" />
+              </ListItem>
+
+              <ListItem button sx={{borderBottom:'1px solid gray','&:hover':{backgroundColor:'#30f1bb',borderRadius:'5px',color:'black',transition:'1s'}}} onClick={()=>{
+                // sessionStorage.removeItem();
+                 window.location='/'
+              }}>
+                <ListItemIcon sx={{ color: "#ff4d4d" }}>
+                  <LogoutIcon />
+                </ListItemIcon>
+                <ListItemText primary="Logout" sx={{ color: "#ff4d4d" }} />
+              </ListItem>
+            </Stack>
           </Box>
-        </Modal>
+        </Slide>
+      </Modal>
+
+
+<Modal
+  open={this.state.setting}
+
+  onClose={this.handleClose}
+  BackdropProps={{
+    sx: {
+      backdropFilter: "blur(8px)", // Adds blur effect
+      backgroundColor: "rgba(0, 0, 0, 0.6)", // Light overlay effect
+    },
+  }}
+>
+  <Slide in={this.state.setting} direction="down">
+    <Box
+      sx={{
+        width:'100%',
+        //bgcolor: "#e5f3fc",
+        bgcolor:'#f1f0f0',
+        color: "black",
+        p: 3,
+        borderRadius: 3,
+        position: "absolute",
+        //top: "%",
+       // left: "3%",
+        transform: "translate(-50%, -50%)",
+        boxShadow: 24,
+        height: "98%",
+        overflow: "scroll",
+        overflowX: "hidden",
+      }}
+    >
+      <Typography variant="h5" sx={{ mb: 2, textAlign: "center", fontWeight: "bold" }}>
+        Settings
+      </Typography>
+
+      <Stack spacing={2} 
+              sx={{ 
+                   backgroundColor: "#fff",
+                   width:"600px",
+                   margin:'auto' }}>
+        {/* Hide Win Amount */}
+        <Paper sx={{ p: 2, backgroundColor: "#fff" }}>
+          <FormControl component="fieldset">
+          <VisibilityIcon sx={{color:'green'}}/>
+            <FormLabel sx={{ color: "black", fontWeight: "bold",marginLeft:"50px",marginTop:"-25px"}}>
+          
+              Hide Win Amount</FormLabel>
+            <RadioGroup
+              columen
+              value={this.state.winnAmount} 
+              onChange={(e) => this.setState({ winnAmount: e.target.value})}
+            sx={{marginTop:"30px"}}>
+              <FormControlLabel value="none" control={<Radio sx={{ color: "black",fontSize:"10px" }} />} label="Yes" />
+              <FormControlLabel value="block" control={<Radio sx={{ color: "black",fontSize:"10px"}} />} label="No" />
+            </RadioGroup>
+          </FormControl>
+        </Paper>
+
+        {/* Winner Type */}
+         {/* Winner Type */}
+<Paper sx={{ p: 2, backgroundColor: "#fff" }}>
+  <FormControl component="fieldset">
+    <FormLabel sx={{ color: "black", fontWeight: "bold" }}> 👑  Winner Type</FormLabel>
+    <RadioGroup
+      value={this.state.pattern} // Ensure state holds the correct string value
+      onChange={(e) => {
+        this.setState({ pattern: e.target.value }); // Directly set the string value
+      }}
+    >
+      {[
+        "1 Pattern",
+        "2 Pattern",
+        "3 Pattern",
+        "4 Pattern",
+        "5 Pattern",
+        "6 Pattern",
+         "T",
+		 "X",
+        "fullhouse",
+
+      ].map((type) => (
+        <FormControlLabel key={type} value={type} control={<Radio sx={{ color: "black",marginTop:"7px" }} />} label={type} />
+      ))}
+    </RadioGroup>
+  </FormControl>
+</Paper>
+
+
+        {/* Themes */}
+        <Paper sx={{ p: 2, backgroundColor: "#fff" }}>
+          <FormControl component="fieldset">
+            <FormLabel sx={{ color: "black", fontWeight: "bold" }}>🎨 Themes</FormLabel>
+            <RadioGroup
+              columen
+              value={this.state.theme}
+              onChange={(e) => this.setState({ theme: e.target.value })}
+            >
+              {["black", "White", "red","yellow","pink"].map((theme) => (
+                <FormControlLabel key={theme} value={theme} control={<Radio sx={{ color: "black" }} />} label={theme} />
+              ))}
+            </RadioGroup>
+          </FormControl>
+        </Paper>
+
+        <Divider sx={{ bgcolor: "#fff", my: 2 }} />
+
+
+        <Button
+          fullWidth
+          variant="contained"
+          sx={{ bgcolor: "#FF416C", ":hover": { bgcolor: "#FF4B2B" } }}
+          onClick={() => this.setState({ setting: false })}
+        >
+          Save and Exit
+        </Button>
+      </Stack>
+    </Box>
+  </Slide>
+</Modal>
+
+
+<Modal open={this.state.jackpotModal} BackdropProps={{
+    sx: {
+      backdropFilter: "blur(8px)", // Adds blur effect
+      backgroundColor: "rgba(0, 0, 0, 0.6)", // Light overlay effect
+    }
+}}>
+        <Slide in={this.state.jackpotModal} direction="down">
+          <Box
+            sx={{
+              bgcolor: "rgba(26, 29, 45, 0.9)", // Adds a blurred effect
+              backdropFilter: "blur(8px)", // Apply blur effect
+              color: "#fff",
+              width: "600px",
+              mx: "auto",
+              mt: "100px",
+              p: 3,
+              borderRadius: 2,
+              boxShadow: 3,
+              position: "relative",
+            }}
+          >
+            {/* Close Button */}
+            <IconButton
+              onClick={()=>{
+				this.setState({
+					 jackpotModal:false
+				})
+			  }}
+              sx={{ position: "absolute", right: 20, top: 20, color: "#fff" }}
+            >
+              <CloseIcon />
+            </IconButton>
+
+            <Typography variant="h6" textAlign="center" sx={{ mb: 2 }}>
+              Weekly Jackpot Data
+            </Typography>
+
+            <Stack direction="row" justifyContent="space-between" spacing={2}>
+              {/* House Jackpot */}
+              <Box
+                sx={{
+                  flex: 1,
+                  bgcolor: "#22263a",
+                  p: 2,
+                  borderRadius: 2,
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                }}
+              >
+                <Typography>
+                  <AttachMoneyIcon sx={{ color: "red", fontSize: 30 }} /> Weekly
+                  House Jackpot
+                </Typography>
+                <Typography variant="h6">
+                  {this.state.isHouseVisible
+                    ? `${this.state.houseJackpot} ETB`
+                    : "*** Birr"}
+                </Typography>
+                <IconButton
+                  onClick={this.toggleHouseVisibility}
+                  sx={{ color: "#fff", mt: 1 }}
+                >
+                  {this.state.isHouseVisible ? (
+                    <VisibilityOffIcon />
+                  ) : (
+                    <VisibilityIcon />
+                  )}
+                </IconButton>
+              </Box>
+
+              {/* Players Jackpot */}
+              <Box
+                sx={{
+                  flex: 1,
+                  bgcolor: "#22263a",
+                  p: 2,
+                  borderRadius: 2,
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                }}
+              >
+                <Typography>
+                  <TrendingUpIcon sx={{ color: "red", fontSize: 30 }} /> Weekly
+                  Players Jackpot
+                </Typography>
+                <Typography variant="h6">
+                  {this.state.isPlayerVisible
+                    ? `${this.state.playerJackpot} ETB`
+                    : "*** Birr"}
+                </Typography>
+                <IconButton
+                  onClick={this.togglePlayerVisibility}
+                  sx={{ color: "#fff", mt: 1 }}
+                >
+                  {this.state.isPlayerVisible ? (
+                    <VisibilityOffIcon />
+                  ) : (
+                    <VisibilityIcon />
+                  )}
+                </IconButton>
+              </Box>
+            </Stack>
+
+            {/* Jackpot Table */}
+            <TableContainer component={Paper} sx={{ mt: 3, bgcolor: "#22263a",height:"400px",overflow:'scroll' }}>
+              <Table>
+                <TableHead>
+                  <TableRow>
+                    <TableCell sx={{ color: "#fff" }}>Date</TableCell>
+                    <TableCell sx={{ color: "#fff" }}>House Bonus Money</TableCell>
+                    <TableCell sx={{ color: "#fff" }}>Players Bonus Money</TableCell>
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  <TableRow>
+                    <TableCell sx={{ color: "#fff" }}>15/02/2025</TableCell>
+                    <TableCell sx={{ color: "#fff" }}>{this.state.houseJackpot}</TableCell>
+                    <TableCell sx={{ color: "#fff" }}>{this.state.playerJackpot}</TableCell>
+                  </TableRow>
+                </TableBody>
+              </Table>
+            </TableContainer>
+          </Box>
+        </Slide>
+      </Modal>
 
 
 
           </>
+         </div> 
 		);
 	}
 }

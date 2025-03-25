@@ -178,20 +178,7 @@
 .playersBoardArea button{
     background-color: rgb(179, 27, 166);   
 }
-.betmony{
-    position: absolute;
-    background-color:#fff ;
-    margin-left: 1050px;
-    margin-top: -260px;
-    width: 150px;
-    height: 150px;
-    text-align: center;
-    padding: 5px;
-    border-radius: 50%;
-    font-size: 30px;
-    border: 20px solid rgb(255, 0, 106);
-    box-shadow: 15px 15px 15px #204060;
-}
+
 .row ul{
     width: 700px;
 }
