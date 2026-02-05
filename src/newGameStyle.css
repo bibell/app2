@@ -1,9 +1,13 @@
+body{
+  background-color: black;
+}
 .bingo-container {
     font-family: Arial, sans-serif;
     color: white;
     background: #0a1833;
     height: 100vh;
     padding: 20px;
+    color:rgb(242, 237, 237);
   }
   
   .bingo-header {
@@ -11,6 +15,7 @@
     justify-content: space-between;
     margin-bottom: 20px;
     font-style:inherit;
+    
   }
   
   .round-info {

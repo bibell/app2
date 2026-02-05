@@ -208,6 +208,7 @@ export default function CustomizedDialogs({ cards, calledNumbers }) {
                 ))}
               </Grid>
             ))}
+            
           </Grid>
         </DialogContent>
         <DialogActions sx={{ backgroundColor: '#222222' }}>

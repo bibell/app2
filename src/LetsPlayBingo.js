@@ -7,6 +7,9 @@
 import React, { Component,createRef  } from "react";
 import _ from "underscore";
 import Select from "react-select";
+import WbSunnyIcon from '@mui/icons-material/WbSunny';
+import { SvgIcon } from '@mui/material';
+
 // Styles and Images
 //import logo from "./logo.svg";
 //import venmo from "./images/venmo.jpeg";
@@ -19,7 +22,7 @@ import Pattern from "./components/Pattern.js";
 import BallDisplay from "./components/BallDisplay.js";
 // Helpers
 import { getLanguageText } from "./helpers.js";
-import allcards from './allcards.js'
+//import allcards from './allcards.js'
 import { useState } from "react";
 import CustomizedDialogs from './dialog';
 import './style/styleCard.css'
@@ -352,6 +355,7 @@ import m75 from './audio3/m75.mp3';
 //// shuffle sound!
 import boch from './audio1/boch.mp3'
 
+import gameStarted from "./audio1/gameStarted.mp3";
 
 
 import bingo from './audio1/bingo.mp3'
@@ -514,6 +518,51 @@ const fetcheData=()=>{}
 
 let handleButtonClick;
 
+let allcards=[];
+
+
+const fetchDataCard = () => {
+  const userId = sessionStorage.getItem('name');
+  authAxois.get(`/api/bingo-cards/${userId}`)
+    .then((res) => {
+      console.log(res.data)
+      if (res.data.data && Array.isArray(res.data.data)) {
+        const formattedCards = res.data.data.map(card => ({
+          cardname: card.cardName,
+          b: JSON.parse(card.b),
+          i: JSON.parse(card.i),
+          n: JSON.parse(card.n),
+          g: JSON.parse(card.g),
+          o: JSON.parse(card.o)
+        }));
+       // setCartela(formattedCards);
+        console.log(formattedCards)
+        //cartelas=formattedCards;
+        //setCartelas(formattedCards)
+        allcards=formattedCards
+        if(allcards.length>0){
+          //setIsLoading(false);
+        }
+        
+        toast.success('All Bingo Cards Retrieved');
+      } else {
+        toast.warning('No cards found');
+      //  setCartela([]);
+      }
+    })
+    .catch(error => {
+      console.error("Error fetching cards:", error);
+     // toast.error('Failed to fetch cards');
+    });
+};
+
+
+
+
+fetchDataCard();
+
+
+
  /* 
 const handleButtonClick = (buttonNumber) => {
        
@@ -576,6 +625,8 @@ for(let a=1;a<=75;a++){
 
 
 
+
+
 class LetsPlayBingo extends Component {
 
 
@@ -591,13 +642,16 @@ class LetsPlayBingo extends Component {
 	
 	constructor(props) {
 		super(props);
+		this.usersBoxRef = React.createRef();
 
 		this.state = {
 			rows:[],
-			
+      inputNumber:0,
+			isLoading:true,
 			betamount:10,
 			level:0,
 			percentage:0.2,
+			expandedUser: null,
 			columen:[ 
 				{ field: 'date', headerName: 'DATE', width: 150 },
 			    { field: 'time', headerName: 'TIME', width: 120 },
@@ -616,6 +670,7 @@ class LetsPlayBingo extends Component {
       buttonInput:0,
       selectedSoundOption:1,
       shuffle:false,
+    
 			balls: {
 				1: { letter: "B", number: 1, called: false, active: false },
 				2: { letter: "B", number: 2, called: false, active: false },
@@ -710,6 +765,8 @@ class LetsPlayBingo extends Component {
 			takencards:[],
 			newArray:[],
 			gstate:false,
+      gstate0:false,
+      gstate1:false,
 			bng:false,
 			rst:false,
 			winnersGet:0,
@@ -737,6 +794,12 @@ class LetsPlayBingo extends Component {
             isFullscreen:false,
             cardIdToRemove: '', // For removing cards
             gameNumber:0,
+            gameNumber1:0,
+            bonusAmount:0,
+            bonus:0,
+            showFinishingNumber:false,
+            showBonus:false,
+            //showFinishingNumber,
 			audioMap:{1: b1,
 			2: b2,
 			3: b3,
@@ -801,8 +864,11 @@ class LetsPlayBingo extends Component {
 				n:["free"],
 				g:[],
 				o:[]
-			  }
+			  },
+      rememberSelection: false, // Add this new state property
+      socketUsers:[],
 		};
+    this.timer=null;
 		this.audioMap={1: b1,
 			2: b2,
 			3: b3,
@@ -866,6 +932,7 @@ class LetsPlayBingo extends Component {
 
 //// adding card numners
 
+
 this.containerRef = createRef();
 this.toggleMenu=this.toggleMenu.bind(this)
 this.handleButtonClick = this.handleButtonClick.bind(this);
@@ -882,7 +949,456 @@ this.toggleHouseVisibility=this.toggleHouseVisibility.bind(this)
  this.handleAddCard = this.handleAddCard.bind(this);
  this.handleRemoveCard = this.handleRemoveCard.bind(this);
 ///websocket connection for class based connection
-this.socket=null
+
+//// handle amount change bind
+//this.handleAmountChange=this.handleAmountChange.bind(this);
+ 
+
+this.socket = io("https://cardselection.onrender.com", {
+  transports: ['websocket'],
+  reconnection: true,
+  reconnectionAttempts: 5,
+  reconnectionDelay: 1000
+});
+
+
+
+/******** 
+this.socket=io("http://localhost:5000",{
+   transports: ['websocket'],
+   reconnection: true,
+   reconnectionAttempts: 5,
+   reconnectionDelay: 1000
+})
+***************/
+
+// Handle connection events
+this.socket.on("connect", (data) => {
+ // console.log("Connected to server");
+  
+});
+
+this.socket.on("connect_error", (error) => {
+  //console.error("Connection error:", error);
+  //toast.error("Connection error");
+});
+
+this.socket.on("disconnect", (reason) => {
+  //console.log("Disconnected from server:", reason);
+  //toast.warning("Disconnected from server");
+});
+
+// Handle incoming data
+this.socket.on("mobile-card", (data) => {
+  //console.log("Received card data:", data);
+  // Update pressed buttons state
+  if(data.name === sessionStorage.getItem('name')) {
+  this.setState(prevState => ({
+    pressedButtons: {
+      ...prevState.pressedButtons,
+      [data.number]: true
+    }
+  }));
+
+                }
+});
+
+this.socket.on("game-update", (data) => {
+  //console.log("Game update received:", data);
+  // Handle game updates
+  if(data.name === sessionStorage.getItem('name')) {  
+  if (data.type === "newNumber") {
+    this.setState({
+      balls: [...this.state.balls, data.number]
+    });
+  }
+
+    }
+});
+
+/**** *
+this.socket.on("casherSelectedCard", (data) => {
+  console.log("Card selection received:", data);
+  
+  // Update socketUsers state with the new registration
+  this.setState(prevState => {
+      const newUsers = [...prevState.socketUsers, data];
+      return { socketUsers: newUsers };
+  }, () => {
+      // Scroll to top after state is updated
+      if (this.usersBoxRef.current) {
+          this.usersBoxRef.current.scrollTop = 0;
+      }
+  });
+
+  if(data.name === sessionStorage.getItem('name')) {
+      // Extract just the number part from cardName (handles "card1" to "card1000")
+      const cardNumber = data.cardName.startsWith('card') 
+          ? data.cardName.substring(4) 
+          : data.cardName;
+      
+      // Check if card already exists in takencards
+      const cardExists = this.state.takencards.some(card => {
+          const existingCardNumber = card.startsWith('card') 
+              ? card.substring(4) 
+              : card;
+          return existingCardNumber === cardNumber;
+      });
+      
+      if (cardExists) {
+          // Card already taken
+          toast.error(`Card ${data.cardName} is already taken!`);
+          return;
+      }
+
+      // Check if card exists in allcards
+      const allCardExists = allcards.some(card => {
+          const allCardNumber = card.cardname.startsWith('card') 
+              ? card.cardname.substring(4) 
+              : card.cardname;
+          return allCardNumber === cardNumber;
+      });
+
+      if (!allCardExists) {
+          toast.error('Card not found');
+          return;
+      }
+
+      // Check if card is already selected
+      if (this.state.pressedButtons[data.cardName]) {
+          toast.warning('Card is already selected');
+          return;
+      }
+
+      // Get the index for color selection
+      const cardIndex = allcards.findIndex(card => {
+          const allCardNumber = card.cardname.startsWith('card') 
+              ? card.cardname.substring(4) 
+              : card.cardname;
+          return allCardNumber === cardNumber;
+      });
+
+      const outerColors = [
+          "red",
+          "yellow",
+          "blue",
+          "green",
+          "purple",
+          "orange",
+          "gray",
+          "pink",
+      ];
+      const outerColor = outerColors[cardIndex % outerColors.length];
+
+      // Add card to takencards and update pressedButtons
+      this.setState(prevState => ({
+          takencards: [...prevState.takencards, data.cardName],
+          pressedButtons: {
+              ...prevState.pressedButtons,
+              [data.cardName]: true
+          },
+          cardIdInput: '', // Clear input
+          fastCard: false // Close modal
+      }));
+
+      // Update the button appearance
+      const button = document.querySelector(`button[data-card-number="${cardNumber}"]`);
+      if (button) {
+          button.style.backgroundColor = outerColor;
+          button.style.color = '#fff';
+          button.style.width = "55px";
+          button.style.height = "55px";
+          button.style.border = "2px solid white";
+          button.style.borderRadius = "50%";
+          button.style.position = "relative";
+          button.style.cursor = "pointer";
+          button.style.boxShadow = "0px 4px 6px rgba(0, 0, 0, 0.5)";
+          button.style.margin = "0";
+      }
+  }
+});
+****/
+
+/******** *
+this.socket.on("casherRemoveCard", (data) => {
+  console.log("Card selection received:", data);
+  
+  // Update socketUsers state
+  this.setState(prevState => ({
+      socketUsers: [...prevState.socketUsers, data]
+  }), () => {
+      if (this.usersBoxRef.current) {
+          this.usersBoxRef.current.scrollTop = 0;
+      }
+  });
+
+  if(data.name === sessionStorage.getItem('name')) {
+      // Check if card already exists in takencards
+      const cardExists = this.state.takencards.includes(data.cardName);
+      
+      if (cardExists) {
+          toast.error(`Card ${data.cardName} is already taken!`);
+          return;
+      }
+
+      // Check if card exists in allcards
+      const allCardExists = allcards.some(card => card.cardname === data.cardName);
+      if (!allCardExists) {
+          toast.error('Card not found');
+          return;
+      }
+
+      // Check if card is already selected
+      if (this.state.pressedButtons[data.cardName]) {
+          toast.warning('Card is already selected');
+          return;
+      }
+
+      // Get the index for color selection
+      const cardIndex = allcards.findIndex(card => card.cardname === data.cardName);
+      const outerColors = [
+          "red", "yellow", "blue", "green",
+          "purple", "orange", "gray", "pink",
+      ];
+      const outerColor = outerColors[cardIndex % outerColors.length];
+
+      // Add card to takencards and update pressedButtons
+      this.setState(prevState => ({
+          takencards: [...prevState.takencards, data.cardName],
+          pressedButtons: {
+              ...prevState.pressedButtons,
+              [data.cardName]: true
+          },
+          cardIdInput: '',
+          fastCard: false
+      }));
+
+      // Update the button appearance
+      const cardNumber = data.cardName.startsWith('card') 
+          ? data.cardName.substring(4) 
+          : data.cardName;
+      const button = document.querySelector(`button[data-card-number="${cardNumber}"]`);
+      if (button) {
+          button.style.backgroundColor = outerColor;
+          button.style.color = '#fff';
+          button.style.width = "55px";
+          button.style.height = "55px";
+          button.style.border = "2px solid white";
+          button.style.borderRadius = "50%";
+          button.style.position = "relative";
+          button.style.cursor = "pointer";
+          button.style.boxShadow = "0px 4px 6px rgba(0, 0, 0, 0.5)";
+          button.style.margin = "0";
+      }
+  }
+});
+********/
+
+ 
+this.socket.on("casherSelectedCard", (data) => {
+  console.log("Card selection received:", data);
+  
+  // First check if card is already taken (for all users)
+  const cardExists = this.state.takencards.includes(data.cardName);
+  
+  if (cardExists) {
+   // toast.error(`Card ${data.cardName} is already taken!`);
+    return; // Exit early if card is taken
+  }
+
+  // Only add to socketUsers if card isn't taken
+  if(data.name === sessionStorage.getItem('name')) {
+  this.setState(prevState => ({
+    socketUsers: [...prevState.socketUsers, data]
+  }), () => {
+    if (this.usersBoxRef.current) {
+      this.usersBoxRef.current.scrollTop = 0;
+    }
+  });
+
+  }
+
+
+  if(data.name === sessionStorage.getItem('name')) {
+    // Check if card exists in allcards
+    const allCardExists = allcards.some(card => card.cardname === data.cardName);
+    if (!allCardExists) {
+      toast.error('Card not found');
+      return;
+    }
+
+    // Check if card is already selected (redundant check since we checked takencards)
+    if (this.state.pressedButtons[data.cardName]) {
+      toast.warning('Card is already selected');
+      return;
+    }
+
+    // Get the index for color selection
+    const cardIndex = allcards.findIndex(card => card.cardname === data.cardName);
+    const outerColors = [
+      "red", "yellow", "blue", "green",
+      "purple", "orange", "gray", "pink",
+    ];
+    const outerColor = outerColors[cardIndex % outerColors.length];
+
+    // Add card to takencards and update pressedButtons
+    this.setState(prevState => ({
+      takencards: [...prevState.takencards, data.cardName],
+      pressedButtons: {
+        ...prevState.pressedButtons,
+        [data.cardName]: true
+      },
+      cardIdInput: '',
+      fastCard: false
+    }));
+
+    // Update the button appearance
+    const cardNumber = data.cardName.startsWith('card') 
+      ? data.cardName.substring(4) 
+      : data.cardName;
+    const button = document.querySelector(`button[data-card-number="${cardNumber}"]`);
+    if (button) {
+      button.style.backgroundColor = outerColor;
+      button.style.color = '#fff';
+      button.style.width = "55px";
+      button.style.height = "55px";
+      button.style.border = "2px solid white";
+      button.style.borderRadius = "50%";
+      button.style.position = "relative";
+      button.style.cursor = "pointer";
+      button.style.boxShadow = "0px 4px 6px rgba(0, 0, 0, 0.5)";
+      button.style.margin = "0";
+    }
+  }
+});
+
+/****** *
+this.socket.on("casherSelectedCard", (data) => {
+  console.log("Card selection received:", data);
+  
+  // First check if card is already taken (for all users)
+  const cardExists = this.state.takencards.includes(data.cardName);
+  
+  if (cardExists) {
+    toast.error(`Card ${data.cardName} is already taken!`);
+    return; // Exit early if card is taken
+  }
+
+  // Add the card to takencards immediately (for all users)
+  this.setState(prevState => ({
+    takencards: [...prevState.takencards, data.cardName],
+    socketUsers: [...prevState.socketUsers, data]
+  }), () => {
+    if (this.usersBoxRef.current) {
+      this.usersBoxRef.current.scrollTop = 0;
+    }
+  });
+
+  if(data.name === sessionStorage.getItem('name')) {
+    // Check if card exists in allcards
+    const allCardExists = allcards.some(card => card.cardname === data.cardName);
+    if (!allCardExists) {
+      toast.error('Card not found');
+      return;
+    }
+
+    // Check if card is already selected (redundant check since we checked takencards)
+    if (this.state.pressedButtons[data.cardName]) {
+      toast.warning('Card is already selected');
+      return;
+    }
+
+    // Get the index for color selection
+    const cardIndex = allcards.findIndex(card => card.cardname === data.cardName);
+    const outerColors = [
+      "red", "yellow", "blue", "green",
+      "purple", "orange", "gray", "pink",
+    ];
+    const outerColor = outerColors[cardIndex % outerColors.length];
+
+    // Update pressedButtons for the current user
+    this.setState(prevState => ({
+      pressedButtons: {
+        ...prevState.pressedButtons,
+        [data.cardName]: true
+      },
+      cardIdInput: '',
+      fastCard: false
+    }));
+    
+    // Update the button appearance
+    const cardNumber = data.cardName.startsWith('card') 
+      ? data.cardName.substring(4) 
+      : data.cardName;
+    const button = document.querySelector(`button[data-card-number="${cardNumber}"]`);
+    if (button) {
+      button.style.backgroundColor = outerColor;
+      button.style.color = '#fff';
+      button.style.width = "55px";
+      button.style.height = "55px";
+      button.style.border = "2px solid white";
+      button.style.borderRadius = "50%";
+      button.style.position = "relative";
+      button.style.cursor = "pointer";
+      button.style.boxShadow = "0px 4px 6px rgba(0, 0, 0, 0.5)";
+      button.style.margin = "0";
+    }
+  }
+});
+******/
+
+
+this.socket.on("casherRemoveCard", (data) => {
+  console.log("Card removal received:", data);
+  
+  // Remove card from takencards array
+  if(data.name === sessionStorage.getItem('name')) {
+         this.setState(prevState => ({
+    takencards: prevState.takencards.filter(card => card !== data.cardName),
+    pressedButtons: {
+      ...prevState.pressedButtons,
+      [data.cardName]: false // Mark as unpressed
+    },
+    // Also remove from socketUsers if needed
+    socketUsers: prevState.socketUsers.filter(user => 
+      !(user.name === data.name && user.cardName === data.cardName)
+    )
+  }), () => {
+    // After state updates, reset the button appearance
+    const cardNumber = data.cardName.startsWith('card') 
+      ? data.cardName.substring(4) 
+      : data.cardName;
+    
+    const button = document.querySelector(`button[data-card-number="${cardNumber}"]`);
+    
+    if (button) {
+      // Reset to normal styles
+      button.style.backgroundColor = "rgb(237, 232, 232)";
+      button.style.color = "black";
+      button.style.width = "50px";
+      button.style.height = "30px";
+      button.style.border = "none";
+      button.style.borderRadius = "5px";
+      button.style.margin = "5px";
+      button.style.position = "";
+      button.style.boxShadow = "";
+      button.style.cursor = "pointer";
+      
+      // If you're using the Typography component for pressed state,
+      // you might need to manually remove it or let React handle it
+      // through the isPressed state change
+    }
+    
+    // Optional: Show notification
+    if (data.name === sessionStorage.getItem('name')) {
+      toast.success(`Card ${data.cardName} removed successfully!`);
+    }
+              });
+
+       }
+});
+
+
 
 
 const fetcheData=()=>{}
@@ -890,7 +1406,30 @@ const fetcheData=()=>{}
 	}
 
 
-    handleRemoveCard = () => {
+  handleAmountChange = (e) => {
+    const value = e.target.value;
+    this.setState({
+       amount:value,
+       showFinishingNumber:!!value.trim()
+    })
+    //setAmount(value);
+    // Show finishing number field only if amount has a value
+    //setShowFinishingNumber(!!value.trim());
+  };
+
+  componentDidMount() {
+    // Set up the socket listener once when component mounts
+    this.setupSocketListeners();
+  }
+
+  componentWillUnmount() {
+    this.socket.off("casherSelectedCard");
+    if (this.timer) {
+      clearTimeout(this.timer);
+    }
+  }
+
+handleRemoveCard = () => {
         const { cardIdToRemove, pressedButtons, takencards } = this.state;
       
         if (cardIdToRemove && pressedButtons[cardIdToRemove]) {
@@ -914,31 +1453,72 @@ const fetcheData=()=>{}
       };
 
     handleAddCard = () => {
-        const { cardIdInput, pressedButtons } = this.state;
-    
-        if (cardIdInput && !pressedButtons[cardIdInput]) {
-          const buttonNumber = parseInt(cardIdInput);
-          if (buttonNumber >= 1 && buttonNumber <= 400) {
-            // Update pressedButtons state
-            /*
-            this.setState((prevState) => ({
-              pressedButtons: {
-                ...prevState.pressedButtons,
-                [buttonNumber]: true,
-              },
-              takencards: [...prevState.takencards, `card${buttonNumber}`], // Add to takencards
-              cardIdInput: '', // Clear the input field
-              //fastCard: false, // Close the modal
-            }));
-              */
-            // Optionally, call a method to update the selected number
-            this.handleButtonClick(buttonNumber, null);
-          } else {
-            alert("Please enter a valid card ID between 1 and 400.");
-          }
-        } else {
-          alert("Invalid card ID or card already selected!");
+        const cardId = this.state.cardIdInput;
+        if (!cardId) {
+          toast.error('Please enter a card ID');
+          return;
         }
+
+        const cardNumber = parseInt(cardId);
+        if (isNaN(cardNumber)) {
+          toast.error('Please enter a valid number');
+          return;
+        }
+
+        // Check if card exists in allcards
+        const cardExists = allcards.some(card => card.cardname === `card${cardNumber}`);
+        if (!cardExists) {
+          toast.error('Card not found');
+          return;
+        }
+
+        // Check if card is already selected
+        if (this.state.pressedButtons[cardNumber]) {
+          toast.warning('Card is already selected');
+          return;
+        }
+
+        // Get the index for color selection
+        const cardIndex = allcards.findIndex(card => card.cardname === `card${cardNumber}`);
+        const outerColors = [
+          "red",
+          "yellow",
+          "blue",
+          "green",
+          "purple",
+          "orange",
+          "gray",
+          "pink",
+        ];
+        const outerColor = outerColors[cardIndex % outerColors.length];
+
+        // Add card to takencards and update pressedButtons
+        this.setState(prevState => ({
+          takencards: [...prevState.takencards, cardNumber],
+          pressedButtons: {
+            ...prevState.pressedButtons,
+            [cardNumber]: true
+          },
+          cardIdInput: '', // Clear input
+          fastCard: false // Close modal
+        }));
+
+        // Update the button appearance
+        const button = document.querySelector(`button[data-card-number="${cardNumber}"]`);
+        if (button) {
+          button.style.backgroundColor = outerColor;
+          button.style.color = 'black';
+          button.style.width = "55px";
+          button.style.height = "55px";
+          button.style.border = "2px solid white";
+          button.style.borderRadius = "50%";
+          button.style.position = "relative";
+          button.style.cursor = "pointer";
+          button.style.boxShadow = "0px 4px 6px rgba(0, 0, 0, 0.5)";
+          button.style.margin = "0";
+        }
+
+       // toast.success('Card added successfully');
       };
 
  // Handle voice selection
@@ -1118,7 +1698,6 @@ fetchData = async () => {
       };
   
       const response = await authAxois.post('/casher/players/info', info);
-      //console.log('Fetched Data:', response.data.data);
   
       // Use a Map to filter out duplicate rows based on 'date' and 'time'
       const uniqueRowsMap = new Map();
@@ -1128,11 +1707,11 @@ fetchData = async () => {
         if (!uniqueRowsMap.has(key)) {
           uniqueRowsMap.set(key, {
             id: index + 1,
-            date: row.Date_of_play, // Format: "Tue Jul 16 2024"
+            date: row.Date_of_play,
             time: row.time_of_play,
             numberOfPlayers: row.number_of_player,
             betAmount: `${row.betamount} ETB`,
-            revenue: parseFloat(row.revenue), // Parse to float for summing
+            revenue: parseFloat(row.revenue),
           });
         }
       });
@@ -1145,16 +1724,16 @@ fetchData = async () => {
   
       // Get today's date in the format "YYYY-MM-DD"
       const today = new Date();
-      const todayDateString = today.toISOString().split('T')[0]; // Format: "2024-07-16"
+      const todayDateString = today.toISOString().split('T')[0];
   
       // Filter rows to only include today's playing history
       const todayRows = rows.filter((row) => {
-        // Parse the fetched date ("Tue Jul 16 2024") into a Date object
+        // Parse the fetched date into a Date object
         const fetchedDate = new Date(row.date);
-  
+        
         // Format the fetched date to "YYYY-MM-DD"
         const fetchedDateString = fetchedDate.toISOString().split('T')[0];
-  
+        
         // Compare the formatted dates
         return fetchedDateString === todayDateString;
       });
@@ -1162,11 +1741,18 @@ fetchData = async () => {
       // Set the rows, total revenue, and gameNumber in state
       this.setState({
         rows,
-        totalRevenue, // Add the total revenue to state
-        gameNumber: todayRows.length, // Set the length of today's playing history
+        totalRevenue,
+        gameNumber1: todayRows.length || 0, // Ensure we have a number even if no games today
+      }, () => {
+        // Log the values to verify they're being set correctly
+        console.log('Today\'s rows:', todayRows);
+        console.log('Game number:', todayRows.length);
       });
     } catch (error) {
-      this.setState({ connection: true });
+      this.setState({ 
+        connection: true,
+        gameNumber: 0 // Reset game number on error
+      });
       console.error(`Error fetching data: ${error}`);
     }
   };
@@ -1271,7 +1857,7 @@ window.addEventListener('offline', this.handleOffline);
 
 	 /// emiting data to the listener
 // Create a new Socket.IO connection
- this.state.socket = null  // Socket.IO server URL (adjust as needed)
+/// this.state.socket = null  // Socket.IO server URL (adjust as needed)
 
 
 
@@ -1391,28 +1977,40 @@ this.state.socket.on('disconnect', (reason) => {
   **/
 
 
-  handleButtonClick = (buttonNumber, event) => {
-    const { pressedButtons } = this.state;
-
-    const isPressed = pressedButtons[buttonNumber]; // Check if button is pressed
-    this.setState((prevState) => ({
-      pressedButtons: {
-        ...prevState.pressedButtons,
-        [buttonNumber]: !isPressed, // Toggle the pressed state
-      },
-      // Update takencards and newArray based on the pressed state
-      takencards: !isPressed
-        ? [...prevState.takencards, `card${buttonNumber}`]
-        : prevState.takencards.filter((card) => card !== `card${buttonNumber}`),
-      newArray: !isPressed
-        ? [
-            ...prevState.newArray,
-            allcards.find((card) => card.cardname === `card${buttonNumber}`),
-          ]
-        : prevState.newArray.filter(
-            (card) => card.cardname !== `card${buttonNumber}`
-          ),
-    }));
+  handleButtonClick = (buttonNumber, event=null) => {
+    if (event) {
+      event.preventDefault();
+    }
+    
+    const isPressed = this.state.pressedButtons[buttonNumber];
+    
+    if (isPressed) {
+      // Remove the card from takencards array
+      const updatedTakencards = this.state.takencards.filter(card => card !== buttonNumber);
+      
+      // Update pressedButtons to remove the pressed state
+      const updatedPressedButtons = { ...this.state.pressedButtons };
+      delete updatedPressedButtons[buttonNumber];
+      
+      this.setState({
+        takencards: updatedTakencards,
+        pressedButtons: updatedPressedButtons
+      });
+    } else {
+      // Add the card to takencards array
+      const updatedTakencards = [...this.state.takencards, buttonNumber];
+      
+      // Update pressedButtons to add the pressed state
+      const updatedPressedButtons = {
+        ...this.state.pressedButtons,
+        [buttonNumber]: true
+      };
+      
+      this.setState({
+        takencards: updatedTakencards,
+        pressedButtons: updatedPressedButtons
+      });
+    }
   };
 
 
@@ -1423,24 +2021,30 @@ say = (number) => {
 	  audio.play();
    }
  if(parseInt(this.state.selectedSoundOption)===2){
+  /*** 
   this.setState({
     delay:4000
   })
+   *****/ 
     let audio = new Audio(this.audioMap2[number]);
 	  audio.play();
    } 
    if(parseInt(this.state.selectedSoundOption)===3){
+    /**** 
     this.setState({
-      delay:3000
+      delay:5000
     })
+    ****/  
     let audio = new Audio(this.audioMap3[number]);
 	  audio.play();
    }
 
    if(parseInt(this.state.selectedSoundOption)===4){
-     this.setState({
+    /*****  
+    this.setState({
        delay:6500
      })
+     *****/
     let audio = new Audio(this.audioMap4[number]);
 	  audio.play();
    } 
@@ -1498,6 +2102,33 @@ say = (number) => {
 			o:[]
 		}
 		this.state.gstate=false
+    this.setState({
+       gstate0:false,
+       gstate1:false,
+       takencards:[],
+       socketUsers:[],
+    })
+    //this.fetchDataCard();
+     // Reset all button styles in the DOM
+ 
+  // Get all bingo buttons
+  const buttons = document.querySelectorAll('button[data-card-number]');
+  
+  // Reset each button's style to normal (unpressed) state
+  buttons.forEach(button => {
+    button.style.backgroundColor = "rgb(237, 232, 232)";
+    button.style.color = "black";
+    button.style.width = "50px";
+    button.style.height = "30px";
+    button.style.border = "none";
+    button.style.borderRadius = "5px";
+    button.style.margin = "5px";
+    button.style.position = ""; // Reset position
+    button.style.cursor = "pointer";
+    button.style.boxShadow = ""; // Remove shadow
+    // Remove any other pressed-state styles
+  });
+
 		this.cancelSpeech();
 		if (this.state.running === true) {
 			clearInterval(this.state.interval);
@@ -1672,25 +2303,34 @@ say = (number) => {
            const { speechEnabled, chooseCaller, selectedCaller } = this.props;
            const { theme, isFullscreen } = this.state;
 
+           this.timer = setTimeout(() => {
+            this.setState({ isLoading: false });
+          }, 3000); // 30 seconds delay
+
+
            // Button Style
 const buttonStyle = {
-    background: "linear-gradient(180deg,yellow, #FFD700)",
-    color: "#000",
-    width:'130px',
    
+    background: "linear-gradient(to bottom, #fff521 35%, #9d9302 75%)",
+    //background: "rgb(234 179 8)",
+    color: "black",
+    width:'auto',
+    marginLeft:"-40px",
+    marginTop:"20px",
     border:'1px solid yellow',
     height:'40px',
     fontWeight: "bold",
-    fontSize: "10px",
+    fontSize: "15px",
     padding: "8px 10px",
     borderRadius: "5px",
     boxShadow: "0px 4px 6px rgba(0, 0, 0, 0.3)",
     textTransform: "none",
   };
+  
 
 
   const buttonStyle2 = {
-    background: "rgb(201, 7, 7)",
+    background: "rgb(185 28 28)",
     color: "#fff",
     width:'130px',
     borderRadius:"5px",
@@ -1705,7 +2345,7 @@ const buttonStyle = {
 
 
   const buttonStyle3 = {
-    background: "rgb(54, 41, 241)",
+    background: "rgb(29 78 216)",
     color: "#fff",
     width:'130px',
     borderRadius:"5px",
@@ -1720,7 +2360,7 @@ const buttonStyle = {
 
 
   const buttonStyle4 = {
-    background:"rgb(22, 20, 20)",
+    background:"rgb(55 65 81)",
     color: "#fff",
     width:'130px',
     borderRadius:"5px",
@@ -1734,7 +2374,7 @@ const buttonStyle = {
   };
 
   const buttonStyle5 = {
-    background:"rgb(6, 148, 6)",
+    background:"rgb(34 197 94)",
     color: "#fff",
     width:'130px',
     borderRadius:"5px",
@@ -1762,15 +2402,102 @@ const buttonStyle = {
           const dataVoice=[
             { id: 1, val: ethio,latter:`Boy Call` },
             { id: 2, val: ethio,latter:"Girl Call" },
-            { id: 3, val: ethio,latter:"Man Call" }, 
-            { id: 4, val: ethio,latter:"Amharic Arada Call" },  
+            { id: 3, val: ethio,latter:"Yordy" }, 
+            { id: 4, val: ethio,latter:"Bereket" },  
           ]
 
 		return (
         <div ref={this.containerRef} style={{height:"100%"}}>   
 	      <>		
-		   <Box sx={{display:{md:'block',xl:'block',xs:'none',backgroundColor:this.state.theme,height:"100%"}}}  >	
-			 <div className="" style={{backgroundColor:this.state.theme}}>	
+		  
+
+{
+this.state.isLoading ? (
+<>
+<Box
+      sx={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        height: '100vh',
+        backgroundColor: 'background.default',
+      }}
+    >
+      {/* Container for the bouncing balls */}
+      <Box
+        sx={{
+          display: 'flex',
+          alignItems: 'flex-end',
+          height: '80px',
+          gap: 1,
+        }}
+      >
+        {/* First ball */}
+        <Box
+          sx={{
+            width: 20,
+            height: 20,
+            borderRadius: '50%',
+            backgroundColor: 'red',
+            animation: 'bounce 0.8s infinite ease-in-out',
+          }}
+        />
+        
+        {/* Second ball with delay */}
+        <Box
+          sx={{
+            width: 20,
+            height: 20,
+            borderRadius: '50%',
+            backgroundColor: 'red',
+            animation: 'bounce 0.8s infinite ease-in-out 0.2s',
+          }}
+        />
+        
+        {/* Third ball with longer delay */}
+        <Box
+          sx={{
+            width: 20,
+            height: 20,
+            borderRadius: '50%',
+            backgroundColor: 'red',
+            animation: 'bounce 0.8s infinite ease-in-out 0.4s',
+          }}
+        />
+      </Box>
+      
+     
+
+      {/* CSS animation */}
+      <style>
+        {`
+          @keyframes bounce {
+            0%, 100% { 
+              transform: translateY(0);
+            }
+            50% { 
+              transform: translateY(-30px);
+            }
+          }
+        `}
+      </style>
+    </Box>
+</>
+  ) : (<Box>
+
+
+<Box sx={{display:{md:'block',
+            xl:'block',
+            xs:'none',
+           //backgroundColor:this.state.theme,
+           backgroundColor:localStorage.getItem('themeValue'),
+           height:"100%"}}}  >	
+			 <div className="" 
+       style={{
+        //backgroundColor:this.state.theme
+        backgroundColor:localStorage.getItem('themeValue')
+        }}>	
 				<div id="backdrop" className={this.backdropClasses}></div>
 				<div id="disclaimer" className={this.alertClasses}>
 					<h4 className="no-margin">Bingo! Game</h4>
@@ -1781,70 +2508,132 @@ const buttonStyle = {
 				</div>
 
 				<header>
-					<div className="row" style={{backgroundColor:this.state.theme,border:'3px solid gold'}} >
+					<div className="row" style={{
+            //backgroundColor:this.state.theme
+            backgroundColor:localStorage.getItem("themeValue")
+            }} >
 						<div className="col c50">
 							<div className="logo-block">
 								   {/* Hamburger Button */}
 								   <button className="hamburger" onClick={this.toggleMenu} 
                         disabled={this.state.gstate} 
-                        style={{backgroundColor:"black",color:'#fff',fontSize:"30px"}}>
+                        style={{
+                                 position:"absolute",
+                                 backgroundColor:"black",
+                                 color:'#fff',
+                                // fontSize:"150px",
+                                 fontWeight:"bold",
+                                 marginLeft:"-130px"}}>
                                           &#9776; {/* Hamburger Icon */}
                                      </button>
 								
-    <Box sx={{ backgroundColor: theme.bgcolor, 
+    <Box sx={{ //backgroundColor: theme.bgcolor, 
+               backgroundColor:localStorage.getItem('themeValue'),
                position:"absolute",
                padding: "10px",
-               
+              width:"100%",
                 display: "flex", 
                 alignItems: "center",
                 marginTop:"130px",
                 marginLeft:"10px", }}>
-                   <Typography sx={{
+
+                {/*  <Typography sx={{
                        position:"absolute",
                        marginLeft:"400px",
                        marginTop:"-120px",
                        color:this.state.theme==="White" ? "rgb(6, 148, 6)" :"gold",
                        fontWeight:"bold",
                        fontSize:"30px"
-                     }}>{sessionStorage.getItem('name').toUpperCase()} BINGO</Typography>  
-              
-        <Stack direction="row" spacing={2} alignItems="center">
+                     }}>{sessionStorage.getItem('name').toUpperCase()} BINGO</Typography> */} 
+                    
+ <Typography 
+                    variant="h1"
+  sx={{
+    position: "absolute",
+    marginLeft: "350px",
+    marginTop: "-100px",
+    fontWeight: "bold",
+    //fontFamily:"eurosilebold",
+    fontSize: "3.15rem",
+    lineHeight:"60px",
+    //background: 'linear-gradient(to bottom, #fff521 35%, #9d9302 75%)',
+    background : localStorage.getItem("themeValue")==="White" ? "rgb(6, 148, 6)" : "linear-gradient(to bottom, #fff521 35%, #9d9302 75%)",
+    WebkitBackgroundClip: 'text',
+    WebkitTextFillColor: 'transparent',
+    backgroundClip: 'text',
+    textFillColor: 'transparent',
+    display: 'inline-block'
+  }}
+>
+  Guramayle Bingo
+  
+</Typography>
+
+<Stack direction="row" spacing={1} alignItems="center" style={{fontFamily:"eurosilebold",marginTop:"30px"}}>
           {/* GAME 18 Title */}
-         
           <Typography
-            sx={{
-              fontSize: "larger",
-              fontWeight: "bolder",
-              background: this.state.theme==="White"?"black":"linear-gradient(90deg, #FFD700, #FFF200)",
-              width:'120px', 
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              textTransform: "uppercase",
-            }}
-          >
-            GAME {this.state.gameNumber}
-          </Typography>
+  component="span" // Add this to ensure proper inline behavior
+  sx={{
+    fontSize: "50px",
+    fontWeight: "bold",
+    //background: "linear-gradient(to bottom, #fff521 35%, #9d9302 75%)",
+    background:localStorage.getItem("themeValue")==="White" ? "black" : "linear-gradient(to bottom, #fff521 35%, #9d9302 75%)",
+    width: '250px', 
+    paddingLeft: "40px",
+    filter: 'drop-shadow(0 25px 25px rgba(0, 0, 0, 0.15))',
+    WebkitBackgroundClip: "text",
+    WebkitTextFillColor: "transparent",
+    textTransform: "uppercase",
+    backgroundClip: 'text',
+    display: 'inline-block',
+    marginLeft: "80px"
+  }}
+>
+  GAME{' '}
+  <span style={{ 
+    //color: theme==="White" ? "black" : '#fff', 
+    color:localStorage.getItem('themeValue')==="White" ? "black" : "#fff",
+    display: 'inline',
+    WebkitTextFillColor: 'initial', // Override the transparent fill
+    background:'none', // Remove any background
+    fontSize:parseInt(localStorage.getItem("value")) < 10 ? "45px" : "25px",
+    
+  }}>
+   {localStorage.getItem('value') ? localStorage.getItem("value") : 0 }
+  </span>
+</Typography>
 
           {/* Buttons */}
+          {/*
           <Typography sx={buttonStyle}>GAME STARTED</Typography>
           <Typography sx={this.state.theme ==="White"? buttonStyle2 : buttonStyle}>BET MONEY {this.state.betamount} BIRR</Typography>
           <Typography sx={this.state.theme==="White"? buttonStyle3 : buttonStyle}>WIN MONEY { this.state.takencards.length*this.state.amountValue-parseInt(this.state.takencards.length*this.state.amountValue*this.state.percentage)} BIRR</Typography>
           <Typography sx={this.state.theme==="White"? buttonStyle4 : buttonStyle}>{this.state.takencards.length} CARTELA SELECTED</Typography>
           <Typography sx={this.state.theme==="White"? buttonStyle5 : buttonStyle}>{this.state.pattern} CLOSE</Typography>
-        </Stack>
+          */}
+
+          <Typography sx={buttonStyle}>GAME STARTED</Typography>
+          <Typography sx={localStorage.getItem("themeValue") ==="White"? buttonStyle2 : buttonStyle}>BET MONEY {this.state.betamount} BIRR</Typography>
+          <Typography sx={localStorage.getItem("themeValue")==="White"? buttonStyle3 : buttonStyle}>WIN MONEY { this.state.takencards.length*this.state.amountValue-parseInt(this.state.takencards.length*this.state.amountValue*this.state.percentage)} BIRR</Typography>
+          <Typography sx={localStorage.getItem("themeValue")==="White"? buttonStyle4 : buttonStyle}>{this.state.takencards.length} CARTELA SELECTED</Typography>
+          <Typography sx={localStorage.getItem("themeValue")==="White"? buttonStyle5 : buttonStyle}>{this.state.pattern} CLOSE</Typography>
+      
+
+
+</Stack>
       </Box>
 
 
 								 
-								<span className="logo-title" style={{color:'gold',marginLeft:'100px'}}>{this.state.houseName}</span>
+<span className="logo-title" style={{color:'gold',marginLeft:'100px'}}>{this.state.houseName}</span>
 
                                
-                <div
-  className="caller-sele"
+<div
+  className="caller-sel"
   style={{
     position: "absolute",
     marginTop: "1px",
-    marginLeft: "700px",
+    marginLeft: "1010px",
   }}
 >
   {this.state.speechEnabled ? (
@@ -1855,70 +2644,174 @@ const buttonStyle = {
           color: "#fff",
           alignItems: "center",
           gap: "10px",
-          width: "500px",
+          width: "200px",
         }}
       >
-        {/* Voice Selection Dropdown */}
-        <div
-          className="caller-selection"
-          style={{ marginTop: "20px", textAlign: "center" }}
+       
+       <SvgIcon
+      viewBox="0 0 24 24"
+      sx={{
+        position:"absolute",
+        stroke: 'currentColor',
+        fill: 'none',
+        strokeWidth: 2,
+        strokeLinecap: 'round',
+        strokeLinejoin: 'round',
+        fontSize: '1.25rem', // text-lg equivalent
+        cursor: 'pointer',
+        backgroundColor: 'rgb(34 197 94)', // bg-green-500 equivalent
+        color: 'white',
+        borderRadius: '4px', // rounded equivalent
+        padding: '4px', // p-1 equivalent
+        marginRight: '2px', // mr-2 equivalent
+        width: '1.75rem', // w-9 equivalent
+        height: '1.75rem', // h-9 equivalent
+        marginTop:"0px",
+        marginLeft:"30px",
+        '&:hover': {
+          backgroundColor: 'success.dark', // optional hover effect
+        }
+      }}
+     
+    >
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M7 9l-3 -3l3 -3" />
+      <path d="M15.997 17.918a6.002 6.002 0 0 0 -.997 -11.918h-11" />
+      <path d="M6 14v6" />
+      <path d="M9 15.5v3a1.5 1.5 0 0 0 3 0v-3a1.5 1.5 0 0 0 -3 0z" />
+    </SvgIcon>
+        
+       {/* Voice Selection Dropdown */}
+<div
+  className="caller-selection"
+  style={{ marginTop: "0px", textAlign: "center", padding: '10px', marginLeft: '25px' }}
+>
+  {this.state.speechEnabled ? (
+    <>
+      <div style={{ display: "flex", alignItems: "center", gap: "10px", padding: '20px', height: "100px", marginLeft: "20px" }}>
+        {/* Image Preview for Selected Voice - Now shows correct image */}
+        {this.state.selectedSoundOption && (
+          <img
+            src={
+              dataVoice.find(item => item.id === this.state.selectedSoundOption)?.val || 
+              dataVoice[0].val
+            }
+            alt="Selected Voice"
+            style={{
+              position: "absolute",
+              width: "20px",
+              height: "20px",
+              borderRadius: "30%",
+              border: "1px solid #ccc",
+              marginLeft: "5px"
+            }}
+          />
+        )}
+
+        {/* Dropdown with value bound to state */}
+        <select
+          value={this.state.selectedSoundOption || dataVoice[0].id} // Default to first item if none selected
+          style={{
+            width: "140px",
+            height: "40px",
+            borderRadius: "5px",
+            paddingLeft: "35px"
+          }}
+          onChange={(e) => {
+            this.setState({ 
+              selectedSoundOption: e.target.value 
+            }, () => {
+              console.log("Selected voice:", this.state.selectedSoundOption); // Debugging
+            });
+          if(parseInt(e.target.value)===2){
+            this.setState((prevState) => ({
+              ...prevState,
+              delay: 4000
+            }));
+          }
+
+          if(parseInt(e.target.value)===3){
+            this.setState((prevState) => ({
+              ...prevState,
+              delay: 5000
+            }));
+          }
+
+          if(parseInt(e.target.value)===4){
+            this.setState((prevState) => ({
+              ...prevState,
+              delay: 6500
+            }));
+          }
+
+          }}
         >
-          {this.state.speechEnabled ? (
-            <>
-              <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                {/* Image Preview for Selected Voice */}
-                {this.state.selectedSoundOption && (
-                  <img
-                    src={
-                     dataVoice[0].val
-                    }
-                    alt="Selected Voice"
-                    style={{
-                      position:"absolute",
-                      width: "20px",
-                      height: "20px",
-                      borderRadius: "30%",
-                      border: "1px solid #ccc",
-                      marginLeft:"5px"
-                    }}
-                  />
-                )}
-
-                {/* Dropdown */}
-                <select
-                  style={{
-                    width: "140px",
-                    height: "30px",
-                    borderRadius: "5px",
-                    //padding: "5px",
-                    paddingLeft:"35px"
-                  }}
-                  onChange={(e) =>
-                    this.setState({ selectedSoundOption: e.target.value })
-                  }
-                >
-                  {dataVoice.map((item) => (
-                    <option key={item.id} value={item.id}>
-                      {item.latter} &#x1F3A7; {/* Headphone Emoji */}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </>
-          ) : (
-            <span className="small-text single-line-height">
-              Sorry, your browser doesn't support our vocal caller! Try Chrome!
-            </span>
-          )}
-        </div>
-
+          {dataVoice.map((item) => (
+            <option key={item.id} value={item.id}>
+              {item.latter} &#x1F3A7;
+            </option>
+          ))}
+        </select>
+      </div>
+    </>
+  ) : (
+    <span className="small-text single-line-height">
+      Sorry, your browser doesn't support our vocal caller! Try Chrome!
+    </span>
+  )}
+</div>
         {/* Fullscreen Toggle Button */}
            {/* Fullscreen Toggle Button */}
-           <ListItem sx={{cursor: 'pointer',marginLeft:'-20px',width:"50px",marginTop:"10px" }}>
+          {
+          //this.state.theme==='black' 
+          localStorage.getItem("themeValue")==="black"
+          ? (<>
+            <ListItem>
+           <SvgIcon
+      viewBox="0 0 512 512"
+      sx={{
+        color: 'rgb(234 179 8)', // equivalent to text-yellow-500
+        fontSize: '1.55rem', // equivalent to text-3xl (approx)
+        display: 'inline-block',
+        marginLeft:'-40px',
+        verticalAlign: 'middle',
+        cursor:'pointer',
+      }}
+      onClick={()=>{
+         this.setState({
+           theme:'red'
+         })
+         localStorage.setItem("themeValue","red")
+      }}
+    >
+      <path d="M256 160c-52.9 0-96 43.1-96 96s43.1 96 96 96 96-43.1 96-96-43.1-96-96-96zm246.4 80.5l-94.7-47.3 33.5-100.4c4.5-13.6-8.4-26.5-21.9-21.9l-100.4 33.5-47.4-94.8c-6.4-12.8-24.6-12.8-31 0l-47.3 94.7L92.7 70.8c-13.6-4.5-26.5 8.4-21.9 21.9l33.5 100.4-94.7 47.4c-12.8 6.4-12.8 24.6 0 31l94.7 47.3-33.5 100.5c-4.5 13.6 8.4 26.5 21.9 21.9l100.4-33.5 47.3 94.7c6.4 12.8 24.6 12.8 31 0l47.3-94.7 100.4 33.5c13.6 4.5 26.5-8.4 21.9-21.9l-33.5-100.4 94.7-47.3c13-6.5 13-24.7.2-31.1zm-155.9 106c-49.9 49.9-131.1 49.9-181 0-49.9-49.9-49.9-131.1 0-181 49.9-49.9 131.1-49.9 181 0 49.9 49.9 49.9 131.1 0 181z" />
+    </SvgIcon>
+           </ListItem>
+             
+          </>) : (<>
+            <ListItem sx={{
+              fontSize:"30px",
+               marginLeft:"-40px",
+               color:"#102030",
+               cursor:"pointer"
+            }} 
+            onClick={()=>{
+               this.setState({
+                 theme:'black'
+               })
+               localStorage.setItem("themeValue","black")
+            }}>
+            <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 256 256" class="inline-block text-gray-700 text-3xl" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M240,96a8,8,0,0,1-8,8H216v16a8,8,0,0,1-16,0V104H184a8,8,0,0,1,0-16h16V72a8,8,0,0,1,16,0V88h16A8,8,0,0,1,240,96ZM144,56h8v8a8,8,0,0,0,16,0V56h8a8,8,0,0,0,0-16h-8V32a8,8,0,0,0-16,0v8h-8a8,8,0,0,0,0,16Zm65.14,94.33A88.07,88.07,0,0,1,105.67,46.86a8,8,0,0,0-10.6-9.06A96,96,0,1,0,218.2,160.93a8,8,0,0,0-9.06-10.6Z"></path></svg>
+            </ListItem>
+          
+          </>)}
+           
+
+           <ListItem sx={{cursor: 'pointer',marginLeft:'-30px',width:"70px",marginTop:"5px",padding:'10px',borderRadius:'5px' }}>
                     {isFullscreen ? (
-                        <FullscreenExit onClick={this.toggleFullscreen} style={{ color: 'gold' }} />
+                        <FullscreenExit onClick={this.toggleFullscreen} sx={{backgroundColor:'#102030',color: '#fff' }} />
                     ) : (
-                        <Fullscreen onClick={this.toggleFullscreen} style={{ color: 'gold' }} />
+                        <Fullscreen onClick={this.toggleFullscreen} sx={{backgroundColor:'#204060',color: 'rgb(205, 197, 197)'}} />
                     )}
                 </ListItem> 
 
@@ -1930,7 +2823,7 @@ const buttonStyle = {
       Sorry, your browser doesn't support our vocal caller! Try Chrome!
     </span>
   )}
-</div>;
+</div>
 
 
 
@@ -1938,7 +2831,7 @@ const buttonStyle = {
 						</div>
  {/* Conditionally Render Content with animation class */}
  <div className={`menu-content ${menuOpen ? 'open' : 'closed'}`}>
-          <div className='select_bord_card'>
+ <div className='select_bord_card'>
             <ul>
             
 
@@ -1955,18 +2848,48 @@ const buttonStyle = {
               </li>
 
               <li>
-  <div className="playersBoardArea" style={{ backgroundColor: this.state.theme }}>
-    <div className='addis'>
+               
+  <div className="playersBoardArea" style={{ //backgroundColor: this.state.theme,
+                                             backgroundColor:"#fff",
+                                             marginLeft:"-50px" }}>
+    <div className='addis' style={{backgroundColor:"#fff"}}>
       <div className='increamentss' style={{
         position: 'absolute',
         marginLeft: '-1050px',
       }}>
-        <Stack direction='rows' sx={{
-          width: '100px',
-          marginLeft: '-170px'
+
+<Stack direction="row" sx={{ width: "400px", mt: "-60px", ml: "-400px" }}>
+  <ListItem sx={{ fontSize: "20px", fontWeight: "semibold", display: "flex", alignItems: "center", gap: 1, color: "rgb(44, 41, 41)" }}>
+    Games Played : {this.state.gameNumber}
+  </ListItem>
+  <ListItem sx={{ fontSize: "20px", fontWeight: "semibold", display: "flex", alignItems: "center", color: "black",marginLeft:"-60px" }}>
+    Bonus Played : 0
+  </ListItem>
+</Stack>
+
+
+<Stack direction='rows' sx={{
+          backgroundColor:"#fff",
+          width: '500px',
+          height:"100px",
+          position:"absolute",
+          marginLeft: '-370px',
+          marginTop:"-20px"
         }}>
-          <ListItem>
-            <button onClick={() => {
+      
+          <ListItem sx={{
+            
+          }}>
+         <p style={{position:"absolute",marginLeft:"-40px",color:"black",fontSize:"15px",marginTop:"-20px"}}>Bet Birr</p>
+            <button style={{backgroundColor:'rgb(242, 237, 237)',
+                            color:'red',
+                            border:"none",
+                            fontSize:"20px",
+                            fontWeight:"bold",
+                            height:"30px",
+                            textAlign:"center",
+                            marginTop:"-10px",
+                            marginLeft:"20px" }} onClick={() => {
               let amount = document.querySelector('.betamount').innerHTML;
               let finalamount = parseInt(amount);
 
@@ -1982,14 +2905,24 @@ const buttonStyle = {
                 document.querySelector('.betamount').innerHTML = finalamount;
               }
             }}>-</button>
+
           </ListItem>
           <ListItem>
-            <p className='betamount' style={{ marginLeft: '-10px', color: '#fff' }}>{this.state.betamount}</p>
-            <p style={{ position: 'relative', marginLeft: '5px', marginTop: '30px', color: '#fff' }}>ETB</p>
-            <p style={{ position: 'absolute', color: '#fff', fontSize: '15px', marginTop: '20px' }}>Bet Amount</p>
+            <p className='betamount' style={{ marginLeft: '-110px', color: 'black',fontSize:"20px",marginTop:"-12px" }}>{this.state.betamount}</p>
+           
           </ListItem>
-          <ListItem>
-            <button onClick={() => {
+          <ListItem >
+            <button style={{
+               backgroundColor:'rgb(242, 237, 237)',
+               color:'green',
+               border:"none",
+               fontSize:"20px",
+               fontWeight:"bold",
+               height:"30px",
+               marginTop:"-10px",
+               marginLeft:"-240px" ,
+               textAlign:"center"
+            }} onClick={() => {
               let amount = document.querySelector('.betamount').innerHTML;
               let finalamount = parseInt(amount);
               finalamount = finalamount + 5;
@@ -2001,47 +2934,214 @@ const buttonStyle = {
               this.setState({ amountValue: finalamount });
               document.querySelector('.betamount').innerHTML = finalamount;
             }}>+</button>
-          </ListItem>
-        </Stack>
-      </div>
+             <p style={{position:"absolute",marginLeft:"-200px",color:"black",fontSize:"15px",marginTop:"-20px"}}>Win Birr :<button style={{
+               backgroundColor:'rgb(242, 237, 237)',
+               color:"black"
+             }}>{this.state.takencards.length*this.state.amountValue-parseInt(this.state.takencards.length*this.state.amountValue*this.state.percentage)}</button></p> 
 
-      <Button onClick={()=>{
+<p style={{position:"absolute", marginLeft:"-70px", color:"black", fontSize:"15px", marginTop:"-20px"}}>
+  House :
+   
+   
+{this.state.showPercentageSelect && (
+  <select 
+    
+    value={this.state.percentage} 
+    onChange={(event) => {
+      this.setState({
+        percentage: parseFloat(event.target.value)
+      })
+    }} 
+    style={{
+      position:"relative",
+      width: '70px',
+      height:'40px',
+      borderRadius:"5px",
+      padding: '10px',
+      margin: '10px',
+      marginLeft:"-10px",
+      marginTop:"-2px"
+    }}
+  >
+    <option value={0.1}>10%</option> 
+    <option value={0.15}>15%</option>
+    <option value={0.2}>20%</option>
+    <option value={0.3}>30%</option>
+    <option value={0.4}>40%</option>
+    <option value={0.5}>50%</option>
+  </select>
+)}
+   
+  <span 
+    onClick={() => this.setState({showPercentageSelect: !this.state.showPercentageSelect})}
+    style={{cursor: "pointer", marginLeft: "5px"}}
+  >
+    {this.state.showPercentageSelect ? "👁️" : "👁️‍🗨️"}
+  </span>
+</p>
+
+
+
+          </ListItem>
+
+
+
+
+
+        </Stack>
+
+          
+
+      </div>
+      <Typography sx={{position:"absolute",
+                //backgroundColor:"#fff",
+                color:"black",marginTop:"-2px",
+                marginLeft:"180px"}}>Win Birr</Typography>
+<Typography sx={{color:"black"}}>House</Typography>
+
+
+
+
+<Box sx={{position:"absolute", marginLeft:"-1400px",fontSize:"15px",color:"black",marginTop:"20px",height:"30px",display:"block",overlay:'none'}}>
+
+ { this.state.showBonus ? ( 
+<Box sx={{
+     position:"absolute",
+     marginTop:"60px",
+     marginLeft:"-10px",
+     color:"black",
+     width:"900px"
+    
+  }}>
+     <Typography style={{color:"black",fontSize:"15px",marginLeft:"-135px"}}>$Bonus Amount :<input value={this.state.bonusAmount} placeholder="optional" onChange={(e)=>{
+       this.setState({
+         showFinishingNumber:true,
+         bonusAmount:e.target.value
+       })
+      
+     }} style={{
+       width:"55px",
+       height:"25px"
+     }}/></Typography>
+   {this.state.showFinishingNumber ? (  
+    <Box>
+  <Typography style={{
+      marginTop:"-35px",
+      color:"black",
+      marginLeft:"50px",
+      fontSize:"15px"
+  }}>Finishing Number #:<input placeholder="1-75" value={this.state.bonus} style={{color:"black",fontSize:"15px",width:"90px"}} onChange={(e)=>{
+      this.setState({
+         bonus:e.target.value
+      })
+  }}/>
+   <Button style={{
+    //  backgroundColor:"b",
+     // color:"#fff",
+      height:"20px",
+      fontSize:"10px"
+  }} onClick={()=>{
+      localStorage.setItem("bonus",this.state.bonusAmount);
+      localStorage.setItem("bonus_number",this.state.bonus);
+      toast.success("Bonus is being Set")
+  }}>set</Button>
+  <Button style={{
+     backgroundColor:"red",
+     color:"#fff",
+     height:"20px",
+     fontSize:"10px"
+  }} onClick={()=>{
+     localStorage.removeItem("bonus");
+     localStorage.removeItem("bonus_number");
+     toast.success('Bonuse has been removed')
+     localStorage.setItem("showBonus",false)
+     this.setState({
+       showBonus:false
+     })
+  }}>Clear</Button>
+  </Typography>
+  
+   </Box>) : (<></>)  
+
+}
+</Box>
+ ) : (<></>)
+}  
+  
+  <Typography style={{ marginTop: "90px", marginLeft:"-150px",color: 'black',fontWeight:"bold" }}>Selected Cards {`(${this.state.takencards.length})`}</Typography>
+  
+ 
+
+  <Box sx={{ display: 'box',marginTop:"-35px",marginLeft:"30px" }}>
+    <input type="checkbox" style={{marginLeft:"50px",fontSize:"15px"}}/>
+    <Typography style={{ color: 'black', ml: 1,fontSize:"15px",marginLeft:"70px",marginTop:"-30px" }}>
+      Remember Selection
+    </Typography>
+  </Box>
+
+ 
+
+
+</Box>
+
+
+
+      <Button style={{
+         backgroundColor:'rgb(59, 32, 212)',
+         color:'#fff',
+         borderRadius:"5px",
+         fontSize:"15px"
+      }} onClick={()=>{
          this.setState({
              takencards:[],
              pressedButtons:[],
          })
-      }}>Release Cartela</Button>
+      }}>Random Call</Button>
 
       {/* Enter Id Button */}
-      <Button onClick={() => this.setState({ fastCard: true, cardIdInput: '' })}>Enter Id (fast)</Button>
+      <Button style={{
+          backgroundColor:"rgb(32, 116, 212)",
+          color:"#fff"
+      }} onClick={() => this.setState({ fastCard: true, cardIdInput: '' })}>Enter Id (fast)</Button>
 
       {/* Goto Game Button */}
-      <Button onClick={() => {
+      <Button style={{
+         backgroundColor:"rgb(9, 147, 69)",
+         color:"#fff"
+      }} onClick={() => {
+      // localStorage.setItem('gameNuber',parseInt(localStorage.getItem('gameNumber')+1)) 
         this.setState({
           menuOpen: false,
-          open: false
+          open: false,
+          isLoading:true,
+          selectedCaller
         });
-      }} sx={{ backgroundColor: 'gold' }}>Goto Game!</Button>
+  
+        //const startAudio = new Audio(bingo);
+        //startAudio.play(); 
+
+        setTimeout(() => {
+          this.setState(prevState => ({
+            ...prevState,        // Spread all previous state
+            isLoading: false     // Only update isLoading
+          }));
+        }, 17000);
+      }} sx={{ backgroundColor: 'gold' }}>Start Game!</Button>
 
       {/* Percentage Selector */}
-      <select value={this.state.percentage} onChange={(event) => {
-        this.setState({
-          percentage: parseFloat(event.target.value)
-        });
-      }} style={{
-        width: '200px',
-        padding: '10px',
-        margin: '10px'
-      }}>
-        <option value={0.2}>20%</option>
-        <option value={.3}>30%</option>
-        <option value={.4}>40%</option>
-        <option value={.5}>50%</option>
-      </select>
+      <Button sx={{
+          backgroundColor:"rgb(9, 147, 69)",
+         color:"#fff"
+      }} onClick={()=>{
+          fetchDataCard();
+      }}>Load Cards</Button>
+     
     </div>
 
+
+
     {/* Selected Cards */}
-    <div className="selectedcardsx" style={{ width: '150%', color: 'black' }}>
+    <div className="selectedcardsx" style={{width: '150%', color: '#fff' }}>
       {/* Modal for Quick Card Selection */}
       <Modal open={this.state.fastCard} onClose={() => this.setState({ fastCard: false })}>
         <Box sx={{
@@ -2080,6 +3180,7 @@ const buttonStyle = {
               onKeyPress={(e) => {
                 if (e.key === 'Enter') {
                   this.handleAddCard();
+                 
                 }
               }}
               sx={{ mb: 2 }}
@@ -2127,99 +3228,228 @@ const buttonStyle = {
       </Modal>
 
       {/* Create 400 buttons */}
-      <Box
-        sx={{
-          backgroundColor: "black",
-          height: "100%",
-          overflow: "scroll",
-          padding: "10px",
-          display: "grid",
-          gridTemplateColumns: "repeat(10, 1fr)", // 10 buttons per row
-          gap: "3px", // Adjusted spacing
-          marginTop: '-200px'
-        }}
-      >
-        {Array.from({ length: 50 }, (_, index) => index + 1).map(
-          (buttonNumber) => {
-            const isPressed = this.state.pressedButtons[buttonNumber];
-            const outerColors = [
-              "red",
-              "yellow",
-              "blue",
-              "green",
-              "purple",
-              "orange",
-              "gray",
-              "pink",
-            ];
-            const outerColor =
-              outerColors[(buttonNumber - 1) % outerColors.length];
-
-            return (
-              <button
-                key={buttonNumber}
-                onClick={(event) =>
-                  this.handleButtonClick(buttonNumber, event)
-                }
-                style={
-                  isPressed
-                    ? {
-                      backgroundColor: outerColor, // Outer color
-                      color: 'black',
-                      width: "55px",
-                      height: "55px",
-                      border: "2px solid white", // Middle white border
-                      borderRadius: "50%", // Circular shape
-                      position: "relative",
-                      cursor: "pointer",
-                      boxShadow:
-                        "0px 4px 6px rgba(0, 0, 0, 0.5)", // Pool ball-like shadow
-                    }
-                    : {
-                      backgroundColor: "rgb(34, 39, 41)", // Initial background color
-                      color: "#fff",
-                      width: "50px",
-                      height: "50px",
-                      margin: "5px",
-                      border: "none",
-                      borderRadius: "20px",
-                      cursor: "pointer",
-                    }
-                }
-              >
-                {isPressed ? (
-                  <Typography
-                    sx={{
-                      backgroundColor: "black", // Inner white circle
-                      color: "black", // Text color
-                      width: "38px",
-                      height: "38px",
-                      borderRadius: "50%",
-                      display: "flex",
-                      justifyContent: "center",
-                      alignItems: "center",
-                      fontWeight: "bold",
-                      fontSize: "14px",
-                      position: "absolute",
-                      top: "50%",
-                      left: "10%",
-                      transform: "translate(-50%, -50%)",
-                      boxShadow:
-                        "inset 0px 2px 4px rgba(0, 0, 0, 0.3)", // Slight shadow for realism
-                    }}
-                  >
-                    {buttonNumber}
-                  </Typography>
-                ) : (
-                  buttonNumber // Render just the number in initial state
-                )}
-              </button>
-            );
-          }
-        )}
-      </Box>
+<Box
+  sx={{
+    backgroundColor: "#fff",
+    height: "100%",
+    width: "1100px",
+    textAlign: 'center',
+    padding: "10px",
+    display: "block",
+    gridTemplateColumns: "repeat(10, 1fr)",
+    gap: "2px",
+    marginTop: '-150px'
+  }}
+>
+  {allcards.length === 0 ? (
+    <div style={{ 
+      textAlign: 'center', 
+      padding: '20px', 
+      fontSize: '18px', 
+      color: 'gray' 
+    }}>
+      No Cartela Available
     </div>
-  </div>
+  ) : (
+    allcards.map((val, index) => {
+      // Extract just the number part (works for "card1" to "card1000")
+      const cardNumber = val.cardname.startsWith('card') 
+        ? val.cardname.substring(4) 
+        : val.cardname;
+      
+      const isPressed = this.state.pressedButtons[val.cardname]; // Use full cardname as key
+      const outerColors = [
+        "red", "yellow", "blue", "green",
+        "purple", "orange", "gray", "pink",
+      ];
+      const outerColor = outerColors[index % outerColors.length];
+
+      return (
+        <button
+          key={val.cardname} // Use full cardname as key
+          data-card-number={cardNumber} // Store just the number in data attribute
+          onClick={(event) => this.handleButtonClick(val.cardname, event)} // Pass full cardname
+          style={
+            isPressed
+              ? {
+                  backgroundColor: outerColor,
+                  color: 'black',
+                  width: "55px",
+                  height: "55px",
+                  border: "2px solid white",
+                  borderRadius: "50%",
+                  position: "relative",
+                  cursor: "pointer",
+                  boxShadow: "0px 4px 6px rgba(0, 0, 0, 0.5)",
+                  margin: "0"
+                }
+              : {
+                  backgroundColor: "rgb(237, 232, 232)",
+                  color: "black",
+                  width: "50px",
+                  height: "30px",
+                  margin: "5px",
+                  border: "none",
+                  borderRadius: "5px",
+                  cursor: "pointer",
+                  textAlign: "center"
+                }
+          }
+        >
+          {isPressed ? (
+            <Typography
+              sx={{
+                backgroundColor: "black",
+                color: "white", // Changed to white for visibility
+                width: "30px",
+                height: "38px",
+                borderRadius: "50%",
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+                fontWeight: "bold",
+                fontSize: "14px",
+                position: "absolute",
+                top: "50%",
+                left: "10%",
+                transform: "translate(-50%, -50%)",
+                boxShadow: "inset 0px 2px 4px rgba(0, 0, 0, 0.3)",
+              }}
+            >
+              {cardNumber} {/* Display just the number */}
+            </Typography>
+          ) : (
+            cardNumber // Display just the number
+          )}
+        </button>
+      );
+    })
+  )}
+</Box>
+
+
+<Box style={{
+    position: "absolute",
+    width: "300px",
+    height: "600px",
+    border: "1px solid gray",
+    borderRadius: "10px",
+    left: "1150px",
+    top: "20px",
+    padding: "20px",
+    backgroundColor: "white",
+    overflowY: "auto",
+    zIndex: 1000 // Ensure it's above other elements
+}}>
+    <Typography style={{
+        color: "black",
+        marginBottom: "20px",
+        fontWeight: "bold"
+    }}>
+        Registered Users ({this.state.socketUsers.length})
+    </Typography>
+    <Stack spacing={2}>
+        {Object.entries(
+            this.state.socketUsers.reduce((acc, item) => {
+                if (!acc[item.registerName]) {
+                    acc[item.registerName] = {
+                        count: 0,
+                        cards: []
+                    };
+                }
+                acc[item.registerName].count++;
+                acc[item.registerName].cards.push(item.cardName);
+                return acc;
+            }, {})
+        ).map(([registerName, data], key) => (
+            <Box key={key}>
+                <ListItem 
+                    onClick={() => this.setState(prevState => ({
+                        expandedUser: prevState.expandedUser === registerName ? null : registerName
+                    }))}
+                    style={{
+                        width: '250px',
+                        height: '50px',
+                        backgroundColor: '#102030',
+                        color: "white",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        borderRadius: "5px",
+                        padding: "0 15px",
+                        cursor: "pointer",
+                        transition: "background-color 0.2s"
+                    }}
+                >
+                    <Typography>{registerName}</Typography>
+                    <Box style={{ display: "flex", gap: "10px" }}>
+                        <Typography style={{ 
+                            backgroundColor: '#204060',
+                            color: 'white',
+                            padding: '2px 8px',
+                            borderRadius: '12px',
+                            fontSize: '0.5em'
+                        }}>
+                            {data.count} {data.count === 1 ? 'card' : 'cards'}
+                        </Typography>
+                        <Typography style={{ 
+                            backgroundColor: '#204060',
+                            color: 'white',
+                            padding: '2px 8px',
+                            borderRadius: '12px',
+                            fontSize: '0.5em'
+                        }}>
+                            {data.count * this.state.amountValue} ETB
+                        </Typography>
+                    </Box>
+                </ListItem>
+                {this.state.expandedUser === registerName && (
+                    <Box style={{
+                        marginTop: "5px",
+                        marginLeft: "10px",
+                        backgroundColor: "#f5f5f5",
+                        borderRadius: "5px",
+                        padding: "10px",
+                        maxHeight: "200px",
+                        overflowY: "auto"
+                    }}>
+                        <Typography style={{ 
+                            color: "#204060",
+                            marginBottom: "8px",
+                            fontWeight: "bold"
+                        }}>
+                            Cards:
+                        </Typography>
+                        <Stack spacing={1}>
+                            {data.cards.map((cardName, index) => (
+                                <Typography 
+                                    key={index}
+                                    style={{
+                                        color: "#102030",
+                                        fontSize: "0.9em",
+                                        padding: "4px 8px",
+                                        backgroundColor: "white",
+                                        borderRadius: "4px"
+                                    }}
+                                >
+                                    {cardName}
+                                </Typography>
+                            ))}
+                        </Stack>
+                    </Box>
+                )}
+            </Box>
+        ))}
+    </Stack>
+</Box>
+
+
+
+
+    </div>
+ </div>
+
+
 </li>
 
 
@@ -2240,56 +3470,99 @@ const buttonStyle = {
 					</div>
 				</header>
 
+     <Box sx={{
+         "@media (max-width:1000px)":{
+            marginTop:"50px"
+         },
+
+         "@media (max-width:1500px)":{
+             marginTop:"100px"
+         }
+     
+     }}>
 				<section id="board"  >
 					<div className="row flex">
 						<div className="col c85" style={{
-                                backgroundColor:this.state.theme,
-                                marginLeft:'-220px',
+                               // backgroundColor:this.state.theme,
+                               backgroundColor:localStorage.getItem("themeValue"),
+                                marginLeft:'150px',
                                 width:'1200px',
-                                marginTop:'-20px'   
+                                marginTop:'-75px'   
                                 }}>
-							<BingoBoard currentCalledBall={this.state.balls} balls={this.state.balls} bgcolors={this.state.theme} shuffle={this.state.shuffle} />
+							<BingoBoard currentCalledBall={this.state.balls} balls={this.state.balls} 
+              bgcolors={
+                    //this.state.theme
+                    localStorage.getItem("themeValue")
+                  } 
+              shuffle={this.state.shuffle} />
 						</div>
                      
-						<div className="col c15 padding" style={{
-                                //backgroundColor:this.state.colors2,
-                                position:'absolute',
-                                backgroundColor:this.state.theme,
-                                marginTop:'-300px',
-                                marginLeft:'1000px',
-                                height:'100%',
-                                paddingTop:'300px',
-                                }}>
 						
-							<BallDisplay balls={this.state.balls} bgcolors={this.state.theme}/>
+						<div style={{display:this.state.gstate1 ? "block" : "none"}}>
+							<BallDisplay balls={this.state.balls} bgcolors={
+                 //this.state.theme
+                 localStorage.getItem("themeValue")
+                 }/>
 						</div>
                        </div> 
 
 				
 				</section>
+     </Box>   
 
-                <div className='allcardsxx' style={{
-                         position:'absolute',
-                         marginLeft:'900px',
-                          marginTop:'-150px',
-                         
-                          display:this.state.winnAmount
+<Box sx={{
+     width:"500px",
+    
+     //backgroundColor:this.state.theme, 
+      backgroundColor:localStorage.getItem("themeValue"),
+   "@media (max-width:1500px)":{
+       marginTop:"50px",
+         marginLeft:"-150px"
+   },
+   "@media (max-width:1700px)":{
+      marginTop:"50px",
+      marginLeft:"-250px"
+}
+}}>
+  <div className='allcardsxx' style={{
+                position:'absolute',
+                marginLeft:'1450px',
+                marginTop:'-270px',
+                width:"335px",      
+                //backgroundColor:this.state.theme,  
+                backgroundColor:localStorage.getItem("themeValue"), 
+                display:this.state.winnAmount
                    }}>
                  
            <h2 className="betmony" style={{
-              color: this.state.theme === "black" ? "white" : "black"
+              //color: this.state.theme === "black" ? "white" : "black"
+              color:localStorage.getItem("themeValue") === "White" ? "rgb(34 197 94)" : "#fff"
            }}>
-           <Typography sx={{fontSize:'15px',fontFamily:'oblique',fontWeight:'inherit'}}>Win Money</Typography>  
+           <Typography sx={{fontSize:'25px',fontFamily:'eroupian',fontWeight:'bold'}}>Win Money</Typography>  
 			  {this.state.takencards.length*this.state.amountValue-parseInt(this.state.takencards.length*this.state.amountValue*this.state.percentage)} Birr
 		   </h2>
-	       <img src={money2} style={{width:'150px',height:'150px',marginTop:'-140px',marginLeft:'120px'}}/>
+	       <img src={money2} style={{width:'150px',height:'130px',marginTop:'-140px',marginLeft:'120px'}}/>
 	</div>
 
-				
-    <section
+</Box>
+
+
+
+<Box sx={{
+     "@media (max-width:1000px)":{
+      marginTop:"-20px"
+   },
+
+   "@media (max-width:1500px)":{
+       marginTop:"150px"
+   }
+}}>      	
+<section
   id="buttons"
   style={{
-    backgroundColor: this.state.theme,
+     
+    //backgroundColor: this.state.theme,
+    backgroundColor:localStorage.getItem("themeValue"),
     width: "100%",
     height: "100%",
     //border: "3px solid gold",
@@ -2301,100 +3574,176 @@ const buttonStyle = {
     marginLeft:'-250px'
   }}
 >
-  <div className="button-container" style={{ display: "flex", flexWrap: "wrap", gap: "0px",marginTop:"90px",
-    justifyContent: "center",backgroundColor:this.state.theme,marginLeft:'-140px', height:'100%' }}>
-    <button
-      style={{ backgroundColor:this.state.theme==="White" ? "rgb(6, 148, 6)" : "#FF9800", color: this.state.theme==="White"?"white":"black",border:'1px solid yellow' }}
-      onClick={() => {
-        console.log(this.state.calledNumbers);
-        if (this.state.wallet > 0 && this.state.takencards.length > 2) {
-          if (this.state.newGame) {
-            const now = new Date();
-            const hours = now.getHours();
-            const minutes = now.getMinutes();
-            const seconds = now.getSeconds();
-            const isAM = hours < 12;
-            const period = isAM ? "AM" : "PM";
-            const hours12 = hours % 12 || 12;
-            const playersInfo = {
-              casher_name: sessionStorage.getItem("vb"),
-              date_of_play: Date().toString().slice(0, 16),
-              time_of_play: `${hours12}:${minutes.toString().padStart(2, "0")}:${seconds
-                .toString()
-                .padStart(2, "0")} ${period}`,
-              number_of_players: this.state.takencards.length,
-              betamount: this.state.betamount,
-              revenue: this.state.betamount * this.state.takencards.length * this.state.percentage,
-              wallet: this.state.wallet,
-            };
-            this.setState((prevState) => ({
-              wallet: prevState.wallet - parseInt(this.state.betamount * this.state.takencards.length * this.state.percentage),
-            }));
-            const info = {
-              sname: sessionStorage.getItem("sname"),
-              name: sessionStorage.getItem("vb"),
-              wallet: parseInt(this.state.wallet) - parseInt(this.state.betamount * this.state.takencards.length * this.state.percentage),
-            };
-            authAxois.post("/casher/edit/wallet/info", info).then((response) => console.log(response)).catch((error) => console.log(error));
-            authAxois.post("/casher/save/playershistory", playersInfo).then((response) => console.log(response)).catch((error) => console.log(error));
-            this.setState({
-                 gstate:true
-            })
-            const startAudio = new Audio(bingo);
-            startAudio.play();
-            setTimeout(() => {
-              this.startGame();
-            }, 2000);
-          } else {
-            this.toggleGame();
-            toast.success("Game Paused");
-            this.setState({
-                 gstate:false
-            })
-          }
+<div className="button-container" style={{ 
+  position: "relative", 
+  flexWrap: "wrap", 
+  gap: "0px",
+  marginTop: "10px",
+  justifyContent: "center",
+  //backgroundColor: this.state.theme,
+  backgroundColor:localStorage.getItem("themeValue"),
+  marginLeft: '-120px', 
+  height: '100%' 
+}}>
+
+ <div style={{
+   marginTop:"-50px"
+ }}> 
+  <button
+  className="btnx"
+    style={{ 
+      display:this.state.gstate0 ? "flex":"none",
+      background: localStorage.getItem("themeValue") === "White" 
+        ? "rgb(34 197 94)" 
+        : "linear-gradient(to bottom, #ffc839 5%, #e4840c 50%)",
+      color: localStorage.getItem("themeValue") === "White" ? "white" : "black",
+      border: '1px solid yellow',
+      padding: '8px 16px',
+      borderRadius: '4px',
+      fontWeight: 'bold',
+      fontSize:"15px",
+      cursor: 'pointer',
+      marginLeft:"-20px",
+    }}
+    onClick={() => {
+      console.log(this.state.calledNumbers);
+      this.setState({
+         gstate1:true
+      })
+      if (this.state.wallet > 0 && this.state.takencards.length > 2) {
+        if (this.state.newGame) {
+          const now = new Date();
+          const hours = now.getHours();
+          const minutes = now.getMinutes();
+          const seconds = now.getSeconds();
+          const isAM = hours < 12;
+          const period = isAM ? "AM" : "PM";
+          const hours12 = hours % 12 || 12;
+          const playersInfo = {
+            casher_name: sessionStorage.getItem("vb"),
+            date_of_play: Date().toString().slice(0, 16),
+            time_of_play: `${hours12}:${minutes.toString().padStart(2, "0")}:${seconds
+              .toString()
+              .padStart(2, "0")} ${period}`,
+            number_of_players: this.state.takencards.length,
+            betamount: this.state.betamount,
+            revenue: this.state.betamount * this.state.takencards.length * this.state.percentage,
+            wallet: this.state.wallet,
+          };
+          this.setState((prevState) => ({
+            wallet: prevState.wallet - parseInt(this.state.betamount * this.state.takencards.length * this.state.percentage),
+          }));
+          const info = {
+            sname: sessionStorage.getItem("sname"),
+            name: sessionStorage.getItem("vb"),
+            wallet: parseInt(this.state.wallet) - parseInt(this.state.betamount * this.state.takencards.length * this.state.percentage),
+          };
+          authAxois.post("/casher/edit/wallet/info", info).then((response) => console.log(response)).catch((error) => console.log(error));
+          authAxois.post("/casher/save/playershistory", playersInfo).then((response) => console.log(response)).catch((error) => console.log(error));
+          this.setState({
+               gstate:true
+          })
+          const startAudio = new Audio(bingo);
+          startAudio.play();
+          document.querySelector('.btnx').style.backgroundColor='linear-gradient(to bottom, #fff521 35%, #9d9302 75%)'
+          setTimeout(() => {
+            this.startGame();
+          }, 2000);
         } else {
-          toast.error("You don’t have enough wallet or no players registered");
+          document.querySelector('.btnx').style.backgroundColor='linear-gradient(to bottom, #ffc839 5%, #e4840c 50%)'
+          this.toggleGame();
+
+          toast.success("Game Status Changed....");
+          this.setState({
+               gstate:false
+          })
         }
-      }}
-      disabled={this.state.bng}
-    >
-      {this.state.newGame ? "Start" : this.state.running ? "Pause" : "Resume"}
-    </button>
+      } else {
+        toast.error("You don't have enough wallet or no players registered");
+      }
+    }}
+    disabled={this.state.bng}
+  >
+    {this.state.newGame ? "Auto Call Off" : this.state.running ? "Auto Call On" : "Auto Call Off"}
+  </button>
 
-    <button style={{ backgroundColor:this.state.theme==="White" ?"rgb(0, 115, 255)":"#FF9800", color:this.state.theme==="White" ? "white":"black",border:'1px solid yellow' }} onClick={this.callNumber} disabled={this.state.running ? "disabled" : ""}>
-      Next Number
-    </button>
+  <button 
+    style={{ 
+      display:this.state.gstate0 ? "flex" : "none",
+      background:localStorage.getItem("themeValue")==="White" ? "rgb(59 130 246)" : "linear-gradient(to bottom, #ffc839 5%, #e4840c 50%)",
+      // background: "linear-gradient(to bottom, #ffc839 5%, #e4840c 50%)",
+      color: localStorage.getItem("themeValue") === "White" ? "white" : "black",
+      border: '1px solid yellow',
+      padding: '8px 16px',
+      borderRadius: '4px',
+      fontWeight: 'bold',
+      cursor: 'pointer',
+      marginTop:"-40px",
+      marginLeft:"152px"
+    }} 
+    onClick={this.callNumber} 
+    disabled={this.state.running ? "disabled" : ""}
+  >
+    Next
+  </button>
 
-    <CustomizedDialogs ref={this.containerRef} style={{  backgroundColor:this.state.theme==="White" ?"rgb(0, 115, 255)":"#FF9800", color:this.state.theme==="White" ? "white":"black",border:'1px solid yellow' }} className="dial" cards={this.state.newArray} calledNumbers={this.state.calledNumbers} isGameStarted={true} pattern={this.state.pattern}/>
+  <button 
+    style={{ 
+      display:this.state.gstate0 ? "flex" : "none",
+      background:localStorage.getItem("themeValue")==="White" ? "rgb(59 130 246)" : "linear-gradient(to bottom, #ffc839 5%, #e4840c 50%)",
+      //color: this.state.theme === "White" ? "white" : "black",
+      color:localStorage.getItem("themeValue")==="White" ? "White" : "black", 
+      border: '1px solid yellow',
+      padding: '8px 16px',
+      borderRadius: '4px',
+      fontWeight: 'bold',
+      cursor: 'pointer',
+      marginTop:"-40px",
+      marginLeft:"235px"
+    }} 
+//    onClick={this.callNumber} 
+   onClick={()=>{
+    const currentGameNumber = parseInt(sessionStorage.getItem('gameNumber'));
 
-    <button style={{ backgroundColor:this.state.theme==="White" ?"rgb(145, 9, 195)":"#FF9800", color:this.state.theme==="White" ? "white":"black",border:'1px solid yellow' }} onClick={()=>{
-                 this.resetGame();
-                 this.setState({
-                    menuOpen:true
-                })
-                fetcheData();
-                 }} disabled={this.state.gstate}>
-      New Game
-    </button>
-
+    this.resetGame();
+    this.fetchData();
+    this.setState({
+       allcards:[],
+       pressedButtons: {},
+       gameNumber: currentGameNumber + 1  // Increment the current game number
+    })
+     // This callback runs after state is updated
+  localStorage.setItem('gameNumber', this.state.gameNumber);
+  sessionStorage.setItem('gameNumber', this.state.gameNumber);
    
-  </div>
+  if(localStorage.getItem("value")){
+     const currentValue=parseInt(localStorage.getItem('value'))+1;
+     localStorage.setItem('value',currentValue)
+  }else{
+     localStorage.setItem('value',1)
+  }
 
+  localStorage.setItem("gstate0",false)
 
-<div style={{display:'flex',marginLeft:'-200px'}}>
-  <div className="speed-control" style={{ marginTop: "20px", textAlign: "center" }}>
-    <span style={{color:'gold'}}>Slow</span>
-    <input onChange={(e) => this.setDelay(e)} type="range" value={this.state.delay} min="1000" max="7000" step="100" 
-    style={{width:'100px',height:'2px',color:'gold'}} />
-    <span style={{color:'gold'}}>Fast</span>
-  </div>
+    this.socket.emit('game-winner','gameend');  
+   }}
+    disabled={this.state.running ? "disabled" : ""}
+  >
+    Finish
+  </button>
 
- 
- 
-<div className="caller-selection" style={{ marginTop: "20px", textAlign: "center"}}>
-  
-
-<button style={{ backgroundColor:this.state.theme==="White" ?"rgb(0, 115, 255)":"#FF9800", color:this.state.theme==="White" ? "white":"black",border:'1px solid yellow'}} onClick={()=>{
+  <button style={{ 
+    display:this.state.gstate0 ? "block" : "none",
+    background:localStorage.getItem("themeValue")==="White" ? "rgb(168 85 247)" : "linear-gradient(to bottom, #ffc839 5%, #e4840c 50%)",
+    // backgroundColor:this.state.theme==="White" ?"rgb(0, 115, 255)":"#FF9800",
+      color:localStorage.getItem("themeValue")==="White" ? "white":"black",border:'1px solid yellow',
+      border: '1px solid yellow',
+      padding: '8px 16px',
+      borderRadius: '4px',
+      fontWeight: 'bold',
+      cursor: 'pointer',
+      marginTop:"-40px",
+      marginLeft:"330px"}} onClick={()=>{
     const audio=new Audio(boch)
     audio.play();
     this.setState({
@@ -2404,24 +3753,210 @@ const buttonStyle = {
 
 
 
+<button style={{ 
+    display:this.state.gstate0 ? "block" : "none",
+    //background:localStorage.getItem("themeValue")==="White" ? "rgb(168 85 247)" : "#3498db",
+    // backgroundColor:this.state.theme==="White" ?"rgb(0, 115, 255)":"#FF9800",
+    background:localStorage.getItem("themeValue")==="White" ? "rgb(168 85 247)" : "linear-gradient(to bottom, #ffc839 5%, #e4840c 50%)",
+      color:localStorage.getItem("themeValue")==="White" ? "white":"black",border:'1px solid yellow',
+      border: '1px solid yellow',
+      padding: '8px 16px',
+      borderRadius: '4px',
+      fontWeight: 'bold',
+      cursor: 'pointer',
+      marginTop:"-40px",
+      marginLeft:"450px"}} onClick={()=>{
+        this.setState({
+          menuOpen: true,
+          //gstate0:true
+        });
+}}>Back To Cartela</button>
 
+
+<div style={{display:this.state.gstate0 ? "flex" : "none",marginLeft:'-100px',width:"80px"}}>
+<div className="speed-control" style={{ marginTop: "10px", textAlign: "center",marginLeft:"60px" }}>
+<div style={{ position: 'relative', display: 'inline-block' }}>
+  {/* Speed level display */}
+  
+  <div 
+  style={{ 
+    position: 'relative', 
+    display: 'inline-block',
+    marginLeft: '20px' 
+  }}
+>
+  {/* Speed level display (shown on hover) */}
+  {this.state.isHoveringSpeedInput && (
+    <div style={{
+      position: 'absolute',
+      top: '-25px',
+      left: '50%',
+      transform: 'translateX(-50%)',
+      color: 'gold',
+      fontSize: '12px',
+      fontWeight: 'bold',
+      whiteSpace: 'nowrap',
+      backgroundColor: 'rgba(0, 0, 0, 0.7)',
+      padding: '2px 6px',
+      borderRadius: '4px'
+    }}>
+      Speed: {((7000 - this.state.delay) / 1000).toFixed(1)}x
+    </div>
+  )}
+
+  {/* Range input with hover detection */}
+  <input 
+    onChange={(e) => this.setDelay(e)} 
+    onMouseEnter={() => this.setState({ isHoveringSpeedInput: true })}
+    onMouseLeave={() => this.setState({ isHoveringSpeedInput: false })}
+    type="range" 
+    value={this.state.delay} 
+    min="1000" 
+    max="7000" 
+    step="100" 
+    style={{
+      width: '100px',
+      height: '2px',
+      WebkitAppearance: 'none',
+      background: localStorage.getItem("themeValue")==="White" ? "rgb(209 213 219)" : 'linear-gradient(to right, gold 0%, gold 100%)',
+      backgroundSize: `${(this.state.delay - 1000) / (7000 - 1000) * 100}% 100%`,
+     // backgroundRepeat: 'no-repeat',
+      fontSize:"20px",
+      cursor: 'pointer',
+      margin: 0
+    }} 
+  />
+</div>
+
+  {/* Range input */}
+
+</div>
+</div>
+
+ <input placeholder="Enter ID"  style={{ 
+      display:this.state.gstate0 ? "flex" : "none",
+     // background: "linear-gradient(to bottom, #ffc839 5%, #e4840c 50%)",
+     background: localStorage.getItem("themeValue")==="White" ? "#fff" : 'linear-gradient(to right, gold 0%, gold 100%)',
+     color: localStorage.getItem("themeValue") === "White" ? "gray" : "black",
+      border:localStorage.getItem("themeValue")==="White" ? "1px solid gray" : '1px solid yellow',
+      width:'100px',
+      height:"45px",
+      borderRadius: '4px',
+      fontWeight: 'bold',
+      cursor: 'pointer',
+      marginTop:"5px",
+      marginLeft:"20px"
+    }}  onChange={(e)=>{
+       this.setState({
+          inputNumber:e.target.value
+       })
+    }}/>
+ 
 
 
 
 </div>
 
+<div style={{display:this.state.gstate0 ? "flex" : "none",
+      marginLeft:"230px",
+      marginTop:"-49px"
+ }}>
+  <CustomizedDialogs 
+    ref={this.containerRef} 
+    style={{  
+      display:this.state.gstate ? "block" : "none", 
+      background:localStorage.getItem("themeValue")==="White" ? "rgb(59 130 246)" : "linear-gradient(to bottom, #ffc839 5%, #e4840c 50%)",
+      color: localStorage.getItem("themeValue") === "White" ? "white" : "black",
+      border: '1px solid yellow',
+      padding: '8px 16px',
+      borderRadius: '4px',
+      fontWeight: 'bold',
+      cursor: 'pointer',
+     
+    }} 
+    className="dial" 
+    //cards={this.state.newArray}
+    cards={allcards.filter(card => this.state.takencards.includes(card.cardname))}
+    //cards={this.state.takencards}
+    calledNumbers={this.state.calledNumbers} 
+    isGameStarted={true} 
+    pattern={this.state.pattern}
+    inputFields={this.state.inputNumber}
+  />
+
+
 
 </div>
+
+</div>
+
+  <button 
+    style={{
+      display:this.state.gstate0 ? "none" : "block", 
+      background:localStorage.getItem("themeValue")==="White" ? "rgb(34 197 94)" : "linear-gradient(to bottom, #ffc839 5%, #e4840c 50%)",
+      color: localStorage.getItem("themeValue") === "White" ? "white" : "black",
+      border: '1px solid yellow',
+      padding: '8px 16px',
+      borderRadius: '4px',
+      fontWeight: 'bold',
+      cursor: 'pointer',
+      marginLeft:"-240px"
+      
+    }} 
+    onClick={() => {
+
+      this.resetGame();
+      this.setState({
+        menuOpen: true,
+        gstate0:true
+      });
+      localStorage.setItem("gstate0",true);
+      fetcheData();
+      this.setState({
+         isLoading:true
+      })
+    setTimeout(() => {
+        this.setState({ isLoading: false });
+      }, 15000);
+    }} 
+    disabled={this.state.gstate}
+  >
+   Create New Game
+  </button>
+</div>
+
+
+
 
 </section>
+</Box>
 
+<Box sx={{
+   position:"absolute",
+   width:"100%",
+   height:"200px",
+   marginTop:"50px",
+   //backgroundColor:this.state.theme
+   backgroundColor:localStorage.getItem('themeValue')
+}}>
+   <Typography sx={{
+     position:"absolute",
+     width:"500px",
+     marginTop:"-50px",
+     //backgroundColor:this.state.theme,
+     backgroundColor:localStorage.getItem("themeValue"),
+     //color:this.state.theme,
+     color:localStorage.getItem("themeValue"),
+     padding:"70px",
+   }}>Special Thanks 4 Belay Basa</Typography>
+</Box>
 
 
 
 				
 			</div>
-	       </Box>
- <Box sx={{
+	</Box>
+          <Box sx={{
 			     display:{md:'none',xl:'none',xs:'block',
 				
 				 }}}>
@@ -2429,7 +3964,8 @@ const buttonStyle = {
 					 backgroundColor:'#204060'
 				  }}>
 					<ToastContainer/>
-					  <Typography sx={{color:'#ffff',textAlign:'center',padding:'10px',margin:'2px'}}>user {sessionStorage.getItem('name')}</Typography>
+					  <Typography sx={{color:'#ffff',textAlign:'center',padding:'10px',margin:'2px'}}>user {sessionStorage.getItem('name')}</Typography> 
+          {/* <Typography sx={{color:'#ffff',textAlign:'center',padding:'10px',margin:'2px'}}>LIYU BINGO</Typography>*/}
 				  </Box>
 				  <Box>
 					 <Stack>
@@ -2714,6 +4250,10 @@ const buttonStyle = {
 
 </Box>
 
+
+    </Box>)
+
+  }
 <Modal open={this.state.open} 
 
 BackdropProps={{
@@ -2746,7 +4286,7 @@ onClick={() => this.setState({ open: false })}
 
     {/* Header */}
     <Typography variant="h6" sx={{ textAlign: "center", mb: 2, fontWeight: "bold" }}>
-      <DashboardIcon sx={{ padding: '5px' }} /> Dashboard
+      <DashboardIcon sx={{ padding: '5px',fontSize:"15px" }}/> Dashboard
     </Typography>
 
     {/* Date Picker */}
@@ -2844,105 +4384,265 @@ onClick={() => this.setState({ open: false })}
   </Box>
 </Modal>
 
-<Modal open={this.state.modernSideBar} onClose={this.handleClose}>
-        <Slide in={this.state.modernSideBar} direction="right">
-          <Box
+<Modal open={this.state.modernSideBar} onClose={this.handleClose}  BackdropProps={{
+    invisible: true
+  }}>
+  <Slide in={this.state.modernSideBar} direction="right">
+    <Box
+      sx={{
+        backgroundColor: "#000300",
+        width: "250px",
+        height: "100vh",
+        padding: "8px",
+        color: "white",
+        display: "flex",
+        flexDirection: "column",
+        position: "relative",
+        borderRight: "1px solid #1a1a1a"
+      }}
+    >
+      {/* Header with Close Button */}
+      <Box sx={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        padding: "8px 16px",
+        marginBottom: "8px"
+      }}>
+        {/*
+        <Typography sx={{
+          fontSize: "1.2rem",
+          fontWeight: "bold",
+          color: "#00df9a",
+          margin: "3px"
+        }}>
+          {sessionStorage.getItem("name")} BINGO
+        </Typography>
+        */}
+
+<Typography sx={{
+          fontSize: "1.1rem",
+          fontWeight: "bold",
+          color: "#00df9a",
+          margin: "3px"
+        }}>
+         Guramayle
+        </Typography>
+        <IconButton
+          onClick={() => this.setState({ modernSideBar: false })}
+          sx={{
+            color: "white",
+            fontSize:"10px",
+            marginLeft:"20px",
+            "&:hover": {
+              border: "1px solid white",
+              borderRadius: "4px"
+            }
+          }}
+        >
+          <CloseIcon />
+        </IconButton>
+      </Box>
+
+      {/* Menu Items */}
+      <Stack direction="column" spacing={1} sx={{ marginTop: "8px" }}>
+        <ListItem 
+          button 
+          sx={{
+            padding: "2px 10px",
+            borderRadius: "12px",
+            margin: "4px 0",
+            borderBottom: "1px solid #555",
+            cursor:"pointer",
+            "&:hover": {
+              backgroundColor: "#00df9a",
+              color: "black",
+              transition: "all 0.3s ease"
+            }
+          }}
+          onClick={() => {
+            this.setState({
+              modernSideBar: false,
+              open: true
+            })
+          }}
+        >
+          <ListItemIcon sx={{ color: "inherit", minWidth: "30px" }}>
+            <DashboardIcon sx={{fontSize:"20px"}} />
+          </ListItemIcon>
+          <ListItemText 
+            primary="DASHBOARD" 
+            primaryTypographyProps={{ 
+              fontWeight: "bold",
+              fontSize: "0.775rem"
+            }} 
+          />
+        </ListItem>
+
+        <ListItem 
+          button 
+          sx={{
+            padding: "2px 10px",
+            borderRadius: "12px",
+            margin: "4px 0",
+            borderBottom: "1px solid #555",
+            backgroundColor: "#00df9a",
+            color: "black",
+            cursor:"pointer",
+            "&:hover": {
+              backgroundColor: "#00df9a",
+              color: "black",
+              transition: "all 0.3s ease"
+            }
+          }}
+          onClick={() => {
+            this.setState({
+              menuOpen: false,
+              open: false,
+              modernSideBar: false
+            })
+          }}
+        >
+          <ListItemIcon sx={{ color: "inherit", minWidth: "30px" }}>
+            <CasinoIcon sx={{fontSize:"20px"}} />
+          </ListItemIcon>
+          <ListItemText 
+            primary="PLAY BINGO!" 
+            primaryTypographyProps={{ 
+              fontWeight: "bold",
+              fontSize: "0.775rem"
+            }} 
+          />
+        </ListItem>
+
+        <Link to="/home/add-cartela" style={{ textDecoration: 'none', color: 'inherit' }}>
+          <ListItem 
+            button 
             sx={{
-              backgroundColor: "rgba(11, 10, 10, 0.9)",
-              width: "300px",
-              height: "100vh",
-              padding: "16px",
-              color: "#fff",
-              display: "flex",
-              flexDirection: "column",
-              position: "relative",
-              cursor:'pointer'
+              padding: "2px 10px",
+              borderRadius: "12px",
+              margin: "4px 0",
+              borderBottom: "1px solid #555",
+              "&:hover": {
+                backgroundColor: "#00df9a",
+                color: "black",
+                transition: "all 0.3s ease"
+              }
             }}
           >
-            {/* Close Button */}
-            <IconButton
-              onClick={()=>{
-                 this.setState({
-                     modernSideBar:false
-                 })
-              }}
-              sx={{
-                color: "#fff",
-                position: "absolute",
-                right: 8,
-                top: 8,
-              }}
-            >
-             <Typography sx={{color:'#30f1bb',marginLeft:"-300px",position:"absolute",fontWeight:"bold"}}>{sessionStorage.getItem("name")} BINGO</Typography> <CloseIcon sx={{fontSize:"25px"}}/>
-            </IconButton>
+            <ListItemIcon sx={{ color: "inherit", minWidth: "36px" }}>
+              <VisibilityIcon sx={{fontSize:"20px"}} />
+            </ListItemIcon>
+            <ListItemText 
+              primary="ADD CARD" 
+              primaryTypographyProps={{ 
+                fontWeight: "bold",
+                fontSize: "0.775rem"
+              }} 
+            />
+          </ListItem>
+        </Link>
 
-            {/* Sidebar Menu */}
-            <Stack direction="column" spacing={2} sx={{ marginTop: "40px" }}>
-              <ListItem button sx={{
-                 borderBottom:'1px solid gray','&:hover':{backgroundColor:'#30f1bb',borderRadius:'5px',color:'black',transition:'1s'}}}
-              onClick={()=>{this.setState({
-                modernSideBar:false,
-                //menuOpen:true
-                open:true
-              })}}
-              >
-                <ListItemIcon sx={{ color: "#fff" }} >
-                  <DashboardIcon />
-                </ListItemIcon>
-                <ListItemText primary="Dashboard" />
-              </ListItem>
+        <Link to="/home/view-cartelas" style={{ textDecoration: 'none', color: 'inherit' }}>
+          <ListItem 
+            button 
+            sx={{
+              padding: "2px 10px",
+              borderRadius: "12px",
+              margin: "4px 0",
+              borderBottom: "1px solid #555",
+              "&:hover": {
+                backgroundColor: "#00df9a",
+                color: "black",
+                transition: "all 0.3s ease"
+              }
+            }}
+          >
+            <ListItemIcon sx={{ color: "inherit", minWidth: "30px" }}>
+              <ViewListIcon sx={{fontSize:"20px"}} />
+            </ListItemIcon>
+            <ListItemText 
+              primary="CARD LIST" 
+              primaryTypographyProps={{ 
+                fontWeight: "bold",
+                fontSize: "0.775rem"
+              }} 
+            />
+          </ListItem>
+        </Link>
 
-              <ListItem button sx={{borderBottom:'1px solid gray','&:hover':{backgroundColor:'#30f1bb',borderRadius:'5px',color:'black',transition:'1s'}}} onClick={()=>{
-                 this.setState({
-                     menuOpen:false,
-                     open:false,
-                     modernSideBar:false
-                 })
-              }}>
-                <ListItemIcon sx={{ color: "#fff" }}>
-                  <CasinoIcon />
-                </ListItemIcon>
-                <ListItemText primary="Play Bingo!" />
-              </ListItem>
+        <ListItem 
+          button 
+          sx={{
+            padding: "2px 10px",
+            borderRadius: "12px",
+            margin: "4px 0",
+            borderBottom: "1px solid #555",
+            cursor:"pointer",
+            "&:hover": {
+              backgroundColor: "#00df9a",
+              color: "black",
+              transition: "all 0.3s ease"
+            }
+          }}
+          onClick={() => {
+            this.setState({
+              setting: true,
+              modernSideBar: false
+            })
+          }}
+        >
+          <ListItemIcon sx={{ color: "inherit", minWidth: "36px" }}>
+            <SettingsIcon sx={{
+                fontSize:"20px"
+            }} />
+          </ListItemIcon>
+          <ListItemText 
+            primary="SETTING" 
+            primaryTypographyProps={{ 
+              fontWeight: "bold",
+              fontSize: "0.775rem"
+            }} 
+          />
+        </ListItem>
 
-              <Link sx={{color:'#fff'}} to="/home/view-cartelas">
-              <ListItem button sx={{borderBottom:'1px solid gray','&:hover':{backgroundColor:'#30f1bb',borderRadius:'5px',color:'black',transition:'1s'}}} onClick={()=>{
-				//return <Navigate to="/home/view-cartelas"/>
-				//this.handleNavigation();
-			  }}>
-				<></>
-                <ListItemIcon sx={{ color: "#fff" }}>
-                  <ViewListIcon />
-                </ListItemIcon>
-                <ListItemText primary="Card List" sx={{color:'#fff'}}/>
-              </ListItem>
-              </Link>
-              <ListItem button sx={{borderBottom:'1px solid gray','&:hover':{backgroundColor:'#30f1bb',borderRadius:'5px',color:'black',transition:'1s'}}} onClick={()=>{
-                 this.setState({
-                     setting:true,
-                     modernSideBar:false
-                 })
-              }}>
-                <ListItemIcon sx={{ color: "#fff" }}>
-                  <SettingsIcon />
-                </ListItemIcon>
-                <ListItemText primary="Settings" />
-              </ListItem>
-
-              <ListItem button sx={{borderBottom:'1px solid gray','&:hover':{backgroundColor:'#30f1bb',borderRadius:'5px',color:'black',transition:'1s'}}} onClick={()=>{
-                // sessionStorage.removeItem();
-                 window.location='/'
-              }}>
-                <ListItemIcon sx={{ color: "#ff4d4d" }}>
-                  <LogoutIcon />
-                </ListItemIcon>
-                <ListItemText primary="Logout" sx={{ color: "#ff4d4d" }} />
-              </ListItem>
-            </Stack>
-          </Box>
-        </Slide>
-      </Modal>
-
+        <ListItem 
+          button 
+          sx={{
+            padding: "2px 10px",
+            borderRadius: "12px",
+            margin: "4px 0",
+            cursor:"pointer",
+            borderBottom: "1px solid #555",
+            "&:hover": {
+              backgroundColor: "#00df9a",
+              color: "black",
+              transition: "all 0.3s ease"
+            }
+          }}
+          onClick={() => {
+            window.location = './'
+            localStorage.clear();
+            sessionStorage.clear();
+            //localStorage.setItem("themeValue","black")
+          }}
+        >
+          <ListItemIcon sx={{ color: "#fff", minWidth: "30px" }}>
+            <LogoutIcon sx={{fontSize:"20px",color:"#fff"}} />
+          </ListItemIcon>
+          <ListItemText 
+            primary="LOG OUT" 
+            primaryTypographyProps={{ 
+              fontWeight: "bold",
+              fontSize: "0.775rem",
+              color: "#fff"
+            }} 
+          />
+        </ListItem>
+      </Stack>
+    </Box>
+  </Slide>
+</Modal>
 
 <Modal
   open={this.state.setting}
@@ -2955,7 +4655,7 @@ onClick={() => this.setState({ open: false })}
     },
   }}
 >
-  <Slide in={this.state.setting} direction="down">
+<Zoom in={this.state.setting} direction="down">
     <Box
       sx={{
         width:'100%',
@@ -3031,6 +4731,34 @@ onClick={() => this.setState({ open: false })}
 </Paper>
 
 
+   {/* Hide Win Amount */}
+   <Paper sx={{ p: 2, backgroundColor: "#fff" }}>
+          <FormControl component="fieldset">
+          <VisibilityIcon sx={{color:'green'}}/>
+            <FormLabel sx={{ color: "black", fontWeight: "bold",marginLeft:"50px",marginTop:"-25px"}}>
+          
+              Show Bonus Number Input</FormLabel>
+            <RadioGroup
+              columen
+              value={this.state.winnAmount} 
+              onChange={(e) => this.setState({ winnAmount: e.target.value})}
+            sx={{marginTop:"30px"}}>
+              <FormControlLabel value="none" control={<Radio sx={{ color: "black",fontSize:"10px" }} onClick={()=>{
+                 localStorage.setItem("showBonus",true);
+                 this.setState({
+                   showBonus:true
+                 })
+              }}/>} label="Yes" />
+              <FormControlLabel value="block" control={<Radio sx={{ color: "black",fontSize:"10px"}} onClick={()=>{
+                 localStorage.setItem("showBonus",false);
+                 this.setState({
+                   showBonus:false
+                 })
+              }}/>} label="No" />
+            </RadioGroup>
+          </FormControl>
+        </Paper>
+
         {/* Themes */}
         <Paper sx={{ p: 2, backgroundColor: "#fff" }}>
           <FormControl component="fieldset">
@@ -3038,7 +4766,10 @@ onClick={() => this.setState({ open: false })}
             <RadioGroup
               columen
               value={this.state.theme}
-              onChange={(e) => this.setState({ theme: e.target.value })}
+              onChange={(e) => 
+                this.setState({ theme: e.target.value })
+               
+              }
             >
               {["black", "White", "red","yellow","pink"].map((theme) => (
                 <FormControlLabel key={theme} value={theme} control={<Radio sx={{ color: "black" }} />} label={theme} />
@@ -3054,13 +4785,21 @@ onClick={() => this.setState({ open: false })}
           fullWidth
           variant="contained"
           sx={{ bgcolor: "#FF416C", ":hover": { bgcolor: "#FF4B2B" } }}
-          onClick={() => this.setState({ setting: false })}
+          onClick={() =>{ 
+                
+                this.setState({ 
+                  setting: false,
+                })
+               localStorage.setItem('themeValue',this.state.theme);
+
+              }}
         >
           Save and Exit
         </Button>
       </Stack>
     </Box>
-  </Slide>
+
+  </Zoom>
 </Modal>
 
 
